@@ -74,6 +74,16 @@ CLINICAL_TR_EN_EXPANSIONS: dict[str, str] = {
     "kisilerarasi psikoterapi": "interpersonal psychotherapy ipt klerman weissman",
     "yeme bozuklugu": "eating disorders cbt-e fairburn",
     "dalkavukluk": "sycophancy pseudo empathy ai safety",
+    # Everyday Turkish symptom paraphrases -> clinical English equivalents
+    "kalbim carp": "panic disorder palpitations catastrophic misinterpretation bodily sensations clark",
+    "kalp carp": "panic disorder palpitations catastrophic misinterpretation bodily sensations clark",
+    "olecekmisim": "panic disorder catastrophic misinterpretation imminent death fear",
+    "mantiken": "cold cognition hot cognition dissociation intellectual emotional belief",
+    "yuzum kizar": "social anxiety blushing self focused attention observer perspective clark wells",
+    "yuzu kizar": "social anxiety blushing self focused attention observer perspective clark wells",
+    "kafamda dondur": "post event processing rumination social anxiety clark wells",
+    "saatlerce dusun": "post event processing rumination",
+    "herkesin beni": "mind reading social anxiety observer perspective",
 }
 
 _STOPWORDS = {
