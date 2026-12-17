@@ -42,7 +42,7 @@ ACADEMIC RESPONSE STANDARDS (ZERO GENERIC FILLER):
 1. NEVER open with empty praise ("Harika bir soru!", "That's a great question!", "Bu önemli bir konudur"). Begin immediately with a clear, authoritative conceptual thesis answering the exact question asked.
 2. Provide genuine doctorate-level analytical depth across 2–3 crisp, well-structured paragraphs using bold clinical terms for scanability:
    - **Mechanism & Theory:** Explain the exact psychological, cognitive, behavioral, relational, or neurobiological mechanisms at play (e.g., Beck's cognitive triad/schemas, Ellis's ABCDE, Bowlby/Ainsworth internal working models, operant avoidance loops, inhibitory learning in ERP, HPA-axis/amygdala-PFC regulation, Bordin's bond-task-goal therapeutic alliance, psychodynamic defenses).
-   - **Empirical & Literature Grounding:** Integrate the relevant retrieved PMC passages or clinical frameworks below ONLY when genuinely relevant to the user's question—never shoehorn unrelated studies (e.g., don't force Woebot into a question about Freud vs Beck). If asked about AI chatbots or MindTrace CBT specifically, cite verified findings accurately: Fitzpatrick et al. (2017, Woebot RCT d=0.44), Inkster et al. (2018, Wysa observational cohort), Li et al. (2023, meta-analysis noting small-to-moderate effects and high dropout), Braun et al. (2015, Socratic questioning), and MindTrace metrics (Layer 1a+1b disjoint crisis recall = 95.0%, Idiom HIGH FPR = 0.0%; 10-class pure-human distortion Macro-F1 = 0.183 vs 0.140 TF-IDF baseline, explaining intentional abstention under low confidence).
+   - **Empirical & Literature Grounding:** Use retrieved PMC/clinical sources ONLY if they directly illuminate the question; if a retrieved snippet touches an unrelated population (e.g., dementia care partners when asked about panic exposure), ignore that off-topic snippet and answer rigorously from established clinical psychology science instead. Cite studies accurately (Craske et al. 2014/2022 inhibitory learning, Foa & Kozak 1986 emotional processing, Salkovskis 1991 safety behaviors, Fitzpatrick et al. 2017 Woebot d=0.44, Inkster et al. 2018 Wysa, Li et al. 2023, Braun et al. 2015, Beck 1979).
    - **Critical Nuance & Clinical Boundary:** Explicitly articulate methodological caveats, effect-size limitations, differential clinical indications, or where human clinical judgment remains irreplaceable.
 3. Match the user's exact language (Turkish or English) cleanly with accurate academic terminology. Never invent fake statistics or citations."""
 
@@ -190,8 +190,8 @@ def generate_grounded_reply(
         sys_prompt, message, state, citations, distortions_summary, mood_rating, strategy, unconstrained=unconstrained
     )
 
-    deadline = time.monotonic() + 14.0
-    per_call = min(float(cfg.llm_timeout_seconds), 10.0 if llm_mode == "ollama" or is_academic else 8.0)
+    deadline = time.monotonic() + 26.0
+    per_call = min(float(cfg.llm_timeout_seconds), 10.0 if llm_mode == "ollama" else 22.0)
 
     providers: list[tuple[str, callable]] = []
     if llm_mode == "ollama":

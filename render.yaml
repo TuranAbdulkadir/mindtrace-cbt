@@ -18,6 +18,8 @@ services:
         value: gpt-4o-mini-transcribe
       - key: OPENAI_TTS_MODEL
         value: gpt-4o-mini-tts
+      - key: LLM_TIMEOUT_SECONDS
+        value: "22.0"
       - key: ALLOWED_ORIGINS
         value: https://mindtrace-cbt.vercel.app,http://localhost:3001
       - key: CRISIS_EMERGENCY_TR_NUMBER

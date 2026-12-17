@@ -32,7 +32,7 @@ PMC_PAPERS = [
         "citation": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT)",
     },
     {
-        "pmcid": "6277001",
+        "pmcid": "6286427",
         "citation": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study)",
     },
     {
@@ -56,64 +56,68 @@ PMC_PAPERS = [
         "citation": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts",
     },
     {
-        "pmcid": "13816287",
-        "citation": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression",
+        "pmcid": "8793233",
+        "citation": "PMC8793233 · Exposure Mechanisms: Habituation vs Expectancy Violation",
+    },
+    {
+        "pmcid": "4163982",
+        "citation": "PMC4163982 · Extinction, Avoidance & Safety Signals Attenuating Learning",
+    },
+    {
+        "pmcid": "4508344",
+        "citation": "Craske Lab (PMC4508344) · Exposure Extinction & Reinstatement Fear",
+    },
+    {
+        "pmcid": "13746994",
+        "citation": "PMC13746994 · Learning Mechanisms During Exposure Therapy RCT",
+    },
+    {
+        "pmcid": "13166126",
+        "citation": "PMC13166126 · Safety Behaviors & Post-Event Processing in Social Anxiety",
+    },
+    {
+        "pmcid": "13785570",
+        "citation": "PMC13785570 · Exposure Therapy Meta-Analysis for Social Anxiety",
     },
     {
         "pmcid": "12863314",
-        "citation": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation",
+        "citation": "PMC12863314 · Emotion Regulation Therapy & Coping",
     },
     {
         "pmcid": "13855352",
-        "citation": "PMC13855352 · Self-Compassion & Depressive Symptoms",
+        "citation": "PMC13855352 · Self-Compassion Training for Depression & Anxiety",
     },
     {
         "pmcid": "13787119",
-        "citation": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis",
+        "citation": "PMC13787119 · CBT Chatbots Efficacy Meta-Analysis",
     },
     {
-        "pmcid": "13873368",
-        "citation": "PMC13873368 · Motivational Interviewing in Mental Health",
+        "pmcid": "13522732",
+        "citation": "PMC13522732 · Attachment & Autonomic Stress Regulation",
     },
     {
-        "pmcid": "13872803",
-        "citation": "PMC13872803 · Adult Attachment, Emotion & Psychopathology",
+        "pmcid": "13441517",
+        "citation": "PMC13441517 · Attachment & Mindfulness RCT (Insomnia & Emotion Regulation)",
     },
     {
         "pmcid": "13849795",
-        "citation": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination",
-    },
-    {
-        "pmcid": "13876300",
-        "citation": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD)",
-    },
-    {
-        "pmcid": "13847724",
-        "citation": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy",
-    },
-    {
-        "pmcid": "13809213",
-        "citation": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT",
+        "citation": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT)",
     },
     {
         "pmcid": "13639086",
-        "citation": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP)",
-    },
-    {
-        "pmcid": "13842249",
-        "citation": "PMC13842249 · Academic Burnout, Student Exhaustion & Coping",
+        "citation": "PMC13639086 · Exposure & Response Prevention (ERP) in OCD",
     },
     {
         "pmcid": "13625471",
-        "citation": "PMC13625471 · Prolonged Grief, Loss Processing & CBT",
+        "citation": "PMC13625471 · Emotion-Focused Therapy in Prolonged Grief",
     },
     {
         "pmcid": "13849618",
-        "citation": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation",
+        "citation": "PMC13849618 · Insomnia, Problematic Digital Use & Depression",
     },
     {
         "pmcid": "12855471",
-        "citation": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding",
+        "citation": "PMC12855471 · Rumination Change Following CBT in Major Depression",
     },
 ]
 
@@ -423,6 +427,26 @@ CORE_CLINICAL_CARDS = [
         "text": (
             "Psychodynamic therapy explores unconscious conflict, defense mechanisms (projection, rationalization, intellectualization), and transference, "
             "whereas Beck CBT focuses collaboratively on observable automatic thoughts, core beliefs, and behavioral experiments with strong RCT evidence for rapid symptom relief."
+        ),
+    },
+    {
+        "doc_id": "craske-inhibitory-learning-exposure",
+        "source": "Craske, Treanor, Conway, Zbozinek & Vervliet (2014) · Maximizing Exposure Therapy: Inhibitory Learning Model",
+        "technique": "Expectancy Violation, Safety Signal Removal & Non-Threat CS-NoUS Consolidation",
+        "distortions": ["CATASTROPHIZING", "PANIC"],
+        "text": (
+            "Unlike Foa & Kozak's classical Emotional Processing Model (which focuses on within-session fear reduction/habituation), Craske's Inhibitory Learning Model holds that original threat associations (CS-US) are not erased—new non-threat inhibitory memory traces (CS-noUS) compete with them. "
+            "Safety behaviors (carrying water, checking exit, keeping a phone ready) prevent maximum expectancy violation because survival is misattributed to the safety prop ('I survived only because I had my water bottle'), impairing long-term inhibitory consolidation and increasing fear renewal."
+        ),
+    },
+    {
+        "doc_id": "salkovskis-safety-behaviors-experiments",
+        "source": "Salkovskis (1991) & Bennett-Levy · Safety-Seeking Behaviors & Behavioral Experiments",
+        "technique": "Dropping Safety Props to Test Catastrophic Predictions Directly",
+        "distortions": ["CATASTROPHIZING", "FORTUNE_TELLING", "PANIC"],
+        "text": (
+            "Safety behaviors preserve threat beliefs by blocking disconfirmation: a patient predicts fainting/loss of control unless they sit near an exit or sip water, and credits the behavior rather than discovering the feared catastrophe never occurs. "
+            "A well-designed behavioral experiment pre-specifies the feared prediction (0-100%), eliminates the safety prop across varied contexts, and compares anticipated vs. actual outcome to consolidate expectancy violation."
         ),
     },
 ]

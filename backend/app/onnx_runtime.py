@@ -78,6 +78,11 @@ TR_EN_CLINICAL_GLOSSARY: dict[str, tuple[str, ...]] = {
     "felaketlestirme": ("catastrophizing", "decatastrophizing"),
     "zihin okuma": ("mind reading", "socratic"),
     "duygusal": ("emotion regulation", "dbt", "tipp"),
+    "maruz": ("exposure", "inhibitory", "expectancy", "habituation", "safety"),
+    "inhibitor": ("inhibitory", "craske", "expectancy violation", "extinction"),
+    "beklenti ihlali": ("expectancy violation", "craske", "inhibitory"),
+    "habituasyon": ("habituation", "emotional processing", "inhibitory"),
+    "guvenlik davranis": ("safety behavior", "safety signal", "extinction", "salkovskis"),
 }
 
 

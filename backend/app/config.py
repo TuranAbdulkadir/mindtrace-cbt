@@ -51,7 +51,7 @@ class Settings(BaseSettings):
     groq_model: str = "qwen/qwen3.8-27b"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:3b"
-    llm_timeout_seconds: float = 7.0
+    llm_timeout_seconds: float = 22.0
 
     @property
     def origins_list(self) -> list[str]:
