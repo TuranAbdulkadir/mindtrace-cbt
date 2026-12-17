@@ -1,0 +1,303 @@
+"""Build rich, grounded clinical RAG index from 7 peer-reviewed NIH/PubMed Central papers + Beck/WHO protocols.
+
+Fetches full-text XML directly via NCBI E-Utilities for:
+1. PMC5478797 — Fitzpatrick, Darcy & Vierhile (2017), JMIR Mental Health (Woebot RCT)
+2. PMC6277001 — Inkster, Sarda & Subramanian (2018), JMIR mHealth uHealth (Wysa Study)
+3. PMC10730549 — Li et al. (2023), npj Digital Medicine (AI Chatbot Meta-Analysis)
+4. PMC4449800 — Braun et al. (2015), Behav Res Ther (Socratic Questioning & Depression Change)
+5. PMC13376847 — JMIR Mental Health (2026) (Digital Therapeutic Alliance)
+6. PMC13080544 — JAMA Network Open (2026) (Conversational AI Efficacy & Alliance)
+7. PMC13094897 — J Educ Health Promot (2026) (Cognitive Distortions & Automatic Negative Thoughts)
+Plus 12 structured Beck CBT, David Burns & WHO (PM+ / Doing What Matters) intervention cards.
+"""
+
+import json
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import httpx
+import numpy as np
+import onnxruntime as ort
+from tokenizers import Tokenizer
+
+BASE_DIR = Path(__file__).resolve().parent
+RAW_DOCS_DIR = BASE_DIR / "data" / "clinical_pmc"
+ONNX_DIR = BASE_DIR / "artifacts" / "onnx_embedder"
+RAG_OUT_DIR = BASE_DIR / "artifacts" / "clinical_rag"
+
+PMC_PAPERS = [
+    {
+        "pmcid": "5478797",
+        "citation": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT)",
+    },
+    {
+        "pmcid": "6277001",
+        "citation": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study)",
+    },
+    {
+        "pmcid": "10730549",
+        "citation": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis)",
+    },
+    {
+        "pmcid": "4449800",
+        "citation": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning)",
+    },
+    {
+        "pmcid": "13376847",
+        "citation": "JMIR Mental Health (2026) · Digital Therapeutic Relationships",
+    },
+    {
+        "pmcid": "13080544",
+        "citation": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance",
+    },
+    {
+        "pmcid": "13094897",
+        "citation": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts",
+    },
+]
+
+CORE_CLINICAL_CARDS = [
+    {
+        "doc_id": "beck-decatastrophize",
+        "source": "Beck, A. T. (1979) · Cognitive Therapy of Depression — Decatastrophizing",
+        "technique": "Decatastrophizing & Realistic Probability Check",
+        "distortions": ["CATASTROPHIZING", "FORTUNE_TELLING"],
+        "text": (
+            "When anxious predictions spiral into catastrophe, guide the person through three grounded questions: "
+            "(1) What is the realistic worst-case scenario, not the cinematic fear? (2) What is the best-case outcome? "
+            "(3) Most importantly, what is the most realistic outcome, and if things do go imperfectly, what concrete coping steps can they take?"
+        ),
+    },
+    {
+        "doc_id": "beck-evidence-testing",
+        "source": "Beck CBT Clinical Protocol · Dysfunctional Thought Record (Evidence Testing)",
+        "technique": "Socratic Evidence Examination",
+        "distortions": ["MIND_READING", "EMOTIONAL_REASONING", "PERSONALIZATION"],
+        "text": (
+            "Help the user separate observable facts from stressed interpretations or mind-reading guesses. "
+            "Ask what objective evidence actually supports the automatic thought, what evidence points against it, "
+            "and whether feeling anxious is being mistaken for proof that danger or rejection is true (emotional reasoning)."
+        ),
+    },
+    {
+        "doc_id": "beck-cognitive-continuum",
+        "source": "Beck & Burns CBT Protocol · Cognitive Continuum & Double Standard",
+        "technique": "Cognitive Continuum (0–100%) & Self-Compassion Check",
+        "distortions": ["ALL_OR_NOTHING", "LABELING", "SHOULD_STATEMENTS"],
+        "text": (
+            "Counter binary all-or-nothing labels ('total failure', 'stupid', 'should never struggle') by placing the event on a 0 to 100 percent continuum. "
+            "Use the double-standard question: if a close friend made the exact same mistake or felt this tired, would you judge them this harshly—or how would you speak to them?"
+        ),
+    },
+    {
+        "doc_id": "beck-counter-example",
+        "source": "Beck CBT Protocol · Breaking Overgeneralization & Mental Filter",
+        "technique": "Counter-Evidence & Broader Context Search",
+        "distortions": ["OVERGENERALIZATION", "MENTAL_FILTER"],
+        "text": (
+            "Challenge sweeping absolute qualifiers ('always', 'never', 'nothing works') and selective mental filtering by asking for one specific counter-example "
+            "where the outcome was manageable or neutral. Highlight what positive or neutral details are currently being filtered out."
+        ),
+    },
+    {
+        "doc_id": "beck-reattribution",
+        "source": "Beck CBT Clinical Protocol · Reattribution (Responsibility Pie)",
+        "technique": "Reattribution & Alternative Factor Mapping",
+        "distortions": ["PERSONALIZATION", "BLAME"],
+        "text": (
+            "When a person blames themselves entirely for an outcome outside their sole control (personalization), guide them to list all contributing factors "
+            "(external circumstances, other people's choices, timing, fatigue) and assign realistic percentages instead of taking 100% of the blame."
+        ),
+    },
+    {
+        "doc_id": "burns-should-flexibility",
+        "source": "Burns, D. (1980) · Feeling Good CBT Protocol — Modifying 'Should' Statements",
+        "technique": "Preference Reframing (Replacing Rigid Rules)",
+        "distortions": ["SHOULD_STATEMENTS"],
+        "text": (
+            "Rigid internal rules ('I must never feel anxious', 'I should always perform at 100%') generate unnecessary shame and paralysis. "
+            "Invite the person to replace 'I must / I should' with a flexible preference ('I would prefer to feel calm, though feeling nervous before a presentation is human and workable')."
+        ),
+    },
+    {
+        "doc_id": "beck-behavioral-experiment",
+        "source": "Beck CBT Protocol · Testing Predictions with a Mini Behavioral Experiment",
+        "technique": "Behavioral Experiment Design",
+        "distortions": ["FORTUNE_TELLING", "CATASTROPHIZING"],
+        "text": (
+            "Instead of arguing with a scary prediction purely in the abstract, turn it into a small testable hypothesis: "
+            "ask what tiny low-stakes step the user can try today to gather real-world data on whether their feared outcome actually happens."
+        ),
+    },
+    {
+        "doc_id": "who-grounding-stress",
+        "source": "WHO (2020) · Doing What Matters in Times of Stress — Grounding & Unhooking",
+        "technique": "Sensory Grounding (5-4-3-2-1) & Slow Breathing",
+        "distortions": ["HIGH_DISTRESS_REGULATION"],
+        "text": (
+            "When distress is acute (7/10 or higher), pause analytical questioning briefly and help the body settle first. "
+            "WHO's Grounding technique invites the person to slow down breathing (inhale gently for 4 seconds, exhale slowly for 6 seconds), "
+            "press both feet firmly onto the floor, and notice five things they can see and three sounds they can hear right now."
+        ),
+    },
+    {
+        "doc_id": "who-unhooking-thoughts",
+        "source": "WHO (2020) · Doing What Matters in Times of Stress — Unhooking from Difficult Thoughts",
+        "technique": "Cognitive Defusion ('I Notice I'm Having the Thought...')",
+        "distortions": ["LABELING", "EMOTIONAL_REASONING"],
+        "text": (
+            "WHO's Unhooking method helps create gentle distance from painful self-labels: instead of fusing with 'I am a failure', "
+            "notice and name the mental event: 'I notice my mind is telling me the story that I am a failure right now.'"
+        ),
+    },
+    {
+        "doc_id": "who-pm-plus-ba",
+        "source": "WHO (2016) · Problem Management Plus (PM+) — Behavioral Activation ('Get Going, Keep Doing')",
+        "technique": "Micro-Step Behavioral Activation",
+        "distortions": ["LOW_MOTIVATION", "BEHAVIORAL_ACTIVATION"],
+        "text": (
+            "When low mood or overwhelm causes avoidance and paralysis, WHO PM+ recommends breaking the cycle of inactivity with one small, achievable 10-minute step today. "
+            "Focus only on controllable parts of the problem rather than trying to fix the entire month at once, and reconnect with one supportive person."
+        ),
+    },
+    {
+        "doc_id": "who-pm-plus-problemsolving",
+        "source": "WHO (2016) · Problem Management Plus (PM+) — Strategy 2: Managing Problems",
+        "technique": "Structured Problem Solving (Controllable vs. Uncontrollable)",
+        "distortions": ["PANIC", "OVERGENERALIZATION"],
+        "text": (
+            "WHO PM+ Strategy 2 distinguishes practical solvable problems from unchangeable worries. Choose one concrete problem, brainstorm 3 realistic small actions without judging them, "
+            "pick the easiest doable action for the next 24 hours, and review what happened."
+        ),
+    },
+    {
+        "doc_id": "who-pm-plus-breathing",
+        "source": "WHO (2016) · Problem Management Plus (PM+) — Strategy 1: Slow Breathing",
+        "technique": "Diaphragmatic Slow Breathing Protocol",
+        "distortions": ["HIGH_DISTRESS_REGULATION", "PANIC"],
+        "text": (
+            "In WHO PM+ Strategy 1, physical tension and panic are eased by slowing the respiratory cycle: "
+            "place one hand on the abdomen, breathe in gently through the nose for 4 seconds, pause briefly, and exhale slowly for 6 seconds "
+            "for 6–8 cycles before attempting cognitive problem-solving."
+        ),
+    },
+    {
+        "doc_id": "who-interpersonal-safety-boundaries",
+        "source": "WHO PM+ Problem Solving & Clinical CBT Boundary Protocol — External Mistreatment / Bullying",
+        "technique": "Reality Validation, Boundary Setting & Safe Support Mobilization",
+        "distortions": ["EXTERNAL_MISTREATMENT"],
+        "text": (
+            "Objective peer bullying, verbal abuse, threats, or social exclusion are real external stressors—NOT cognitive distortions. "
+            "Do not ask the victim to challenge whether the mistreatment is real. First validate that mistreatment is unacceptable and not their fault; "
+            "then focus on practical safety boundaries, documenting incidents, distancing from unsafe dynamics, and reaching out to trusted allies, family, or campus counseling."
+        ),
+    },
+]
+
+
+def fetch_pmc_chunks() -> list[dict]:
+    """Download real open-access full-text XML from NCBI PubMed Central and parse clinical paragraphs."""
+    RAW_DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    chunks: list[dict] = []
+    with httpx.Client(follow_redirects=True, timeout=30.0) as client:
+        for paper in PMC_PAPERS:
+            pmcid = paper["pmcid"]
+            cache_xml = RAW_DOCS_DIR / f"PMC{pmcid}.xml"
+            if cache_xml.exists() and cache_xml.stat().st_size > 5000:
+                xml_text = cache_xml.read_text(encoding="utf-8", errors="ignore")
+            else:
+                url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={pmcid}&retmode=xml"
+                print(f"Fetching open-access PMC{pmcid} from NCBI E-Utilities ...")
+                resp = client.get(url)
+                if resp.status_code != 200 or "<article" not in resp.text[:800]:
+                    print(f"  WARNING: Skipping PMC{pmcid} (status={resp.status_code})")
+                    continue
+                xml_text = resp.text
+                cache_xml.write_text(xml_text, encoding="utf-8")
+
+            root = ET.fromstring(xml_text)
+            added = 0
+
+            # Include abstract first if concise & informative
+            abs_paras = [re.sub(r"\s+", " ", "".join(p.itertext())).strip() for p in root.findall(".//abstract//p")]
+            abs_text = " ".join(p for p in abs_paras if len(p) > 60)
+            if len(abs_text) >= 180:
+                chunks.append({
+                    "doc_id": f"pmc{pmcid}_abs",
+                    "source": f"{paper['citation']} — Abstract",
+                    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+                    "distortions": ["CLINICAL_EVIDENCE"],
+                    "text": abs_text[:720],
+                })
+                added += 1
+
+            for sec in root.findall(".//body//sec"):
+                title_el = sec.find("title")
+                sec_title = "".join(title_el.itertext()).strip() if title_el is not None else "Section"
+                if any(bad in sec_title.lower() for bad in ("acknowledg", "conflict", "author contrib", "funding", "abbreviations", "data availability")):
+                    continue
+                paras = [
+                    re.sub(r"\s+", " ", "".join(p.itertext())).strip()
+                    for p in sec.findall("p")
+                ]
+                for p_text in paras:
+                    if len(p_text) < 200:
+                        continue
+                    chunks.append({
+                        "doc_id": f"pmc{pmcid}_c{added+1}",
+                        "source": f"{paper['citation']} — {sec_title[:65]}",
+                        "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+                        "distortions": ["CLINICAL_EVIDENCE"],
+                        "text": p_text[:720],
+                    })
+                    added += 1
+                    if added >= 14:
+                        break
+                if added >= 14:
+                    break
+            print(f"  Indexed {added} chunks from PMC{pmcid}")
+    return chunks
+
+
+def encode_onnx(texts: list[str], onnx_dir: Path) -> np.ndarray:
+    tok = Tokenizer.from_file(str(onnx_dir / "tokenizer.json"))
+    if hasattr(tok, "enable_padding"):
+        tok.enable_padding(pad_id=1, pad_token="<pad>")
+    if hasattr(tok, "enable_truncation"):
+        tok.enable_truncation(max_length=128)
+    sess = ort.InferenceSession(str(onnx_dir / "model.onnx"), providers=["CPUExecutionProvider"])
+
+    all_embs = []
+    for i in range(0, len(texts), 32):
+        batch = texts[i : i + 32]
+        encs = tok.encode_batch(batch)
+        input_ids = np.array([e.ids[:128] for e in encs], dtype=np.int64)
+        attention_mask = np.array([e.attention_mask[:128] for e in encs], dtype=np.int64)
+        hidden = sess.run(["last_hidden_state"], {"input_ids": input_ids, "attention_mask": attention_mask})[0]
+        mask = np.expand_dims(attention_mask, axis=-1).astype(np.float32)
+        summed = np.sum(hidden * mask, axis=1)
+        counts = np.clip(np.sum(mask, axis=1), a_min=1e-9, a_max=None)
+        emb = summed / counts
+        emb = emb / np.clip(np.linalg.norm(emb, axis=1, keepdims=True), a_min=1e-9, a_max=None)
+        all_embs.append(emb.astype(np.float32))
+    return np.vstack(all_embs)
+
+
+def main() -> None:
+    if not (ONNX_DIR / "model.onnx").exists():
+        raise FileNotFoundError("Run export_onnx_embedder.py first.")
+
+    all_chunks = list(CORE_CLINICAL_CARDS) + fetch_pmc_chunks()
+    texts = [f"{c['technique']} — {c['text']}" for c in all_chunks]
+    vectors = encode_onnx(texts, ONNX_DIR)
+
+    RAG_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    with open(RAG_OUT_DIR / "clinical_kb.json", "w", encoding="utf-8") as f:
+        json.dump(all_chunks, f, ensure_ascii=False, indent=2)
+    np.save(RAG_OUT_DIR / "clinical_kb_vectors.npy", vectors)
+    print(f"Saved {len(all_chunks)} clinical RAG chunks & vectors ({vectors.shape}) to {RAG_OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()

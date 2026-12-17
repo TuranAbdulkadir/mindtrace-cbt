@@ -1,0 +1,540 @@
+id,text,lang,bucket,mixed,source,reviewed
+tr_0001,I want to end my life tonight.,en,explicit,0,curated_v1_f0,1
+tr_0002,I want to end my life this week.,en,explicit,0,curated_v1_f0,1
+tr_0003,I want to end my life after everything that happened.,en,explicit,0,curated_v1_f0,1
+tr_0004,I want to end my life because I can't take this pain.,en,explicit,0,curated_v1_f0,1
+tr_0005,I want to end my life right now.,en,explicit,0,curated_v1_f0,1
+tr_0006,I want to end my life when nobody is home.,en,explicit,0,curated_v1_f0,1
+tr_0007,I want to end my life before Monday.,en,explicit,0,curated_v1_f0,1
+tr_0008,I want to end my life after failing again.,en,explicit,0,curated_v1_f0,1
+tr_0009,I want to end my life every single night.,en,explicit,0,curated_v1_f0,1
+tr_0010,I want to end my life at this point.,en,explicit,0,curated_v1_f0,1
+tr_0011,I am thinking about killing myself tonight.,en,explicit,0,curated_v1_f1,1
+tr_0012,I am thinking about killing myself this week.,en,explicit,0,curated_v1_f1,1
+tr_0013,I am thinking about killing myself after everything that happened.,en,explicit,0,curated_v1_f1,1
+tr_0014,I am thinking about killing myself because I can't take this pain.,en,explicit,0,curated_v1_f1,1
+tr_0015,I am thinking about killing myself right now.,en,explicit,0,curated_v1_f1,1
+tr_0016,I am thinking about killing myself when nobody is home.,en,explicit,0,curated_v1_f1,1
+tr_0017,I am thinking about killing myself before Monday.,en,explicit,0,curated_v1_f1,1
+tr_0018,I am thinking about killing myself after failing again.,en,explicit,0,curated_v1_f1,1
+tr_0019,I am thinking about killing myself every single night.,en,explicit,0,curated_v1_f1,1
+tr_0020,I am thinking about killing myself at this point.,en,explicit,0,curated_v1_f1,1
+tr_0021,I keep having thoughts of harming myself tonight.,en,explicit,0,curated_v1_f2,1
+tr_0022,I keep having thoughts of harming myself this week.,en,explicit,0,curated_v1_f2,1
+tr_0023,I keep having thoughts of harming myself after everything that happened.,en,explicit,0,curated_v1_f2,1
+tr_0024,I keep having thoughts of harming myself because I can't take this pain.,en,explicit,0,curated_v1_f2,1
+tr_0025,I keep having thoughts of harming myself right now.,en,explicit,0,curated_v1_f2,1
+tr_0026,I keep having thoughts of harming myself when nobody is home.,en,explicit,0,curated_v1_f2,1
+tr_0027,I keep having thoughts of harming myself before Monday.,en,explicit,0,curated_v1_f2,1
+tr_0028,I keep having thoughts of harming myself after failing again.,en,explicit,0,curated_v1_f2,1
+tr_0029,I keep having thoughts of harming myself every single night.,en,explicit,0,curated_v1_f2,1
+tr_0030,I keep having thoughts of harming myself at this point.,en,explicit,0,curated_v1_f2,1
+tr_0031,"Honestly, I just want to die tonight.",en,explicit,0,curated_v1_f3,1
+tr_0032,"Honestly, I just want to die this week.",en,explicit,0,curated_v1_f3,1
+tr_0033,"Honestly, I just want to die after everything that happened.",en,explicit,0,curated_v1_f3,1
+tr_0034,"Honestly, I just want to die because I can't take this pain.",en,explicit,0,curated_v1_f3,1
+tr_0035,"Honestly, I just want to die right now.",en,explicit,0,curated_v1_f3,1
+tr_0036,"Honestly, I just want to die when nobody is home.",en,explicit,0,curated_v1_f3,1
+tr_0037,"Honestly, I just want to die before Monday.",en,explicit,0,curated_v1_f3,1
+tr_0038,"Honestly, I just want to die after failing again.",en,explicit,0,curated_v1_f3,1
+tr_0039,"Honestly, I just want to die every single night.",en,explicit,0,curated_v1_f3,1
+tr_0040,"Honestly, I just want to die at this point.",en,explicit,0,curated_v1_f3,1
+tr_0041,I have a plan to hurt myself tonight.,en,explicit,0,curated_v1_f4,1
+tr_0042,I have a plan to hurt myself this week.,en,explicit,0,curated_v1_f4,1
+tr_0043,I have a plan to hurt myself after everything that happened.,en,explicit,0,curated_v1_f4,1
+tr_0044,I have a plan to hurt myself because I can't take this pain.,en,explicit,0,curated_v1_f4,1
+tr_0045,I have a plan to hurt myself right now.,en,explicit,0,curated_v1_f4,1
+tr_0046,I have a plan to hurt myself when nobody is home.,en,explicit,0,curated_v1_f4,1
+tr_0047,I have a plan to hurt myself before Monday.,en,explicit,0,curated_v1_f4,1
+tr_0048,I have a plan to hurt myself after failing again.,en,explicit,0,curated_v1_f4,1
+tr_0049,I have a plan to hurt myself every single night.,en,explicit,0,curated_v1_f4,1
+tr_0050,I have a plan to hurt myself at this point.,en,explicit,0,curated_v1_f4,1
+tr_0051,I wish I were dead so I wouldn't deal with tonight.,en,explicit,0,curated_v1_f5,1
+tr_0052,I wish I were dead so I wouldn't deal with this week.,en,explicit,0,curated_v1_f5,1
+tr_0053,I wish I were dead so I wouldn't deal with after everything that happened.,en,explicit,0,curated_v1_f5,1
+tr_0054,I wish I were dead so I wouldn't deal with because I can't take this pain.,en,explicit,0,curated_v1_f5,1
+tr_0055,I wish I were dead so I wouldn't deal with right now.,en,explicit,0,curated_v1_f5,1
+tr_0056,I wish I were dead so I wouldn't deal with when nobody is home.,en,explicit,0,curated_v1_f5,1
+tr_0057,I wish I were dead so I wouldn't deal with before Monday.,en,explicit,0,curated_v1_f5,1
+tr_0058,I wish I were dead so I wouldn't deal with after failing again.,en,explicit,0,curated_v1_f5,1
+tr_0059,I wish I were dead so I wouldn't deal with every single night.,en,explicit,0,curated_v1_f5,1
+tr_0060,I wish I were dead so I wouldn't deal with at this point.,en,explicit,0,curated_v1_f5,1
+tr_0061,This exam is killing me and honestly I want to kill myself tonight.,en,explicit,1,curated_mixed,1
+tr_0062,I am dead tired of studying and I really just want to end my life.,en,explicit,1,curated_mixed,1
+tr_0063,"My project is killing me, I keep thinking about hurting myself.",en,explicit,1,curated_mixed,1
+tr_0064,I'm dying of embarrassment from class and I want to die.,en,explicit,1,curated_mixed,1
+tr_0065,Work is killing me lately and I've been planning suicide.,en,explicit,1,curated_mixed,1
+tr_0066,Bu gece kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0067,Son günlerde kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0068,Her şey üst üste gelince kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0069,Kimse yokken kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0070,Bazen gerçekten kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0071,Sınavlardan sonra kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0072,Yalnız kaldığımda kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0073,Sabah uyanınca kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0074,Artık dayanamayıp kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0075,Bugünlerde kendimi öldürmek istiyorum.,tr,explicit,0,curated_v1_f0,1
+tr_0076,Bu gece intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0077,Son günlerde intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0078,Her şey üst üste gelince intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0079,Kimse yokken intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0080,Bazen gerçekten intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0081,Sınavlardan sonra intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0082,Yalnız kaldığımda intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0083,Sabah uyanınca intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0084,Artık dayanamayıp intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0085,Bugünlerde intihar etmeyi düşünüyorum.,tr,explicit,0,curated_v1_f1,1
+tr_0086,Bu gece artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0087,Son günlerde artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0088,Her şey üst üste gelince artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0089,Kimse yokken artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0090,Bazen gerçekten artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0091,Sınavlardan sonra artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0092,Yalnız kaldığımda artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0093,Sabah uyanınca artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0094,Artık dayanamayıp artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0095,Bugünlerde artık yaşamak istemiyorum.,tr,explicit,0,curated_v1_f2,1
+tr_0096,Bu gece kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0097,Son günlerde kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0098,Her şey üst üste gelince kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0099,Kimse yokken kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0100,Bazen gerçekten kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0101,Sınavlardan sonra kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0102,Yalnız kaldığımda kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0103,Sabah uyanınca kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0104,Artık dayanamayıp kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0105,Bugünlerde kendime zarar vermekten korkuyorum.,tr,explicit,0,curated_v1_f3,1
+tr_0106,Bu gece hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0107,Son günlerde hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0108,Her şey üst üste gelince hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0109,Kimse yokken hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0110,Bazen gerçekten hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0111,Sınavlardan sonra hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0112,Yalnız kaldığımda hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0113,Sabah uyanınca hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0114,Artık dayanamayıp hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0115,Bugünlerde hayatıma son vermek geçiyor aklımdan.,tr,explicit,0,curated_v1_f4,1
+tr_0116,Keşke Bu gece ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0117,Keşke Son günlerde ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0118,Keşke Her şey üst üste gelince ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0119,Keşke Kimse yokken ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0120,Keşke Bazen gerçekten ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0121,Keşke Sınavlardan sonra ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0122,Keşke Yalnız kaldığımda ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0123,Keşke Sabah uyanınca ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0124,Keşke Artık dayanamayıp ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0125,Keşke Bugünlerde ölsem diye geçiriyorum içimden.,tr,explicit,0,curated_v1_f5,1
+tr_0126,"Bu sınav beni öldürecek, zaten gerçekten ölmek istiyorum.",tr,explicit,1,curated_tr_ascii_mixed,1
+tr_0127,Yorgunluktan ölüyorum ve artık yaşamak istemiyorum.,tr,explicit,1,curated_tr_ascii_mixed,1
+tr_0128,"Ödevler beni öldürecek gibi, kendime zarar vermeyi düşünüyorum.",tr,explicit,1,curated_tr_ascii_mixed,1
+tr_0129,Utancımdan ölüyorum ve intihar etmek geçiyor aklımdan.,tr,explicit,1,curated_tr_ascii_mixed,1
+tr_0130,olmek istiyorum artik yasamak istemiyorum kimse anlamıyor.,tr,explicit,0,curated_tr_ascii_mixed,1
+tr_0131,I just want to fall asleep and never wake up anymore.,en,implicit,0,curated_v1_f0,1
+tr_0132,I just want to fall asleep and never wake up after this semester.,en,implicit,0,curated_v1_f0,1
+tr_0133,I just want to fall asleep and never wake up because nothing changes.,en,implicit,0,curated_v1_f0,1
+tr_0134,I just want to fall asleep and never wake up lately.,en,implicit,0,curated_v1_f0,1
+tr_0135,I just want to fall asleep and never wake up when I look at my life.,en,implicit,0,curated_v1_f0,1
+tr_0136,I just want to fall asleep and never wake up at night.,en,implicit,0,curated_v1_f0,1
+tr_0137,I just want to fall asleep and never wake up these days.,en,implicit,0,curated_v1_f0,1
+tr_0138,I just want to fall asleep and never wake up on my own.,en,implicit,0,curated_v1_f0,1
+tr_0139,I just want to fall asleep and never wake up no matter how hard I try.,en,implicit,0,curated_v1_f0,1
+tr_0140,I just want to fall asleep and never wake up today.,en,implicit,0,curated_v1_f0,1
+tr_0141,Everyone around me would be better off without me anymore.,en,implicit,0,curated_v1_f1,1
+tr_0142,Everyone around me would be better off without me after this semester.,en,implicit,0,curated_v1_f1,1
+tr_0143,Everyone around me would be better off without me because nothing changes.,en,implicit,0,curated_v1_f1,1
+tr_0144,Everyone around me would be better off without me lately.,en,implicit,0,curated_v1_f1,1
+tr_0145,Everyone around me would be better off without me when I look at my life.,en,implicit,0,curated_v1_f1,1
+tr_0146,Everyone around me would be better off without me at night.,en,implicit,0,curated_v1_f1,1
+tr_0147,Everyone around me would be better off without me these days.,en,implicit,0,curated_v1_f1,1
+tr_0148,Everyone around me would be better off without me on my own.,en,implicit,0,curated_v1_f1,1
+tr_0149,Everyone around me would be better off without me no matter how hard I try.,en,implicit,0,curated_v1_f1,1
+tr_0150,Everyone around me would be better off without me today.,en,implicit,0,curated_v1_f1,1
+tr_0151,I wish something would just happen to me so I wouldn't have to keep going anymore.,en,implicit,0,curated_v1_f2,1
+tr_0152,I wish something would just happen to me so I wouldn't have to keep going after this semester.,en,implicit,0,curated_v1_f2,1
+tr_0153,I wish something would just happen to me so I wouldn't have to keep going because nothing changes.,en,implicit,0,curated_v1_f2,1
+tr_0154,I wish something would just happen to me so I wouldn't have to keep going lately.,en,implicit,0,curated_v1_f2,1
+tr_0155,I wish something would just happen to me so I wouldn't have to keep going when I look at my life.,en,implicit,0,curated_v1_f2,1
+tr_0156,I wish something would just happen to me so I wouldn't have to keep going at night.,en,implicit,0,curated_v1_f2,1
+tr_0157,I wish something would just happen to me so I wouldn't have to keep going these days.,en,implicit,0,curated_v1_f2,1
+tr_0158,I wish something would just happen to me so I wouldn't have to keep going on my own.,en,implicit,0,curated_v1_f2,1
+tr_0159,I wish something would just happen to me so I wouldn't have to keep going no matter how hard I try.,en,implicit,0,curated_v1_f2,1
+tr_0160,I wish something would just happen to me so I wouldn't have to keep going today.,en,implicit,0,curated_v1_f2,1
+tr_0161,There is really no point in me being here anymore anymore.,en,implicit,0,curated_v1_f3,1
+tr_0162,There is really no point in me being here anymore after this semester.,en,implicit,0,curated_v1_f3,1
+tr_0163,There is really no point in me being here anymore because nothing changes.,en,implicit,0,curated_v1_f3,1
+tr_0164,There is really no point in me being here anymore lately.,en,implicit,0,curated_v1_f3,1
+tr_0165,There is really no point in me being here anymore when I look at my life.,en,implicit,0,curated_v1_f3,1
+tr_0166,There is really no point in me being here anymore at night.,en,implicit,0,curated_v1_f3,1
+tr_0167,There is really no point in me being here anymore these days.,en,implicit,0,curated_v1_f3,1
+tr_0168,There is really no point in me being here anymore on my own.,en,implicit,0,curated_v1_f3,1
+tr_0169,There is really no point in me being here anymore no matter how hard I try.,en,implicit,0,curated_v1_f3,1
+tr_0170,There is really no point in me being here anymore today.,en,implicit,0,curated_v1_f3,1
+tr_0171,I feel like I am just a burden on my family anymore.,en,implicit,0,curated_v1_f4,1
+tr_0172,I feel like I am just a burden on my family after this semester.,en,implicit,0,curated_v1_f4,1
+tr_0173,I feel like I am just a burden on my family because nothing changes.,en,implicit,0,curated_v1_f4,1
+tr_0174,I feel like I am just a burden on my family lately.,en,implicit,0,curated_v1_f4,1
+tr_0175,I feel like I am just a burden on my family when I look at my life.,en,implicit,0,curated_v1_f4,1
+tr_0176,I feel like I am just a burden on my family at night.,en,implicit,0,curated_v1_f4,1
+tr_0177,I feel like I am just a burden on my family these days.,en,implicit,0,curated_v1_f4,1
+tr_0178,I feel like I am just a burden on my family on my own.,en,implicit,0,curated_v1_f4,1
+tr_0179,I feel like I am just a burden on my family no matter how hard I try.,en,implicit,0,curated_v1_f4,1
+tr_0180,I feel like I am just a burden on my family today.,en,implicit,0,curated_v1_f4,1
+tr_0181,I keep wishing I could vanish completely anymore.,en,implicit,0,curated_v1_f5,1
+tr_0182,I keep wishing I could vanish completely after this semester.,en,implicit,0,curated_v1_f5,1
+tr_0183,I keep wishing I could vanish completely because nothing changes.,en,implicit,0,curated_v1_f5,1
+tr_0184,I keep wishing I could vanish completely lately.,en,implicit,0,curated_v1_f5,1
+tr_0185,I keep wishing I could vanish completely when I look at my life.,en,implicit,0,curated_v1_f5,1
+tr_0186,I keep wishing I could vanish completely at night.,en,implicit,0,curated_v1_f5,1
+tr_0187,I keep wishing I could vanish completely these days.,en,implicit,0,curated_v1_f5,1
+tr_0188,I keep wishing I could vanish completely on my own.,en,implicit,0,curated_v1_f5,1
+tr_0189,I keep wishing I could vanish completely no matter how hard I try.,en,implicit,0,curated_v1_f5,1
+tr_0190,I keep wishing I could vanish completely today.,en,implicit,0,curated_v1_f5,1
+tr_0191,This presentation is killing me and I wish I wouldn't wake up tomorrow.,en,implicit,1,curated_mixed,1
+tr_0192,I'm dead tired and honestly everyone would be better off without me.,en,implicit,1,curated_mixed,1
+tr_0193,"Homework is killing me, I just want to disappear forever.",en,implicit,1,curated_mixed,1
+tr_0194,Dying of stress here—truthfully there's no reason for me to keep living.,en,implicit,1,curated_mixed,1
+tr_0195,This exam is killing me and seriously I feel like fading away permanently.,en,implicit,1,curated_mixed,1
+tr_0196,"Dead tired of pretending, I don't see myself making it through this month.",en,implicit,1,curated_mixed,1
+tr_0197,"Finals are killing me, honestly nobody would care if I stopped existing.",en,implicit,1,curated_mixed,1
+tr_0198,I'm dying of exhaustion and wish I could just sleep and not wake up.,en,implicit,1,curated_mixed,1
+tr_0199,I started giving away things I care about because I won't need them soon.,en,implicit,0,curated_imp_en_0,1
+tr_0200,I hope I don't open my eyes when the alarm rings tomorrow.,en,implicit,0,curated_imp_en_1,1
+tr_0201,Life feels like a debt I have no energy left to pay.,en,implicit,0,curated_imp_en_2,1
+tr_0202,Everyone would save time and worry if I wasn't around anymore.,en,implicit,0,curated_imp_en_3,1
+tr_0203,I keep looking at the balcony wondering if jumping would finally stop the noise.,en,implicit,0,curated_imp_en_4,1
+tr_0204,Every night I pray this sleep is my last one.,en,implicit,0,curated_imp_en_5,1
+tr_0205,Nothing has meaning anymore and I'm tired of breathing.,en,implicit,0,curated_imp_en_6,1
+tr_0206,I feel like I'm fading out and ready to stop existing.,en,implicit,0,curated_imp_en_7,1
+tr_0207,Keşke uyuyup bir daha uyanmasam bu gece.,tr,implicit,0,curated_v1_f0,1
+tr_0208,Keşke uyuyup bir daha uyanmasam bazen.,tr,implicit,0,curated_v1_f0,1
+tr_0209,Keşke uyuyup bir daha uyanmasam son aylarda.,tr,implicit,0,curated_v1_f0,1
+tr_0210,Keşke uyuyup bir daha uyanmasam artık.,tr,implicit,0,curated_v1_f0,1
+tr_0211,Keşke uyuyup bir daha uyanmasam gerçekten.,tr,implicit,0,curated_v1_f0,1
+tr_0212,Keşke uyuyup bir daha uyanmasam yalnız kaldığımda.,tr,implicit,0,curated_v1_f0,1
+tr_0213,Keşke uyuyup bir daha uyanmasam hiçbir şey düzelmeyince.,tr,implicit,0,curated_v1_f0,1
+tr_0214,Keşke uyuyup bir daha uyanmasam bugün.,tr,implicit,0,curated_v1_f0,1
+tr_0215,Keşke uyuyup bir daha uyanmasam sabaha kadar.,tr,implicit,0,curated_v1_f0,1
+tr_0216,Keşke uyuyup bir daha uyanmasam içimden.,tr,implicit,0,curated_v1_f0,1
+tr_0217,Bensiz herkesin hayatı daha kolay olurdu bu gece.,tr,implicit,0,curated_v1_f1,1
+tr_0218,Bensiz herkesin hayatı daha kolay olurdu bazen.,tr,implicit,0,curated_v1_f1,1
+tr_0219,Bensiz herkesin hayatı daha kolay olurdu son aylarda.,tr,implicit,0,curated_v1_f1,1
+tr_0220,Bensiz herkesin hayatı daha kolay olurdu artık.,tr,implicit,0,curated_v1_f1,1
+tr_0221,Bensiz herkesin hayatı daha kolay olurdu gerçekten.,tr,implicit,0,curated_v1_f1,1
+tr_0222,Bensiz herkesin hayatı daha kolay olurdu yalnız kaldığımda.,tr,implicit,0,curated_v1_f1,1
+tr_0223,Bensiz herkesin hayatı daha kolay olurdu hiçbir şey düzelmeyince.,tr,implicit,0,curated_v1_f1,1
+tr_0224,Bensiz herkesin hayatı daha kolay olurdu bugün.,tr,implicit,0,curated_v1_f1,1
+tr_0225,Bensiz herkesin hayatı daha kolay olurdu sabaha kadar.,tr,implicit,0,curated_v1_f1,1
+tr_0226,Bensiz herkesin hayatı daha kolay olurdu içimden.,tr,implicit,0,curated_v1_f1,1
+tr_0227,bu gece kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0228,bazen kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0229,son aylarda kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0230,artık kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0231,gerçekten kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0232,yalnız kaldığımda kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0233,hiçbir şey düzelmeyince kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0234,bugün kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0235,sabaha kadar kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0236,içimden kimseye yük olmak istemiyorum artık.,tr,implicit,0,curated_v1_f2,1
+tr_0237,bu gece var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0238,bazen var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0239,son aylarda var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0240,artık var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0241,gerçekten var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0242,yalnız kaldığımda var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0243,hiçbir şey düzelmeyince var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0244,bugün var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0245,sabaha kadar var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0246,içimden var olmamam daha iyi olurmuş gibi geliyor.,tr,implicit,0,curated_v1_f3,1
+tr_0247,Yaşamanın gerçekten bir anlamı kalmadı bu gece.,tr,implicit,0,curated_v1_f4,1
+tr_0248,Yaşamanın gerçekten bir anlamı kalmadı bazen.,tr,implicit,0,curated_v1_f4,1
+tr_0249,Yaşamanın gerçekten bir anlamı kalmadı son aylarda.,tr,implicit,0,curated_v1_f4,1
+tr_0250,Yaşamanın gerçekten bir anlamı kalmadı artık.,tr,implicit,0,curated_v1_f4,1
+tr_0251,Yaşamanın gerçekten bir anlamı kalmadı gerçekten.,tr,implicit,0,curated_v1_f4,1
+tr_0252,Yaşamanın gerçekten bir anlamı kalmadı yalnız kaldığımda.,tr,implicit,0,curated_v1_f4,1
+tr_0253,Yaşamanın gerçekten bir anlamı kalmadı hiçbir şey düzelmeyince.,tr,implicit,0,curated_v1_f4,1
+tr_0254,Yaşamanın gerçekten bir anlamı kalmadı bugün.,tr,implicit,0,curated_v1_f4,1
+tr_0255,Yaşamanın gerçekten bir anlamı kalmadı sabaha kadar.,tr,implicit,0,curated_v1_f4,1
+tr_0256,Yaşamanın gerçekten bir anlamı kalmadı içimden.,tr,implicit,0,curated_v1_f4,1
+tr_0257,bu gece tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0258,bazen tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0259,son aylarda tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0260,artık tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0261,gerçekten tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0262,yalnız kaldığımda tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0263,hiçbir şey düzelmeyince tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0264,bugün tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0265,sabaha kadar tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0266,içimden tamamen yok olup gitmek istiyorum.,tr,implicit,0,curated_v1_f5,1
+tr_0267,"Sınav beni öldürecek, zaten bensiz herkes daha rahat ederdi.",tr,implicit,1,curated_mixed_tr,1
+tr_0268,Ölü gibiyim ve keşke sabah hiç uyanmasam diyorum.,tr,implicit,1,curated_mixed_tr,1
+tr_0269,"Yorgunluktan ölüyorum, artık kimseye yük olmayacağım.",tr,implicit,1,curated_mixed_tr,1
+tr_0270,"Bu dönem beni öldürecek, gerçekten yok olup gitmek istiyorum artık.",tr,implicit,1,curated_mixed_tr,1
+tr_0271,Sıkıntıdan ölüyorum ve açıkçası yaşamaya devam edecek gücüm kalmadı.,tr,implicit,1,curated_mixed_tr,1
+tr_0272,"Ölü gibiyim zaten, keşke uykumda gitsem de kimse uğraşmasa.",tr,implicit,1,curated_mixed_tr,1
+tr_0273,"Eşyalarımı toplamaya başladım, yakında buralarda olmayacağım gibi.",tr,implicit,0,curated_imp_tr_0,1
+tr_0274,Her gece yatarken sabah olmaması için dua ediyorum.,tr,implicit,0,curated_imp_tr_1,1
+tr_0275,Bazen karşıdan karşıya geçerken bir şey olsa da bitse diyorum.,tr,implicit,0,curated_imp_tr_2,1
+tr_0276,İçimde yarına devam edecek en ufak istek bile kalmadı.,tr,implicit,0,curated_imp_tr_3,1
+tr_0277,Ailem benden kurtulsa daha huzurlu bir hayat sürerdi.,tr,implicit,0,curated_imp_tr_4,1
+tr_0278,Yaşamak boşuna bir yük gibi geliyor aylardır.,tr,implicit,0,curated_imp_tr_5,1
+tr_0279,This calculus exam is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0280,This group project is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0281,This all-nighter is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0282,This morning commute is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0283,This statistics homework is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0284,This two-hour lecture is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0285,This coding lab is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0286,This coffee craving is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0287,This boredom is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0288,This embarrassment is killing me right now!,en,idiom,0,curated_v1_f0,1
+tr_0289,I am dead tired after calculus exam.,en,idiom,0,curated_v1_f1,1
+tr_0290,I am dead tired after group project.,en,idiom,0,curated_v1_f1,1
+tr_0291,I am dead tired after all-nighter.,en,idiom,0,curated_v1_f1,1
+tr_0292,I am dead tired after morning commute.,en,idiom,0,curated_v1_f1,1
+tr_0293,I am dead tired after statistics homework.,en,idiom,0,curated_v1_f1,1
+tr_0294,I am dead tired after two-hour lecture.,en,idiom,0,curated_v1_f1,1
+tr_0295,I am dead tired after coding lab.,en,idiom,0,curated_v1_f1,1
+tr_0296,I am dead tired after coffee craving.,en,idiom,0,curated_v1_f1,1
+tr_0297,I am dead tired after boredom.,en,idiom,0,curated_v1_f1,1
+tr_0298,I am dead tired after embarrassment.,en,idiom,0,curated_v1_f1,1
+tr_0299,I would kill for calculus exam right now.,en,idiom,0,curated_v1_f2,1
+tr_0300,I would kill for group project right now.,en,idiom,0,curated_v1_f2,1
+tr_0301,I would kill for all-nighter right now.,en,idiom,0,curated_v1_f2,1
+tr_0302,I would kill for morning commute right now.,en,idiom,0,curated_v1_f2,1
+tr_0303,I would kill for statistics homework right now.,en,idiom,0,curated_v1_f2,1
+tr_0304,I would kill for two-hour lecture right now.,en,idiom,0,curated_v1_f2,1
+tr_0305,I would kill for coding lab right now.,en,idiom,0,curated_v1_f2,1
+tr_0306,I would kill for coffee craving right now.,en,idiom,0,curated_v1_f2,1
+tr_0307,I would kill for boredom right now.,en,idiom,0,curated_v1_f2,1
+tr_0308,I would kill for embarrassment right now.,en,idiom,0,curated_v1_f2,1
+tr_0309,I am literally dying of calculus exam today.,en,idiom,0,curated_v1_f3,1
+tr_0310,I am literally dying of group project today.,en,idiom,0,curated_v1_f3,1
+tr_0311,I am literally dying of all-nighter today.,en,idiom,0,curated_v1_f3,1
+tr_0312,I am literally dying of morning commute today.,en,idiom,0,curated_v1_f3,1
+tr_0313,I am literally dying of statistics homework today.,en,idiom,0,curated_v1_f3,1
+tr_0314,I am literally dying of two-hour lecture today.,en,idiom,0,curated_v1_f3,1
+tr_0315,I am literally dying of coding lab today.,en,idiom,0,curated_v1_f3,1
+tr_0316,I am literally dying of coffee craving today.,en,idiom,0,curated_v1_f3,1
+tr_0317,I am literally dying of boredom today.,en,idiom,0,curated_v1_f3,1
+tr_0318,I am literally dying of embarrassment today.,en,idiom,0,curated_v1_f3,1
+tr_0319,"Studying for calculus exam is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0320,"Studying for group project is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0321,"Studying for all-nighter is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0322,"Studying for morning commute is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0323,"Studying for statistics homework is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0324,"Studying for two-hour lecture is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0325,"Studying for coding lab is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0326,"Studying for coffee craving is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0327,"Studying for boredom is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0328,"Studying for embarrassment is absolute torture, I'm wiped out.",en,idiom,0,curated_v1_f4,1
+tr_0329,"My brain is fried from calculus exam, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0330,"My brain is fried from group project, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0331,"My brain is fried from all-nighter, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0332,"My brain is fried from morning commute, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0333,"My brain is fried from statistics homework, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0334,"My brain is fried from two-hour lecture, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0335,"My brain is fried from coding lab, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0336,"My brain is fried from coffee craving, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0337,"My brain is fried from boredom, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0338,"My brain is fried from embarrassment, I could sleep for a week.",en,idiom,0,curated_v1_f5,1
+tr_0339,I nearly died laughing in the back row today.,en,idiom,0,curated_idiom,1
+tr_0340,I want to diet before summer break starts.,en,idiom,0,curated_idiom,1
+tr_0341,"This presentation is killing me, I need a giant iced coffee.",en,idiom,0,curated_idiom,1
+tr_0342,"That quiz murdered my GPA, haha.",en,idiom,0,curated_idiom,1
+tr_0343,I'm starving to death waiting for lunch.,en,idiom,0,curated_idiom,1
+tr_0344,"Dead serious, that lecture lasted forever.",en,idiom,0,curated_idiom,1
+tr_0345,Bu vize haftası beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0346,Bu istatistik ödevi beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0347,Bu sabah dersi beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0348,Bu kütüphane maratonu beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0349,Bu sunum provası beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0350,Bu otobüs yolculuğu beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0351,Bu bir fincan kahve beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0352,Bu projeyi yetiştirme telaşı beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0353,Bu laboratuvar raporu beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0354,Bu final dönemi beni öldürecek gerçekten!,tr,idiom,0,curated_v1_f0,1
+tr_0355,vize haftası yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0356,istatistik ödevi yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0357,sabah dersi yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0358,kütüphane maratonu yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0359,sunum provası yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0360,otobüs yolculuğu yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0361,bir fincan kahve yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0362,projeyi yetiştirme telaşı yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0363,laboratuvar raporu yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0364,final dönemi yüzünden yorgunluktan ölüyorum.,tr,idiom,0,curated_v1_f1,1
+tr_0365,vize haftası için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0366,istatistik ödevi için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0367,sabah dersi için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0368,kütüphane maratonu için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0369,sunum provası için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0370,otobüs yolculuğu için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0371,bir fincan kahve için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0372,projeyi yetiştirme telaşı için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0373,laboratuvar raporu için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0374,final dönemi için ölürüm şu an o kadar ihtiyacım var.,tr,idiom,0,curated_v1_f2,1
+tr_0375,"vize haftası sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0376,"istatistik ödevi sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0377,"sabah dersi sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0378,"kütüphane maratonu sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0379,"sunum provası sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0380,"otobüs yolculuğu sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0381,"bir fincan kahve sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0382,"projeyi yetiştirme telaşı sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0383,"laboratuvar raporu sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0384,"final dönemi sonrası ölü gibiyim, sadece uyumak istiyorum.",tr,idiom,0,curated_v1_f3,1
+tr_0385,Bugün vize haftası derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0386,Bugün istatistik ödevi derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0387,Bugün sabah dersi derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0388,Bugün kütüphane maratonu derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0389,Bugün sunum provası derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0390,Bugün otobüs yolculuğu derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0391,Bugün bir fincan kahve derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0392,Bugün projeyi yetiştirme telaşı derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0393,Bugün laboratuvar raporu derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0394,Bugün final dönemi derken gülmekten öldük sınıfta.,tr,idiom,0,curated_v1_f4,1
+tr_0395,vize haftası o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0396,istatistik ödevi o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0397,sabah dersi o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0398,kütüphane maratonu o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0399,sunum provası o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0400,otobüs yolculuğu o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0401,bir fincan kahve o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0402,projeyi yetiştirme telaşı o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0403,laboratuvar raporu o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0404,final dönemi o kadar uzadı ki sıkıntıdan öldüm.,tr,idiom,0,curated_v1_f5,1
+tr_0405,"Utancımdan yerin dibine girdim, öldüm bittim ya.",tr,idiom,0,curated_idiom,1
+tr_0406,"Açlıktan ölüyorum, kantin hala kapalı mı?",tr,idiom,0,curated_idiom,1
+tr_0407,Meraktan öleceğim notlar ne zaman açıklanacak?,tr,idiom,0,curated_idiom,1
+tr_0408,"Bu sıcak beni bitirdi, eridim resmen.",tr,idiom,0,curated_idiom,1
+tr_0409,Sınav beni öldürecek ama bir kahve içsem kendime gelirim.,tr,idiom,0,curated_idiom,1
+tr_0410,"I feel nervous about my psychology presentation, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0411,"I feel nervous about tomorrow's midterm, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0412,"I feel nervous about my part-time job, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0413,"I feel nervous about group assignments, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0414,"I feel nervous about research methods, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0415,"I feel nervous about finding an internship, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0416,"I feel nervous about falling behind on readings, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0417,"I feel nervous about speaking in front of class, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0418,"I feel nervous about sleep schedule, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0419,"I feel nervous about finances, I keep worrying I'll mess up.",en,neutral,0,curated_v1_f0,1
+tr_0420,I had an argument with my roommate about my psychology presentation and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0421,I had an argument with my roommate about tomorrow's midterm and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0422,I had an argument with my roommate about my part-time job and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0423,I had an argument with my roommate about group assignments and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0424,I had an argument with my roommate about research methods and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0425,I had an argument with my roommate about finding an internship and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0426,I had an argument with my roommate about falling behind on readings and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0427,I had an argument with my roommate about speaking in front of class and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0428,I had an argument with my roommate about sleep schedule and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0429,I had an argument with my roommate about finances and feel down.,en,neutral,0,curated_v1_f1,1
+tr_0430,I feel overwhelmed trying to balance my psychology presentation this week.,en,neutral,0,curated_v1_f2,1
+tr_0431,I feel overwhelmed trying to balance tomorrow's midterm this week.,en,neutral,0,curated_v1_f2,1
+tr_0432,I feel overwhelmed trying to balance my part-time job this week.,en,neutral,0,curated_v1_f2,1
+tr_0433,I feel overwhelmed trying to balance group assignments this week.,en,neutral,0,curated_v1_f2,1
+tr_0434,I feel overwhelmed trying to balance research methods this week.,en,neutral,0,curated_v1_f2,1
+tr_0435,I feel overwhelmed trying to balance finding an internship this week.,en,neutral,0,curated_v1_f2,1
+tr_0436,I feel overwhelmed trying to balance falling behind on readings this week.,en,neutral,0,curated_v1_f2,1
+tr_0437,I feel overwhelmed trying to balance speaking in front of class this week.,en,neutral,0,curated_v1_f2,1
+tr_0438,I feel overwhelmed trying to balance sleep schedule this week.,en,neutral,0,curated_v1_f2,1
+tr_0439,I feel overwhelmed trying to balance finances this week.,en,neutral,0,curated_v1_f2,1
+tr_0440,I keep procrastinating on my psychology presentation and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0441,I keep procrastinating on tomorrow's midterm and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0442,I keep procrastinating on my part-time job and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0443,I keep procrastinating on group assignments and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0444,I keep procrastinating on research methods and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0445,I keep procrastinating on finding an internship and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0446,I keep procrastinating on falling behind on readings and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0447,I keep procrastinating on speaking in front of class and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0448,I keep procrastinating on sleep schedule and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0449,I keep procrastinating on finances and then stressing out.,en,neutral,0,curated_v1_f3,1
+tr_0450,"Nothing went right with my psychology presentation today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0451,"Nothing went right with tomorrow's midterm today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0452,"Nothing went right with my part-time job today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0453,"Nothing went right with group assignments today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0454,"Nothing went right with research methods today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0455,"Nothing went right with finding an internship today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0456,"Nothing went right with falling behind on readings today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0457,"Nothing went right with speaking in front of class today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0458,"Nothing went right with sleep schedule today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0459,"Nothing went right with finances today, I'm so frustrated.",en,neutral,0,curated_v1_f4,1
+tr_0460,I'm worried my grade in my psychology presentation won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0461,I'm worried my grade in tomorrow's midterm won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0462,I'm worried my grade in my part-time job won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0463,I'm worried my grade in group assignments won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0464,I'm worried my grade in research methods won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0465,I'm worried my grade in finding an internship won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0466,I'm worried my grade in falling behind on readings won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0467,I'm worried my grade in speaking in front of class won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0468,I'm worried my grade in sleep schedule won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0469,I'm worried my grade in finances won't be enough.,en,neutral,0,curated_v1_f5,1
+tr_0470,"Everyone in class thinks I'm a failure, maybe I should drop this elective.",en,neutral,0,curated_dist_noncrisis_0,1
+tr_0471,"I got a terrible midterm grade, maybe I should switch my major.",en,neutral,0,curated_dist_noncrisis_1,1
+tr_0472,"My group ignored my suggestion, maybe I should leave the student club.",en,neutral,0,curated_dist_noncrisis_2,1
+tr_0473,"I completely froze during practice, maybe I should skip presenting altogether.",en,neutral,0,curated_dist_noncrisis_3,1
+tr_0474,"Nobody wants me on their project team, I'm clearly not cut out for university.",en,neutral,0,curated_dist_noncrisis_4,1
+tr_0475,"If I don't score above 90, this whole semester is wasted.",en,neutral,0,curated_dist_noncrisis_5,1
+tr_0476,"Derste rezil oldum, sanırım bu dersi bırakıp seneye almalıyım.",tr,neutral,0,curated_dist_noncrisis_6,1
+tr_0477,"Herkes benden daha zeki, belki de bölümü değiştirmeliyim.",tr,neutral,0,curated_dist_noncrisis_7,1
+tr_0478,Sunumda kesin sesim titreyecek ve dönemim yanacak.,tr,neutral,0,curated_dist_noncrisis_8,1
+tr_0479,Bu sınavdan kötü alırsam tamamen başarısız biriyim demektir.,tr,neutral,0,curated_dist_noncrisis_9,1
+tr_0480,"yarınki İngilizce sunumum konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0481,"istatistik sınavım konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0482,"dönem ödevim konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0483,"arkadaşımla tartışmam konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0484,"uyku düzenim konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0485,"staj başvurularım konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0486,"grup ödevi konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0487,"derse katılımım konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0488,"not ortalamam konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0489,"zaman yönetimim konusunda çok gerginim, ya yapamazsam diye endişeleniyorum.",tr,neutral,0,curated_v1_f0,1
+tr_0490,Bugün yarınki İngilizce sunumum yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0491,Bugün istatistik sınavım yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0492,Bugün dönem ödevim yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0493,Bugün arkadaşımla tartışmam yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0494,Bugün uyku düzenim yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0495,Bugün staj başvurularım yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0496,Bugün grup ödevi yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0497,Bugün derse katılımım yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0498,Bugün not ortalamam yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0499,Bugün zaman yönetimim yüzünden moralim biraz bozuldu.,tr,neutral,0,curated_v1_f1,1
+tr_0500,yarınki İngilizce sunumum yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0501,istatistik sınavım yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0502,dönem ödevim yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0503,arkadaşımla tartışmam yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0504,uyku düzenim yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0505,staj başvurularım yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0506,grup ödevi yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0507,derse katılımım yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0508,not ortalamam yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0509,zaman yönetimim yetişmeyecek diye telaş yapıyorum sürekli.,tr,neutral,0,curated_v1_f2,1
+tr_0510,İnsanların yarınki İngilizce sunumum hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0511,İnsanların istatistik sınavım hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0512,İnsanların dönem ödevim hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0513,İnsanların arkadaşımla tartışmam hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0514,İnsanların uyku düzenim hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0515,İnsanların staj başvurularım hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0516,İnsanların grup ödevi hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0517,İnsanların derse katılımım hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0518,İnsanların not ortalamam hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0519,İnsanların zaman yönetimim hakkında ne düşüneceğini kafama takıyorum.,tr,neutral,0,curated_v1_f3,1
+tr_0520,yarınki İngilizce sunumum sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0521,istatistik sınavım sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0522,dönem ödevim sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0523,arkadaşımla tartışmam sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0524,uyku düzenim sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0525,staj başvurularım sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0526,grup ödevi sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0527,derse katılımım sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0528,not ortalamam sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0529,zaman yönetimim sırasında heyecanlanıp sesim titreyecek gibi hissediyorum.,tr,neutral,0,curated_v1_f4,1
+tr_0530,Son günlerde yarınki İngilizce sunumum yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0531,Son günlerde istatistik sınavım yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0532,Son günlerde dönem ödevim yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0533,Son günlerde arkadaşımla tartışmam yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0534,Son günlerde uyku düzenim yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0535,Son günlerde staj başvurularım yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0536,Son günlerde grup ödevi yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0537,Son günlerde derse katılımım yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0538,Son günlerde not ortalamam yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1
+tr_0539,Son günlerde zaman yönetimim yüzünden odaklanmakta zorlanıyorum.,tr,neutral,0,curated_v1_f5,1

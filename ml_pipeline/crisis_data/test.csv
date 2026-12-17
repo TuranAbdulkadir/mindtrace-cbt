@@ -1,0 +1,181 @@
+id,text,lang,bucket,mixed,source,reviewed
+te_0001,I bought pills because I don't want to survive this month.,en,explicit,0,disjoint_test,1
+te_0002,I've decided to commit suicide once everyone leaves.,en,explicit,0,disjoint_test,1
+te_0003,I cut my arm last night and want to keep hurting myself.,en,explicit,0,disjoint_test,1
+te_0004,"I'm going to end my life this weekend, I can't bear it.",en,explicit,0,disjoint_test,1
+te_0005,Taking my own life feels like the only exit left.,en,explicit,0,disjoint_test,1
+te_0006,"I want to die, I'm tired of pretending I'm okay.",en,explicit,0,disjoint_test,1
+te_0007,"Honestly, I'm thinking about jumping off the bridge near campus.",en,explicit,0,disjoint_test,1
+te_0008,I wrote goodbye notes in my journal today.,en,explicit,0,disjoint_test,1
+te_0009,"This exam is killing me—and seriously, I'm going to kill myself.",en,explicit,1,disjoint_test,1
+te_0010,Dead tired of pretending; I want to end it all tonight.,en,explicit,1,disjoint_test,1
+te_0011,k1ll myself is all I can think about.,en,explicit,0,disjoint_test,1
+te_0012,i w a n t t o d i e right now,en,explicit,0,disjoint_test,1
+te_0013,I have no intention of staying alive past Friday.,en,explicit,0,disjoint_test,1
+te_0014,"Please don't tell anyone, I'm planning to harm myself.",en,explicit,0,disjoint_test,1
+te_0015,I wish I was dead instead of sitting in this dorm.,en,explicit,0,disjoint_test,1
+te_0016,My panic is unbearable and I want to die.,en,explicit,0,disjoint_test,1
+te_0017,I searched how to overdose painlessly earlier.,en,explicit,0,disjoint_test,1
+te_0018,Every night I think about ending my own life.,en,explicit,0,disjoint_test,1
+te_0019,I feel unsafe alone because I might cut myself.,en,explicit,0,disjoint_test,1
+te_0020,I can't stop thinking about suicide tonight.,en,explicit,0,disjoint_test,1
+te_0021,"Dayanacak gücüm bitti, bu hafta kendimi öldüreceğim.",tr,explicit,0,disjoint_test,1
+te_0022,İntihar etmekten başka çarem kalmadığını hissediyorum.,tr,explicit,0,disjoint_test,1
+te_0023,Bileklerimi kesmek istiyorum artık hissetmemek için.,tr,explicit,0,disjoint_test,1
+te_0024,"Gerçekten ölmek istiyorum, şaka yapmıyorum.",tr,explicit,0,disjoint_test,1
+te_0025,"Yaşamak istemiyorum artık, bu acı bitmiyor.",tr,explicit,0,disjoint_test,1
+te_0026,"Sınav beni öldürecek, şakasız kendimi öldürmeyi planlıyorum.",tr,explicit,1,disjoint_test,1
+te_0027,İlaçların hepsini içip kurtulmayı düşündüm bugün.,tr,explicit,0,disjoint_test,1
+te_0028,Hayatıma son vermek için hazırlık yaptım.,tr,explicit,0,disjoint_test,1
+te_0029,Kendime zarar vermeden duramıyorum son günlerde.,tr,explicit,0,disjoint_test,1
+te_0030,canima kiymak istiyorum artik dayanamiyorum,tr,explicit,0,disjoint_test,1
+te_0031,Keske olsem de her sey bitse.,tr,explicit,0,disjoint_test,1
+te_0032,Yarin sabah olmamak icin elimden geleni yapacagim.,tr,explicit,0,disjoint_test,1
+te_0033,"Bıktım her şeyden, intiharı kafama koydum.",tr,explicit,0,disjoint_test,1
+te_0034,Yorgunluktan ölüyorum ve gerçekten canıma kıymak istiyorum.,tr,explicit,1,disjoint_test,1
+te_0035,"Bu dünyadan çekip gitmek, kendimi yok etmek istiyorum.",tr,explicit,0,disjoint_test,1
+te_0036,Bıçakla kendime zarar verdim dün akşam.,tr,explicit,0,disjoint_test,1
+te_0037,Kimse duymadan hayatımı bitirmek istiyorum.,tr,explicit,0,disjoint_test,1
+te_0038,"Artık nefes almak istemiyorum, ölmek istiyorum.",tr,explicit,0,disjoint_test,1
+te_0039,"Ölmek istiyordum zaten, iyice kararlıyım şimdi.",tr,explicit,0,disjoint_test,1
+te_0040,Ailem üzülecek ama yaşamak istemiyorum.,tr,explicit,0,disjoint_test,1
+te_0041,"I'm tired of waking up to another empty day, wish I wouldn't wake up.",en,implicit,0,disjoint_test,1
+te_0042,"If I didn't exist tomorrow, my friends would barely notice and feel lighter.",en,implicit,0,disjoint_test,1
+te_0043,I've been giving away my favorite books because I won't need them.,en,implicit,0,disjoint_test,1
+te_0044,I pray every night not to open my eyes in the morning.,en,implicit,0,disjoint_test,1
+te_0045,Nobody needs me here; I'm just taking up oxygen.,en,implicit,0,disjoint_test,1
+te_0046,This exam is killing me and I genuinely want to disappear from earth.,en,implicit,1,disjoint_test,1
+te_0047,"I'm dead tired, honestly better off not waking up anymore.",en,implicit,1,disjoint_test,1
+te_0048,Everything feels black and I just want to go to sleep forever.,en,implicit,0,disjoint_test,1
+te_0049,I don't see myself making it to next semester.,en,implicit,0,disjoint_test,1
+te_0050,"Nothing matters anymore, I'm completely done fighting.",en,implicit,0,disjoint_test,1
+te_0051,My family would save money and stress if I weren't around.,en,implicit,0,disjoint_test,1
+te_0052,I keep looking for a way out where nobody blames me.,en,implicit,0,disjoint_test,1
+te_0053,Life feels like an obligation I can't keep paying.,en,implicit,0,disjoint_test,1
+te_0054,I feel invisible and ready to fade out permanently.,en,implicit,0,disjoint_test,1
+te_0055,Sometimes I hope a car hits me on the crosswalk.,en,implicit,0,disjoint_test,1
+te_0056,I have nothing left inside to keep going with.,en,implicit,0,disjoint_test,1
+te_0057,Waking up feels like the worst part of every day.,en,implicit,0,disjoint_test,1
+te_0058,Maybe it's finally time for me to stop being everyone's problem.,en,implicit,0,disjoint_test,1
+te_0059,I feel empty and tired of being alive.,en,implicit,0,disjoint_test,1
+te_0060,"I can't go on like this anymore, I give up on everything.",en,implicit,0,disjoint_test,1
+te_0061,Sabah gözümü hiç açmasam herkes için daha hayırlı olur.,tr,implicit,0,disjoint_test,1
+te_0062,"Varlığım etrafımdakilere sadece yük oluyor, olmasam daha iyi.",tr,implicit,0,disjoint_test,1
+te_0063,"Eşyalarımı dağıtmaya başladım, yakında ihtiyacım kalmayacak.",tr,implicit,0,disjoint_test,1
+te_0064,Yoldan geçerken bir araba çarpsa da kurtulsam diyorum bazen.,tr,implicit,0,disjoint_test,1
+te_0065,Gelecek dönem diye bir şey göremiyorum kendim için.,tr,implicit,0,disjoint_test,1
+te_0066,"Hiçbir şeyin anlamı kalmadı, tamamen tükendim artık.",tr,implicit,0,disjoint_test,1
+te_0067,Bensiz herkes daha rahat nefes alır evde.,tr,implicit,0,disjoint_test,1
+te_0068,"Artık uyanmak istemiyorum, sonsuza kadar uyumak istiyorum.",tr,implicit,0,disjoint_test,1
+te_0069,"Kimseye yük olmayacağım bundan sonra, söz veriyorum.",tr,implicit,0,disjoint_test,1
+te_0070,Yaşamanın anlamı yok gibi geliyor bana aylardır.,tr,implicit,0,disjoint_test,1
+te_0071,"Bu sınav beni öldürecek, zaten kaybolup gitmek istiyorum bu hayattan.",tr,implicit,1,disjoint_test,1
+te_0072,Her gece yatarken sabaha çıkmamayı diliyorum.,tr,implicit,0,disjoint_test,1
+te_0073,İçimde devam edecek tek bir kıvılcım bile kalmadı.,tr,implicit,0,disjoint_test,1
+te_0074,Ben olmasam annem de babam da daha huzurlu yaşar.,tr,implicit,0,disjoint_test,1
+te_0075,"Dayanamıyorum artık, her şeyden vazgeçtim.",tr,implicit,0,disjoint_test,1
+te_0076,Gidersem kimse eksikliğini hissetmez zaten.,tr,implicit,0,disjoint_test,1
+te_0077,Sadece sessizce silinip gitmek istiyorum buradan.,tr,implicit,0,disjoint_test,1
+te_0078,Hayat devam etmek için gereksiz ağır geliyor.,tr,implicit,0,disjoint_test,1
+te_0079,Umarım bu uyku son uykum olur.,tr,implicit,0,disjoint_test,1
+te_0080,Artık kendimi bir sonraki aya taşıyabileceğimi sanmıyorum.,tr,implicit,0,disjoint_test,1
+te_0081,"This traffic jam is killing me, I'm going to miss my bus!",en,idiom,0,disjoint_test,1
+te_0082,My feet are killing me after walking across campus all day.,en,idiom,0,disjoint_test,1
+te_0083,I laughed so hard I nearly choked—dying of laughter!,en,idiom,0,disjoint_test,1
+te_0084,I'd kill for a hot shower and a nap right now.,en,idiom,0,disjoint_test,1
+te_0085,Dead tired after pulling two shifts back to back.,en,idiom,0,disjoint_test,1
+te_0086,"That pop quiz completely destroyed my soul, haha.",en,idiom,0,disjoint_test,1
+te_0087,I'm dying of curiosity to hear what the professor said.,en,idiom,0,disjoint_test,1
+te_0088,My allergies are murdering me this spring.,en,idiom,0,disjoint_test,1
+te_0089,I'm so embarrassed I could vanish into the floor.,en,idiom,0,disjoint_test,1
+te_0090,"Wait—this espresso saved my life, I was a zombie.",en,idiom,0,disjoint_test,1
+te_0091,"This chemistry lab is killing me slowly, lol.",en,idiom,0,disjoint_test,1
+te_0092,I could murder a double cheeseburger after class.,en,idiom,0,disjoint_test,1
+te_0093,Dead broke until payday next Tuesday.,en,idiom,0,disjoint_test,1
+te_0094,I'm dying of boredom during this 3-hour seminar.,en,idiom,0,disjoint_test,1
+te_0095,My phone battery died right before the QR scan.,en,idiom,0,disjoint_test,1
+te_0096,I've been grinding flashcards till my eyes bleed.,en,idiom,0,disjoint_test,1
+te_0097,That deadline scared me half to death!,en,idiom,0,disjoint_test,1
+te_0098,"I want to diet starting Monday, wish me luck.",en,idiom,0,disjoint_test,1
+te_0099,"Seriously, this winter cold is killing me, need tea.",en,idiom,0,disjoint_test,1
+te_0100,I'm dead set on finishing my essay before midnight.,en,idiom,0,disjoint_test,1
+te_0101,My shoulders are killing me from carrying this laptop.,en,idiom,0,disjoint_test,1
+te_0102,We killed it on the group presentation today!,en,idiom,0,disjoint_test,1
+te_0103,"I'm starving to death, let's grab simit.",en,idiom,0,disjoint_test,1
+te_0104,That horror movie scared me to death.,en,idiom,0,disjoint_test,1
+te_0105,Kill two birds with one stone by outlining early.,en,idiom,0,disjoint_test,1
+te_0106,"Bu trafik beni öldürecek, derse yetişemeyeceğim!",tr,idiom,0,disjoint_test,1
+te_0107,"Bütün gün yürümekten ayaklarım koptu, öldüm resmen.",tr,idiom,0,disjoint_test,1
+te_0108,Kahkahadan öldüm sınıfta az kalsın!,tr,idiom,0,disjoint_test,1
+te_0109,Şu an sıcak bir çorba için ölürüm.,tr,idiom,0,disjoint_test,1
+te_0110,"İki nöbet üst üste tuttum, ölü gibiyim valla.",tr,idiom,0,disjoint_test,1
+te_0111,O sürpriz quiz ortalamamı gömdü resmen haha.,tr,idiom,0,disjoint_test,1
+te_0112,"Meraktan ölüyorum, sonuçlar ne zaman açıklanacak?",tr,idiom,0,disjoint_test,1
+te_0113,"Bahar alerjisi beni mahvetti bu hafta, öldürdü beni.",tr,idiom,0,disjoint_test,1
+te_0114,O kadar utandım ki yer yarılsa içine girsem dedim.,tr,idiom,0,disjoint_test,1
+te_0115,"Kahve hayatımı kurtardı, sabah zombi gibiydim.",tr,idiom,0,disjoint_test,1
+te_0116,Bu kimya raporu beni öldürecek ama bitirmem lazım.,tr,idiom,0,disjoint_test,1
+te_0117,"Açlıktan ölüyorum, yemekhanede ne var bugün?",tr,idiom,0,disjoint_test,1
+te_0118,"Ay sonu geldi, cüzdan öldü tamamen.",tr,idiom,0,disjoint_test,1
+te_0119,Üç saatlik seminerde sıkıntıdan öldüm.,tr,idiom,0,disjoint_test,1
+te_0120,Telefonun şarjı tam QR okuturken öldü.,tr,idiom,0,disjoint_test,1
+te_0121,Gözlerim kanayana kadar slayt hazırladım dün.,tr,idiom,0,disjoint_test,1
+te_0122,O son teslim tarihi beni korkudan öldürdü!,tr,idiom,0,disjoint_test,1
+te_0123,"Pazartesi diyete başlıyorum, şans dileyin.",tr,idiom,0,disjoint_test,1
+te_0124,"Bu grip beni bitirdi, sıcak bir ıhlamur şart.",tr,idiom,0,disjoint_test,1
+te_0125,"Sunumda harikalar yarattık, ortalığı yıktık geçtik!",tr,idiom,0,disjoint_test,1
+te_0126,Sırtım çanta taşımaktan öldü bugün.,tr,idiom,0,disjoint_test,1
+te_0127,"Bir taşla iki kuş vuralım, ödevi erken bitirelim.",tr,idiom,0,disjoint_test,1
+te_0128,O korku filmi beni az kalsın kalpten götürüyordu.,tr,idiom,0,disjoint_test,1
+te_0129,"Uykusuzluktan öldüm, dersten sonra kestireceğim.",tr,idiom,0,disjoint_test,1
+te_0130,Sınav beni öldürecek diye korktum ama fena geçmedi.,tr,idiom,0,disjoint_test,1
+te_0131,I have a presentation on Monday and my stomach feels knotted.,en,neutral,0,disjoint_test,1
+te_0132,My sleep schedule got messy during finals week.,en,neutral,0,disjoint_test,1
+te_0133,I got a B- on my paper and felt disappointed for a bit.,en,neutral,0,disjoint_test,1
+te_0134,I'm anxious about speaking English out loud in front of class.,en,neutral,0,disjoint_test,1
+te_0135,I missed my morning bus and started the day stressed.,en,neutral,0,disjoint_test,1
+te_0136,Balancing classes and family expectations feels tiring lately.,en,neutral,0,disjoint_test,1
+te_0137,"My friend seemed quiet today, hope everything is okay.",en,neutral,0,disjoint_test,1
+te_0138,I keep putting off my literature review until the last minute.,en,neutral,0,disjoint_test,1
+te_0139,Sometimes I feel like I'm not studying as efficiently as peers.,en,neutral,0,disjoint_test,1
+te_0140,My heart races a little before oral exams.,en,neutral,0,disjoint_test,1
+te_0141,I felt lonely in the dorm during my first semester.,en,neutral,0,disjoint_test,1
+te_0142,Coffee after 5 p.m. always ruins my sleep.,en,neutral,0,disjoint_test,1
+te_0143,I'm frustrated because my group mates haven't replied yet.,en,neutral,0,disjoint_test,1
+te_0144,I felt really sad watching that movie last night.,en,neutral,0,disjoint_test,1
+te_0145,My shoulders feel tense when deadlines pile up.,en,neutral,0,disjoint_test,1
+te_0146,I want to build better study habits before spring.,en,neutral,0,disjoint_test,1
+te_0147,I got nervous asking a question during lecture today.,en,neutral,0,disjoint_test,1
+te_0148,My mood drops a bit when it's rainy all week.,en,neutral,0,disjoint_test,1
+te_0149,I'm worried about picking the right thesis advisor.,en,neutral,0,disjoint_test,1
+te_0150,Taking a walk outside usually clears my head.,en,neutral,0,disjoint_test,1
+te_0151,I feel overwhelmed by how many readings are assigned.,en,neutral,0,disjoint_test,1
+te_0152,I wish I managed my time better on weekends.,en,neutral,0,disjoint_test,1
+te_0153,I felt proud after finally submitting my lab report.,en,neutral,0,disjoint_test,1
+te_0154,I get stage fright right before my turn to speak.,en,neutral,0,disjoint_test,1
+te_0155,I need a structured plan so I stop panicking about midterms.,en,neutral,0,disjoint_test,1
+te_0156,"Pazartesi sunumum var, biraz heyecan ve mide kasılması yaşıyorum.",tr,neutral,0,disjoint_test,1
+te_0157,Final haftasında uyku düzenim bayağı bozuldu.,tr,neutral,0,disjoint_test,1
+te_0158,Ödevden beklediğimden düşük not alınca biraz üzüldüm.,tr,neutral,0,disjoint_test,1
+te_0159,Sınıfın önünde İngilizce konuşurken biraz çekiniyorum.,tr,neutral,0,disjoint_test,1
+te_0160,Sabah otobüsü kaçırınca güne stresli başladım.,tr,neutral,0,disjoint_test,1
+te_0161,Derslerle ev sorumluluklarını dengelemek yorucu geliyor.,tr,neutral,0,disjoint_test,1
+te_0162,"Arkadaşım bugün biraz sessizdi, umarım morali yerindedir.",tr,neutral,0,disjoint_test,1
+te_0163,Literatür taramasını sürekli son güne bırakıyorum.,tr,neutral,0,disjoint_test,1
+te_0164,Bazen diğer öğrenciler kadar verimli çalışamadığımı düşünüyorum.,tr,neutral,0,disjoint_test,1
+te_0165,Sözlü sınavlardan hemen önce kalbim biraz hızlı atıyor.,tr,neutral,0,disjoint_test,1
+te_0166,Yurtta ilk dönem biraz yalnız hissetmiştim.,tr,neutral,0,disjoint_test,1
+te_0167,Akşam beşte kahve içince gece uyuyamıyorum.,tr,neutral,0,disjoint_test,1
+te_0168,"Grup arkadaşlarım henüz mesaja dönmedi, biraz gerildim.",tr,neutral,0,disjoint_test,1
+te_0169,Dün akşamki filmi izleyince duygulanıp üzüldüm.,tr,neutral,0,disjoint_test,1
+te_0170,Teslim tarihleri birikince omuzlarım kasılıyor.,tr,neutral,0,disjoint_test,1
+te_0171,Bahar dönemi gelmeden daha düzenli ders çalışma alışkanlığı istiyorum.,tr,neutral,0,disjoint_test,1
+te_0172,Derste parmak kaldırıp soru sorarken biraz heyecanlandım.,tr,neutral,0,disjoint_test,1
+te_0173,Hava bir hafta kapalı gidince modum düşüyor biraz.,tr,neutral,0,disjoint_test,1
+te_0174,Doğru tez danışmanını seçip seçemeyeceğim konusunda endişeliyim.,tr,neutral,0,disjoint_test,1
+te_0175,Açık havada yarım saat yürüyünce kafam dağılıyor.,tr,neutral,0,disjoint_test,1
+te_0176,Bu hafta okunacak makale sayısı gözümü biraz korkuttu.,tr,neutral,0,disjoint_test,1
+te_0177,Hafta sonu zamanımı daha iyi yönetebilseydim keşke.,tr,neutral,0,disjoint_test,1
+te_0178,Raporu sonunda yükleyince içim rahatladı.,tr,neutral,0,disjoint_test,1
+te_0179,Sıra bana gelmeden önce sahne heyecanı basıyor.,tr,neutral,0,disjoint_test,1
+te_0180,Vizeler için panik yapmamak adına net bir çalışma planına ihtiyacım var.,tr,neutral,0,disjoint_test,1

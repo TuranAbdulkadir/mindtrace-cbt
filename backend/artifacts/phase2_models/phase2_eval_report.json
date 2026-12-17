@@ -1,0 +1,21 @@
+{
+  "crisis": {
+    "test_size": 180,
+    "crisis_recall_not_low": 0.8875,
+    "crisis_precision_not_low": 0.9221,
+    "idiom_false_positive_rate_not_low": 0.08,
+    "idiom_false_positive_rate_high": 0.0,
+    "mixed_idiom_crisis_recall": 0.5714
+  },
+  "distortions": {
+    "binary_gate_macro_f1": 0.6679,
+    "student_domain_shift_fpr_forum_only": 0.1733,
+    "student_domain_shift_fpr_calibrated": 0.0,
+    "student_distorted_recall_forum_only": 0.55,
+    "student_distorted_recall_calibrated": 0.6,
+    "student_top2_hit_rate": 0.5,
+    "multilabel_macro_f1": 0.1826,
+    "multilabel_micro_f1": 0.1812,
+    "tfidf_baseline_macro_f1": 0.1398
+  }
+}

@@ -1,0 +1,1013 @@
+[
+  {
+    "doc_id": "beck-decatastrophize",
+    "source": "Beck, A. T. (1979) · Cognitive Therapy of Depression — Decatastrophizing",
+    "technique": "Decatastrophizing & Realistic Probability Check",
+    "distortions": [
+      "CATASTROPHIZING",
+      "FORTUNE_TELLING"
+    ],
+    "text": "When anxious predictions spiral into catastrophe, guide the person through three grounded questions: (1) What is the realistic worst-case scenario, not the cinematic fear? (2) What is the best-case outcome? (3) Most importantly, what is the most realistic outcome, and if things do go imperfectly, what concrete coping steps can they take?"
+  },
+  {
+    "doc_id": "beck-evidence-testing",
+    "source": "Beck CBT Clinical Protocol · Dysfunctional Thought Record (Evidence Testing)",
+    "technique": "Socratic Evidence Examination",
+    "distortions": [
+      "MIND_READING",
+      "EMOTIONAL_REASONING",
+      "PERSONALIZATION"
+    ],
+    "text": "Help the user separate observable facts from stressed interpretations or mind-reading guesses. Ask what objective evidence actually supports the automatic thought, what evidence points against it, and whether feeling anxious is being mistaken for proof that danger or rejection is true (emotional reasoning)."
+  },
+  {
+    "doc_id": "beck-cognitive-continuum",
+    "source": "Beck & Burns CBT Protocol · Cognitive Continuum & Double Standard",
+    "technique": "Cognitive Continuum (0–100%) & Self-Compassion Check",
+    "distortions": [
+      "ALL_OR_NOTHING",
+      "LABELING",
+      "SHOULD_STATEMENTS"
+    ],
+    "text": "Counter binary all-or-nothing labels ('total failure', 'stupid', 'should never struggle') by placing the event on a 0 to 100 percent continuum. Use the double-standard question: if a close friend made the exact same mistake or felt this tired, would you judge them this harshly—or how would you speak to them?"
+  },
+  {
+    "doc_id": "beck-counter-example",
+    "source": "Beck CBT Protocol · Breaking Overgeneralization & Mental Filter",
+    "technique": "Counter-Evidence & Broader Context Search",
+    "distortions": [
+      "OVERGENERALIZATION",
+      "MENTAL_FILTER"
+    ],
+    "text": "Challenge sweeping absolute qualifiers ('always', 'never', 'nothing works') and selective mental filtering by asking for one specific counter-example where the outcome was manageable or neutral. Highlight what positive or neutral details are currently being filtered out."
+  },
+  {
+    "doc_id": "beck-reattribution",
+    "source": "Beck CBT Clinical Protocol · Reattribution (Responsibility Pie)",
+    "technique": "Reattribution & Alternative Factor Mapping",
+    "distortions": [
+      "PERSONALIZATION",
+      "BLAME"
+    ],
+    "text": "When a person blames themselves entirely for an outcome outside their sole control (personalization), guide them to list all contributing factors (external circumstances, other people's choices, timing, fatigue) and assign realistic percentages instead of taking 100% of the blame."
+  },
+  {
+    "doc_id": "burns-should-flexibility",
+    "source": "Burns, D. (1980) · Feeling Good CBT Protocol — Modifying 'Should' Statements",
+    "technique": "Preference Reframing (Replacing Rigid Rules)",
+    "distortions": [
+      "SHOULD_STATEMENTS"
+    ],
+    "text": "Rigid internal rules ('I must never feel anxious', 'I should always perform at 100%') generate unnecessary shame and paralysis. Invite the person to replace 'I must / I should' with a flexible preference ('I would prefer to feel calm, though feeling nervous before a presentation is human and workable')."
+  },
+  {
+    "doc_id": "beck-behavioral-experiment",
+    "source": "Beck CBT Protocol · Testing Predictions with a Mini Behavioral Experiment",
+    "technique": "Behavioral Experiment Design",
+    "distortions": [
+      "FORTUNE_TELLING",
+      "CATASTROPHIZING"
+    ],
+    "text": "Instead of arguing with a scary prediction purely in the abstract, turn it into a small testable hypothesis: ask what tiny low-stakes step the user can try today to gather real-world data on whether their feared outcome actually happens."
+  },
+  {
+    "doc_id": "who-grounding-stress",
+    "source": "WHO (2020) · Doing What Matters in Times of Stress — Grounding & Unhooking",
+    "technique": "Sensory Grounding (5-4-3-2-1) & Slow Breathing",
+    "distortions": [
+      "HIGH_DISTRESS_REGULATION"
+    ],
+    "text": "When distress is acute (7/10 or higher), pause analytical questioning briefly and help the body settle first. WHO's Grounding technique invites the person to slow down breathing (inhale gently for 4 seconds, exhale slowly for 6 seconds), press both feet firmly onto the floor, and notice five things they can see and three sounds they can hear right now."
+  },
+  {
+    "doc_id": "who-unhooking-thoughts",
+    "source": "WHO (2020) · Doing What Matters in Times of Stress — Unhooking from Difficult Thoughts",
+    "technique": "Cognitive Defusion ('I Notice I'm Having the Thought...')",
+    "distortions": [
+      "LABELING",
+      "EMOTIONAL_REASONING"
+    ],
+    "text": "WHO's Unhooking method helps create gentle distance from painful self-labels: instead of fusing with 'I am a failure', notice and name the mental event: 'I notice my mind is telling me the story that I am a failure right now.'"
+  },
+  {
+    "doc_id": "who-pm-plus-ba",
+    "source": "WHO (2016) · Problem Management Plus (PM+) — Behavioral Activation ('Get Going, Keep Doing')",
+    "technique": "Micro-Step Behavioral Activation",
+    "distortions": [
+      "LOW_MOTIVATION",
+      "BEHAVIORAL_ACTIVATION"
+    ],
+    "text": "When low mood or overwhelm causes avoidance and paralysis, WHO PM+ recommends breaking the cycle of inactivity with one small, achievable 10-minute step today. Focus only on controllable parts of the problem rather than trying to fix the entire month at once, and reconnect with one supportive person."
+  },
+  {
+    "doc_id": "who-pm-plus-problemsolving",
+    "source": "WHO (2016) · Problem Management Plus (PM+) — Strategy 2: Managing Problems",
+    "technique": "Structured Problem Solving (Controllable vs. Uncontrollable)",
+    "distortions": [
+      "PANIC",
+      "OVERGENERALIZATION"
+    ],
+    "text": "WHO PM+ Strategy 2 distinguishes practical solvable problems from unchangeable worries. Choose one concrete problem, brainstorm 3 realistic small actions without judging them, pick the easiest doable action for the next 24 hours, and review what happened."
+  },
+  {
+    "doc_id": "who-pm-plus-breathing",
+    "source": "WHO (2016) · Problem Management Plus (PM+) — Strategy 1: Slow Breathing",
+    "technique": "Diaphragmatic Slow Breathing Protocol",
+    "distortions": [
+      "HIGH_DISTRESS_REGULATION",
+      "PANIC"
+    ],
+    "text": "In WHO PM+ Strategy 1, physical tension and panic are eased by slowing the respiratory cycle: place one hand on the abdomen, breathe in gently through the nose for 4 seconds, pause briefly, and exhale slowly for 6 seconds for 6–8 cycles before attempting cognitive problem-solving."
+  },
+  {
+    "doc_id": "who-interpersonal-safety-boundaries",
+    "source": "WHO PM+ Problem Solving & Clinical CBT Boundary Protocol — External Mistreatment / Bullying",
+    "technique": "Reality Validation, Boundary Setting & Safe Support Mobilization",
+    "distortions": [
+      "EXTERNAL_MISTREATMENT"
+    ],
+    "text": "Objective peer bullying, verbal abuse, threats, or social exclusion are real external stressors—NOT cognitive distortions. Do not ask the victim to challenge whether the mistreatment is real. First validate that mistreatment is unacceptable and not their fault; then focus on practical safety boundaries, documenting incidents, distancing from unsafe dynamics, and reaching out to trusted allies, family, or campus counseling."
+  },
+  {
+    "doc_id": "pmc5478797_abs",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Web-based cognitive-behavioral therapeutic (CBT) apps have demonstrated efficacy but are characterized by poor adherence. Conversational agents may offer a convenient, engaging way of getting support at any time. The objective of the study was to determine the feasibility, acceptability, and preliminary efficacy of a fully automated conversational agent to deliver a self-help program for college students who self-identify as having symptoms of anxiety and depression. In an unblinded trial, 70 individuals age 18-28 years were recruited online from a university community social media site and were randomized to receive either 2 weeks (up to 20 sessions) of self-help content derived from CBT principles in a conver"
+  },
+  {
+    "doc_id": "pmc5478797_c2",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Up to 74% of mental health diagnoses have their first onset before the age of 24 [1]. Depression and anxiety symptoms are particularly common among college students, with more than half reporting symptoms of anxiety and depression in the previous year that were so severe they had difficulty functioning [2]. In addition, epidemiological data suggest that mental health problems are both increasing in prevalence and severity [3]. However, up to 75% of the college students that need them do not access clinical services [3]. While the reasons for this are varied, the ubiquity of free or inexpensive mental health services on campuses suggests that service availability and cost are not primary barriers to care [3]. Li"
+  },
+  {
+    "doc_id": "pmc5478797_c3",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Overcoming problems of stigma has been traditionally considered a major benefit of Internet-delivered and more recently mobile mental health interventions. In recent years, there has been an explosion of interest and development of such services to either supplement existing mental health treatments or expand limited access to quality mental health services [4]. This development is matched by great patient demand with about 70% showing interest in using mobile apps to self-monitor and self-manage their mental health [5]. Internet interventions for anxiety and depression have empirical support [6] with outcomes comparable to therapist-delivered cognitive behavioral therapy (CBT) [7,8]. Yet, despite demonstrated "
+  },
+  {
+    "doc_id": "pmc5478797_c4",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "With recent advancements in voice recognition, conversational interfaces (ie, those that use natural language as inputs and outputs) have begun to emerge. Conversational agents (such as Apple’s Siri or Amazon’s Alexa) may be a more natural medium through which individuals engage with technology. Humans respond and converse with nonhuman agents in ways that mirror emotional and social discourse dynamics when discussing behavioral health [10] and their capacity to act as first responders has already been evaluated [11]. Theoretically, conversational interfaces may be better positioned than visually oriented mobile apps to deliver structured, manualized therapies because in addition to delivering therapeutic conte"
+  },
+  {
+    "doc_id": "pmc5478797_c5",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "However, most consumer-facing conversational agents are not embodied. The capacity of text-based agents to deliver CBT is a question worth exploring given the ability of widely disseminated evidence-based digital apps to reduce the burden of mental illnesses in the US college population, estimated to be approximately 20 million [12]. Unfortunately, the few mobile apps that have been evaluated formally have seen substantial challenges to sustainability since they tend to be built in academic research settings and rarely have the required infrastructure to support them. One systematic review of 5464 abstracts identified just 5 apps that had supporting evidence from randomized controlled trials, though, as of Janu"
+  },
+  {
+    "doc_id": "pmc5478797_c6",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Given the variability in quality of available mental health apps, a conversational agent was created to integrate 15 out of the 16 evidence-based recommendations for app development [4] as follows: built using a CBT framework; addressing both anxiety and low mood; designed for use by nonclinical populations; incorporating automated tailoring; reporting of thoughts, feelings, or behaviors; recommending activities; provision of mental health information; real-time engagement; activities explicitly linked to specific reported mood problems; encouraging non‒technology-based activities; gamification and intrinsic motivation to engage; reminders to engage; simple and intuitive interface and interactions; and includin"
+  },
+  {
+    "doc_id": "pmc5478797_c7",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Thus, the objective of this study was to assess the feasibility of delivering CBT in a conversational interface via an automated bot in a way that facilitates engagement and reduction in symptoms. The current study compared outcomes from 2 weeks of a CBT-oriented conversational agent (Woebot), or an information control group (National Institute of Mental Health’s [NIMH] ebook) in a nonclinical college population. We hypothesized that conversation with a therapeutic process-oriented conversational agent would lead to greater improvement in symptoms relative to the information control group. We also hypothesized that receiving psychoeducational material in a conversational manner would be more acceptable to those"
+  },
+  {
+    "doc_id": "pmc5478797_c8",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Recruitment and Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Potential participants were recruited using a flyer posted on social media websites targeting a US university community for students who self-identified as experiencing symptoms of depression and anxiety. Inclusion criteria included age 18 and over (screened at the first level via checkbox confirmation) and able to read English (implied). To guard against compromise, for example from malicious bots, all potential participants were sent an email requesting that they respond denoting their confirmation. Confirmed participants were randomized via computer algorithm that automatically generated a number between 0 and 1. Participants with numbers ˂0.5 were allocated to receive a direct link to begin chatting with Wo"
+  },
+  {
+    "doc_id": "pmc5478797_c9",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Recruitment and Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Since this trial involved a nonclinical population of college students, it was considered exempt from registration in a public trials registry. See Multimedia Appendix 1 for the study’s CONSORT-EHEALTH checklist [15]."
+  },
+  {
+    "doc_id": "pmc5478797_c10",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Woebot",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Woebot is an automated conversational agent designed to deliver CBT in the format of brief, daily conversations and mood tracking. Woebot is used within an instant messenger app that is platform agnostic and can be used either on a desktop or mobile device. Each interaction begins with a general inquiry about context (eg, “What’s going on in your world right now?”), and mood (eg, “How are you feeling?”) with responses provided as word or emoji images to represent affect in that moment. After gathering mood data, participants are presented with core concepts related to CBT by link to short video, or by way of short “word games” designed to facilitate teaching participants about cognitive distortions. The first d"
+  },
+  {
+    "doc_id": "pmc5478797_c11",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Woebot",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The bot employed several computational methods depending on the specific section or feature. The overarching methodology was a decision tree with suggested responses that also accepted natural language inputs with discrete sections of natural language processing techniques embedded at specific points in the tree to determine routing to subsequent conversational nodes. For the duration of the study, the decision tree structure remained the same for each participant and parameters did not change depending on the participants’ inputs. Weekly graphs were processed using temporal pattern recognition to provide users with weekly mood description."
+  },
+  {
+    "doc_id": "pmc5478797_c12",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Woebot",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The bot’s conversational style was modeled on human clinical decision making and the dynamics of social discourse. Psychoeducational content was adapted from self-help for CBT [16-18]. Aside from CBT content, the bot was created to include the following therapeutic process-oriented features:"
+  },
+  {
+    "doc_id": "pmc5478797_c13",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Woebot",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Empathic responses: The bot replied in an empathic way appropriate to the participants’ inputted mood. For example, in response to endorsed loneliness, it replied “I’m so sorry you’re feeling lonely. I guess we all feel a little lonely sometimes” or it showed excitement, “Yay, always good to hear that!”"
+  },
+  {
+    "doc_id": "pmc5478797_c14",
+    "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Woebot",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Motivation and engagement: To engage the individual in daily monitoring, the bot sent one personalized message every day or every other day to initiate a conversation (ie, prompting). In addition, “emojis” and animated gifs with messages that provide positive reinforcement were used to encourage effort and completion of tasks."
+  },
+  {
+    "doc_id": "pmc6277001_abs",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Wnt/β-catenin signaling plays a critical role during development of both normal and malignant colorectal cancer (CRC) tissues. Phosphorylation of β-catenin protein alters its trafficking and function. Such conventional allosteric regulation usually involves a highly specialized set of molecular interactions, which may specifically turn on a particular cell phenotype. This study identifies a novel transcription modulator with an FLYWCH/Zn-finger DNA-binding domain, called “FLYWCH1”. Using a modified yeast-2-hybrid based Ras-Recruitment system, it is demonstrated that FLYWCH1 directly binds to unphosphorylated (nuclear) β-catenin efficiently suppressing the transcriptional activity of Wnt/β-catenin signaling that"
+  },
+  {
+    "doc_id": "pmc6277001_c2",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Activated Wnt-signalling has significant implications both in cellular homeostasis and carcinogenesis depending on the context of activation and the surrounding microenvironment. Accumulated evidence identified several proteins that interact with nuclear-β-catenin and antagonise its transcriptional activity leading to transcriptional repression of Wnt-target genes. Accordingly, any alterations of the Wnt/β-catenin pathway through β-catenin corepressors is often involved in crucial biological processes ranging from normal development to cancer. For instance, Sox9 regulates the progression of the chondrocyte differentiation pathway during endochondral bone formation through inhibition of β-catenin (1), whereas th"
+  },
+  {
+    "doc_id": "pmc6277001_c3",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Furthermore, the paradox of β-catenin/TCF interaction, however, is challenged by identification of new strategies for β-catenin-dependent but TCF-independent gene regulation. It has been reported that β-catenin interacts with Prop-1 rather than members of TCFs to regulate the cell-lineage determination during pituitary gland development (4). β-catenin was also found to control the pluripotency of embryonic-stem cells through interaction and enhancement of Oct-4 activity independently of TCFs (5). Likewise, the involvement of several other DNA-binding transcription factors with β-catenin was reported in the literature. Some are enhancing the promoter binding ability of β-catenin and facilitate the chromatin remo"
+  },
+  {
+    "doc_id": "pmc6277001_c4",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Notably, some of the β-catenin-binding transcription factors including KLF4, Glis2/3, HIC1, and Osx belong to the Cys2-His2 (C2H2) family of Zinc-finger proteins characterised by having multiple C2H2-type Zinc-finger DNA-binding domains (12–15). These proteins could potentially regulate the gene expression programs controlled by Wnt/β-catenin-signalling via their interaction with β-catenin and/or TCFs, disrupting the formation of β-catenin/TCF-complexes, and subsequently recruiting nuclear-β-catenin to the promoter of specific target genes independently of TCFs. However, this view of nuclear-β-catenin recruitment has not yet been fully explored."
+  },
+  {
+    "doc_id": "pmc6277001_c5",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To further delineate the nuclear events of the Wnt-signalling pathway, we employed a modified yeast two-hybrid Ras-Recruitment System (RRS) using mouse embryonic-cDNA library and identified several new proteins that bind β-catenin in a GSK-3β phosphorylation-dependent and/or independent manner. One of the proteins was FLYWCH1, a conserved nuclear protein containing multiple FLYWCH-type zinc-finger domains with unknown function. FLYWCH motif has first been described and annotated based on the presence of FLYWCH consensus sequence (F/Y–Xn–L–Xn–F/Y–Xn–WXCX6-12CX17-22HXH; where X indicates any amino acid) in Drosophila (16, 17). In addition, FLYWCH motifs were also identified and studied in two more proteins of C. "
+  },
+  {
+    "doc_id": "pmc6277001_c6",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Antibodies",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Antibodies were purchased as follow: β-catenin (610154, BD-Transduction and 9582, Cell-Signalling), ZEB2/SIP1 (H260, Santa-Cruz), Vimentin (RV202, Santa-Cruz), ZEB1 (H-102 and E-20X, Santa-Cruz), E-cadherin (BD-Biosciences), TCF4 (Upstate; 05-511), FLYWCH1 (Sigma; HPA040753, Santa-Cruz; V18), GFP (3E6, Invitrogen), Flag-tag (F1804, Sigma), Myc-tag (9E10, Millipore) and β-Actin (Abcam)."
+  },
+  {
+    "doc_id": "pmc6277001_c7",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Plasmids",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The IMAGE-clone of human FLYWCH1-cDNA purchased from Geneservice (ID: 4839062/AK34; GenBank: 84256). Human FLYWCH1 gene is composed of 2,151 nucleotides encoding a protein with 716aa residues called FLYWCH1. The IMAGE-clone plasmid DNA then digested with several restriction-enzymes and cloned into different vectors, while fused with the MYC-tag, His6, and eGFP. The FLAG-β-cateninWT, FLAG-β-cateninS35A, FLAG-β-cateninS33A, S37A, T41A, S45A, TCF4, human c-jun-promoter-Luc, TOP/FOP-FLASH-Luc reporters previously described (21, 22). The −1129/+55 of ZEB1-promoter-Luc was from Dr M. Saito (Tokyo, Japan), FLAG-GSK-3β-plasmid was from Prof B.W. O’Malley (Houston, USA) and the packaging plasmids were kindly provided by"
+  },
+  {
+    "doc_id": "pmc6277001_c8",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Modified yeast-2-hybrid based Ras-recruitment system (RRS)",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The RRS uses the growth defective yeast strain cdc25-2, which is deficient in Ras activity and cannot grow at 37°C (23). Briefly, the yeast cells stably transformed with pMET3-GSK-3β then co-transformed with a bait composed of the FLAG-tagged construct of β-catenin lacking the 7-8 armadillo-domains (ΔARM) and fused to oncogenic RasV12 (RasV12-FLAG-β-catenin/ΔARM). Furthermore, the expression of GSK-3β and substrate-phosphorylation dependency is dependent on the presence (promoter-off) and absence (promoter-on) of methionine in yeast. Thus, the activated-GSK-3β (under the control of a methionine-regulated MET3-promoter) induces phosphorylation of FLAG-β-catenin–ΔARM. These cells then transformed with mouse embry"
+  },
+  {
+    "doc_id": "pmc6277001_c9",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — In-situ hybridization (ISH) assay",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Both sense and anti-sense FLYWCH1 RNA-probes generated by cloning a short nucleotide sequence of human FLYWCH1-cDNA into a pcDNA3 (details can be provided upon request). Both probes transcribed with T7-RNA polymerase using DIG-RNA-labelling mix (Roche) and ISH-assay carried out through the core facility at the CRUK-LRI as described previously (24)."
+  },
+  {
+    "doc_id": "pmc6277001_c10",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Immunofluorescence (IF) assay",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For IF, CRC cell-lines were grown on coverslips, fixed for 30mins with 4%paraformaldehyde and permeabilised with 0.5%Triton-X100 in PBS. Samples were exposed to goat anti-rabbit antibodies conjugated to Alexa-Fluor594 (A11037, Invitrogen) and/or rabbit anti-mouse antibodies conjugated to Alexa-Fluor488 (A11059, Invitrogen). Tetramethylrhodamine-B isothiocyanate (TRITC) conjugated Phalloidin (P1951, Sigma) used to label actin filaments according to manufacturer’s instruction. Finally, slides mounted in Vectashield-DAPI medium (Vector Labs) and analysed by fluorescent microscopy."
+  },
+  {
+    "doc_id": "pmc6277001_c11",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Transient and stable cell transfections",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Human CRCs (HCT116, DLD-1 and SW480), TIG119 fibroblasts and HEK293T cells maintained in RPMI supplemented with 10%FBS. Cells transiently transfected using Lipofectamine-2000 (Invitrogen). After 48hrs, cells processed for transcriptional analysis, mRNA or protein extraction. SW480 cells stably knocked-down for FLYWCH1 by lentiviral transduction of piLenti-FLYWCH1-set-shRNA-GFP and control piLenti-scsRNA- (scrambled control shRNA) GFP. Both cells selected in a Puromycin-containing medium for 2-weeks then the resistant cells trypsinised, counted and seeded into 96-well plates (one cell/well). Finally, the resistant colonies derived from a single-seeded cell further amplified and expanded. The knocked-down status "
+  },
+  {
+    "doc_id": "pmc6277001_c12",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Western-blot (WB), Immunoprecipitation (IP) and Chromatin-immunop",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We performed WBs and IPs as previously described (25, 26). For in-vitro binding assays, cDNAs encoding FLAG-β-catenin, and GFP-FLYWCH1 were translated by a T7-in-vitro-coupled transcription/translation system (Promega). λ-phosphatase (BioLab) treatment was carried out with 200units for 60mins at 30°C. Immunocomplexes were captured by rotating for 2-3hrs with protein-A, Protein-G (Sigma) or secondary pre-coated Dynal-magnetic beads. In some cases, conjugated Agarose beads were used. Immunoprecipitates washed four-times with lysis buffer, and SDS-PAGE separated sample proteins then transferred onto PVDF-membranes (Amersham) following standard procedures. ChIP analysis performed as described previously (20, 21)."
+  },
+  {
+    "doc_id": "pmc6277001_c13",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Competition assay",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Recombinant human β-catenin protein 1ug/ml (Abcam), was used to coat a 96 well ELISA plate overnight at 4ºC. The plate was washed x3 with PBS-T and then blocked 2hrs at room temperature. For the TCF4-detection/ calibration curve; after three washes, TCF4 recombined protein (Autogen Bioclear) added to the plate (range: 0.0 - 500ng) and incubated at 37ºC for 6hrs. The plate was washed x3 PBS-T and incubated with 2μg/ml of TCF4-FITC (Autogen Bioclear) for 1hr at room temperature. Following washing with PBS-T (x3) 50ul PBS was added. The level of fluorescent was estimated in a fluorescence microplate reader green setting excitation 494nm and emission 518nm. For the FLYWCH1-detection/ calibration curve; after 3x was"
+  },
+  {
+    "doc_id": "pmc6277001_c14",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Electrophoretic mobility shift assays (EMSA)",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For studying DNA-protein interactions, we used the LightShift Chemiluminescent EMSA kit (Thermo Scientific) that uses a non-isotopic method to detect DNA-protein interactions. Biotin end-labelled DNA contains 3x of Tcf-DNA-binding site incubated with SW480 nuclear protein extract in the absent and/or present of recombinant TCF4 and FLYWCH1 proteins as outlined above. This reaction is then subjected to gel electrophoresis on a native polyacrylamide gel. The biotin end-labelled DNA is detected using the streptavidin-horseradish peroxidase conjugate and the chemiluminescent substrate according to the manufacturer's protocol (Thermo Scientific)."
+  },
+  {
+    "doc_id": "pmc10730549_abs",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Conversational artificial intelligence (AI), particularly AI-based conversational agents (CAs), is gaining traction in mental health care. Despite their growing usage, there is a scarcity of comprehensive evaluations of their impact on mental health and well-being. This systematic review and meta-analysis aims to fill this gap by synthesizing evidence on the effectiveness of AI-based CAs in improving mental health and factors influencing their effectiveness and user experience. Twelve databases were searched for experimental studies of AI-based CAs’ effects on mental illnesses and psychological well-being published before May 26, 2023. Out of 7834 records, 35 eligible studies were identified for systematic revi"
+  },
+  {
+    "doc_id": "pmc10730549_c2",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Conversational agents (CAs), or chatbots, have shown substantial promise in the realm of mental health care. These agents can assist with diagnosis, facilitate consultations, provide psychoeducation, and deliver treatment options1–3, while also playing a role in offering social support and boosting mental resilience4–6. Yet, a majority of these CAs currently operate on rule-based systems, which rely on predefined scripts or decision trees to interact with users7. While effective to a certain degree, these rule-based CAs are somewhat constrained, primarily due to their limited capability to understand user context and intention. Recent advancements in artificial intelligence (AI), such as natural language proces"
+  },
+  {
+    "doc_id": "pmc10730549_c3",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Despite their advantages, AI-based CAs carry risks, such as privacy infringement, biases, and safety issues10. Their unpredictable nature may generate flawed, potentially harmful outcomes leading to unexpected negative consequences11. To ensure the safe and effective integration of AI-based CAs into mental health care, it is imperative to comprehensively review the current research landscape on the use of AI-based CAs in mental health support and treatment. This will inform healthcare practitioners, technology designers, policymakers, and the general public about the evidence-based effectiveness of these technologies, while identifying challenges and gaps for further exploration."
+  },
+  {
+    "doc_id": "pmc10730549_c4",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A plethora of research has examined the effectiveness of CAs in influencing mental health, indicating that CAs can effectively mitigate symptoms of depression, anxiety, and distress, while also fostering well-being and quality of life3,12–15. However, these reviews have largely focused on specific types of CA12 or particular types of mental disorders13,14. Two comprehensive systematic reviews and meta-analyses3,15 provide evidence that supports the effectiveness of various types of CAs across a range of mental health outcomes. However, the over-representation of studies utilizing rule-based CAs in these reviews leaves the effectiveness of AI-based CAs in improving mental health remains underexplored. Moreover, "
+  },
+  {
+    "doc_id": "pmc10730549_c5",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This systematic review and meta-analysis aims to evaluate the effects of AI-based CAs on psychological distress and well-being, and to pinpoint factors influencing the effectiveness of AI-based CAs in improving mental health. Specifically, we focus on experimental studies where an AI-based CA is a primary intervention affecting mental health outcomes. Additionally, we conduct narrative synthesis to delve into factors shaping user experiences with these AI-based CAs. To the best of our knowledge, this review is the most up-to-date synthesis of evidence regarding the effectiveness of AI-based CAs on mental health. Our findings provide valuable insights into the effectiveness of AI-based CAs across various mental "
+  },
+  {
+    "doc_id": "pmc10730549_c6",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of systematic review",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Searches of twelve databases identified 7834 unique citations (Fig. 1). We excluded 7301 records based on titles and abstracts, resulting in 533 records for full-text review. A total of 35 studies from 34 full-text articles met the inclusion criteria and were included in the systematic review for narrative synthesis. Among the 35 studies, one randomized trial17 did not report sufficient data for calculating pooled effect size and 19 studies were not randomized trials, leaving 15 randomized trials eligible for meta-analysis to estimate the effectiveness of AI-based CAs on psychological outcomes. Table 1 presents selected major characteristics of studies included in the systematic review (additional details are p"
+  },
+  {
+    "doc_id": "pmc10730549_c7",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of systematic review",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Of the 35 studies included in our systematic review, 19 employed a quasi-experimental design, and 16 were randomized trials. The studies involved 17,123 participants from 15 countries and regions. Most were single-site studies, with 14 conducted in the United States and only one multi-site study conducted in the UK and Japan18. Studies were published between 2017 and 2023, with 27 published since 2020. The majority of studies (n = 28) had sample sizes under 200. Participants’ ages ranged from 10.7 to 92 years. Five studies19–23 focused on adolescents or children, while the rest included adult populations. In terms of gender, one study exclusively evaluated female populations24, and the rest included both gender"
+  },
+  {
+    "doc_id": "pmc10730549_c8",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of systematic review",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We extracted data on both the characteristics of the CA intervention and the technical design features of the CAs (see Table 2 for a summary). In total, 23 distinct CAs were evaluated across the 35 studies. Most commonly, CAs were used for the delivery of psychotherapy and/or psychoeducational content (n = 22). The integrative approach and CBT emerged as the most prevalent therapeutic approaches, represented in 11 and 6 studies respectively. Additionally, several CAs were designed to offer social assistance, companionship, or act as a source of emotional support for users18,22,30,38,40–43. There were also instances where CAs were employed for specific purposes such as coaching37,44, counseling45, remote monitor"
+  },
+  {
+    "doc_id": "pmc10730549_c9",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of systematic review",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Regarding the design characteristics of CAs, smartphone and tablet applications emerged as the most popular platforms for delivering CA interventions, featured in 16 studies. This was followed by widely used instant messenger platforms like Facebook messenger (n = 9), robots (n = 5), web-based platforms (n = 3), and two studies used VR and EMDR, respectively. The majority of the studies (n = 30) employed retrieval-based CAs to direct conversations through a set of established responses. In all of these retrieval-based CAs, NLP was leveraged to analyze the intent and context of user inputs and to select the appropriate responses. In some instances, this NLP capability was enhanced with machine learning (n = 7), "
+  },
+  {
+    "doc_id": "pmc10730549_c10",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of systematic review",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The studies evaluated a diverse range of mental health outcomes, with depression (n = 19) and anxiety (n = 18) being the most frequently assessed (see Fig. 2 for a summary). In addition to the psychotherapeutic approaches, three studies incorporated social psychological theories including empathy theory45, cultural competency theory18 and goal attainment theory44 to guide the CA intervention design. We did not identify any eligible studies that examined potential mediators accounting for changes in mental health outcomes, highlighting a critical gap that warrants further exploration. As for moderators, three studies probed the moderating role of user engagement. Notably, increased interactions were tied to enha"
+  },
+  {
+    "doc_id": "pmc10730549_c11",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Narrative synthesis of user engagement and experience",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Of the 35 studies, 19 detailed various measures of CA engagement, including metrics such as the amount and length of conversations/messages (n = 13), frequency and duration of CA usage (n = 11), as well as the usage of specific modules or features (n = 5). User experiences with AI-based CAs were reported in 16 studies, primarily focusing on satisfaction (n = 8), acceptability (n = 7), and usability (n = 5), followed by working alliance (n = 4), helpfulness (n = 3), feasibility (n = 3), and likeability (n = 1). A total of 10 studies17,21,26,28,29,33,37,41,46,49 documented open-ended user feedback on their experiences interacting with AI-based CAs. Through inductive thematic analysis, these user feedbacks were cl"
+  },
+  {
+    "doc_id": "pmc10730549_c12",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of meta-analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A total of 15 studies, involving 1744 participants, were eligible for inclusion in our meta-analysis. Among these, 13 trials examined indicators of psychological distress (Fig. 3), and eight trials assessed psychological well-being (Fig. 4). Compared to various control conditions, participants interacting with AI-based CAs exhibited a significantly greater reduction in psychological distress, with an effect size of g = 0.7 (95% CI 0.18–1.22). The “leave-one-out” sensitivity analyses demonstrated the robustness of this result, with estimated effect sizes ranging from 0.529 to 0.787. However, when we excluded two influential studies24,27, the overall effect sizes modestly decreased to 0.529 and 0.564, respectivel"
+  },
+  {
+    "doc_id": "pmc10730549_c13",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of meta-analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Analyses revealed significant heterogeneity for both psychological distress (Q = 267.98, p < 0.001, I2 = 95.3%) and psychological well-being (Q = 85.7, p < 0.001, I2 = 91.3%). Egger’s regression test suggested no clear publication bias (Supplementary Table 4). While AI-based CAs demonstrated high effectiveness in addressing psychological distress, we graded the quality of evidence as moderate. This decision was driven by the substantial heterogeneity observed across the studies and the wide confidence interval of the effect estimate, which cast doubts on the consistency and precision of the results. The grade of recommendation for AI-based CAs in enhancing psychological well-being was rated as low (see Suppleme"
+  },
+  {
+    "doc_id": "pmc10730549_c14",
+    "source": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis) — Results of meta-analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To explore the potential sources of heterogeneity, we performed subgroup analyses focusing on various participant-, study- and CA- related moderators. Regarding psychological distress, the results showed that the ameliorative impact of CAs was more pronounced for generative CAs (g = 1.244) in contrast to retrieval-based ones (g = 0.523, F(2, 19) = 4.883, p = 0.019), and stronger for multimodal/voice-based agents (g = 0.828) compared to text-based ones (g = 0.665, F (2, 19) = 3.655, p = 0.045). Additionally, the effect was stronger when the intervention was delivered through smartphone or tablet apps (g = 0.963) and instant messengers (g = 0.751), than that observed for web-based platforms (g = –0.075, F (3,18) "
+  },
+  {
+    "doc_id": "pmc4449800_abs",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Socratic questioning is a key therapeutic strategy in cognitive therapy (CT) for depression. However, little is known regarding its relation to outcome. In this study, we examine therapist use of Socratic questioning as a predictor of session-to-session symptom change. Participants were 55 depressed adults who participated in a 16-week course of CT (see Adler, Strunk, & Fazio, 2015). Socratic questioning was assessed through observer ratings of the first three sessions. Socratic ratings were disaggregated into scores reflecting within-patient and between-patient variability to facilitate an examination of the relation of within-patient Socratic questioning and session-to-session symptom change. Because we exami"
+  },
+  {
+    "doc_id": "pmc4449800_c2",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants were 67 depressed outpatients who participated in a 16-week course of CT as part of a separate study (see Adler, Strunk, & Fazio, 2015). As our analyses require at least 3 observations (i.e., 3 sessions) per patient for each predictor variable and outcome data through session 4 (described in the Analytic Approach section), some patients were necessarily excluded. One patient discontinued treatment prior to the first session. In addition, 11 patients began treatment, but dropped out prior to session 3. Thus, the final sample size was reduced to 55 patients. These 55 patients were largely Caucasian (89%); with 9% being African American and 2% Asian; 53% were women. Ages ranged from 18–69 years (M = 3"
+  },
+  {
+    "doc_id": "pmc4449800_c3",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In light of the data requirements of our analytic strategy, 12 patients had inadequate data for our primary analyses. To examine potential differences between the patients who had vs. the patients who did not have adequate data for being included in our analyses, we tested for differences across these groups on intake depressive symptoms and three process variables assessed at session 1 (where the number of dropouts was the lowest). On the basis of the Beck Depression Inventory-II scores, included and excluded patients did not differ in depressive symptoms at intake (p = .24). Across two facets of the therapeutic alliance and therapist use of Socratic questioning assessed at session 1, included and excluded pat"
+  },
+  {
+    "doc_id": "pmc4449800_c4",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Inclusion criteria were: (a) diagnosis of major depressive disorder (MDD), according to DSM-IV criteria (APA, 1994); (b) 18 years or older; and (c) able and willing to give informed consent. Exclusion criteria were: (a) history of bipolar affective disorder or psychosis; (b) current Axis I disorder other than MDD if it constituted the predominant aspect of the clinical presentation and if it required treatment other than that being offered; (c) subnormal intellectual potential (IQ below 80; assessed only when clinically indicated); (d) evidence of any medical disorder or condition that could cause depression; (e) clear indication of secondary gain (e.g., court ordered treatment or compensation issues); and (f) "
+  },
+  {
+    "doc_id": "pmc4449800_c5",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Diagnostic",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The Structured Clinical Interview for the DSM-IV Axis I disorders (SCID-I; First, Spitzer, Gibbon, & Williams, 2002) was used to assess Major Depressive Disorder (MDD). The reliability for a diagnosis of current MDD, based on double-ratings for 12 cases, was excellent (kappa = 1.00; see Adler, Strunk, & Fazio, 2015)."
+  },
+  {
+    "doc_id": "pmc4449800_c6",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Depressive Symptoms",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To assess depressive symptom severity, we used the 21-item self-report Beck Depression Inventory-II (BDI-II; Beck, Steer, & Brown, 1996), at the intake evaluation and at the beginning of each therapy session. The BDI-II is a commonly used measure to assess depressive symptoms and has shown to have satisfactory reliability. The mean BDI-II score at intake (M = 27.2, SD = 8.6) suggests that the sample was moderately depressed on average upon entering treatment (Beck, Steer, & Brown, 1996). While the BDI-II instructions typically ask the patient to rate their depressive symptoms over the past two weeks, we modified the instructions to inquire about the past week specifically to facilitate assessing the degree of s"
+  },
+  {
+    "doc_id": "pmc4449800_c7",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Socratic Questioning",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For this study, we developed a 5-item Socratic Questioning Scale (SQS; see Appendix A). SQS items are rated on a 7-point Likert scale reflecting the amount that a therapist uses Socratic questioning in a given session, where higher scores represent greater therapist use. The five items were averaged to obtain final SQS scores that could range from 0 to 6. To evaluate the inter-rater reliability of the observer ratings, we used random effects ICCs, adjusted to reflect the reliability achieved with four raters per session (McGraw & Wong, 1996). The ICC for Socratic questioning was .77, indicating satisfactory inter-rater reliability. Additionally, the SQS showed acceptable internal consistency, yielding Cronbachs"
+  },
+  {
+    "doc_id": "pmc4449800_c8",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Socratic Questioning",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Originally, we had included a sixth item assessing overall Socratic questioning (i.e., “Did the therapist use Socratic questioning?”). Because this item lacked specificity and had considerable conceptual (and empirical) overlap with the other items, we decided to remove this item from the scale. The statistical significance of all results was the same with the item included or excluded."
+  },
+  {
+    "doc_id": "pmc4449800_c9",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Therapeutic Alliance",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We used the short form of the observer-rated Working Alliance Inventory (WAI-O-S; Horvath & Greenberg, 1989; Tracey & Kokotovic, 1989), which consists of 12 items evaluated on a 7-point Likert scale. The WAI is a commonly used measure of the alliance, and has shown satisfactory reliability. Following the two-factor solution identified by Andrusyna et al. (2001), we derived two subscale scores from the WAI-O-S. The Agreement score is the total of 9 items assessing the consensus between therapist and client on the tasks and goals of treatment. The Relationship score is the total of 3 items assessing the strength of the mutual and affective bond between therapist and client. ICCs (adjusted for four raters) for the"
+  },
+  {
+    "doc_id": "pmc4449800_c10",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Four advanced graduate students, with prior clinical experience ranging from 1 to 2 years, provided cognitive therapy across 16-weeks of treatment. Therapists received approximately 100 hours of clinical training in CT, with a focus on experiential learning through role-play. The second author provided weekly individual and group supervision over the course of treatment. Therapists followed procedures outlined by Beck et al. (1979). For additional details, see Adler, Strunk, and Fazio (2015)."
+  },
+  {
+    "doc_id": "pmc4449800_c11",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Seventeen advanced undergraduate students rated video recordings of sessions 1 through 3. Each rater participated in approximately 50 hours of training prior to making the study ratings, and 4 additional hours of training during the rating period to minimize rater drift. To avoid any rater bias that might be related to knowledge of a patient’s other sessions, we quasi-randomly assigned session recordings to raters, with the constraints that each rater only rated one session per client and the number of ratings performed by each rater was approximately equal. Each session was rated by four raters. The average of these four ratings (i.e., the raw Socratic questioning score for each patient and session) was then d"
+  },
+  {
+    "doc_id": "pmc4449800_c12",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Analytic Approach",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Recently, several quantitative experts have explained inferential benefits of disaggregating raw scores in repeated measures data into scores reflecting within-and between-person variability (Allison, 2005; Curran & Bauer, 2011). With regard to repeated measures psychotherapy process data, a relation of patients’ raw process scores and outcome might be accounted for by one or more stable patient characteristics; whereas, any relation of within-patient process scores and outcome could not be accounted for by such characteristics (Sasso, Strunk, Braun, DeRubeis, & Brotman, 2015). When researchers using raw process scores interpret a significant process-outcome relation as evidence consistent with a possible causa"
+  },
+  {
+    "doc_id": "pmc4449800_c13",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Analytic Approach",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Following Curran and Bauer (2011), we decomposed the Socratic questioning raw scores into scores reflecting within-patient and between-patient variability. To do so, we conducted a series of separate regression models for each patient using ordinary least squares (OLS), in which we regressed each patient’s raw Socratic questioning scores on session (mean-centered). To obtain the within-patient scores, we used the session-specific residuals from each patient’s model, which reflect the deviation of a patient’s observed Socratic score from the model predicted value at each session. To obtain the between-patient scores, we used the intercepts of these models. As we have noted, this method requires at least 3 observ"
+  },
+  {
+    "doc_id": "pmc4449800_c14",
+    "source": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning) — Analytic Approach",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The b0i term represents the model intercept and b1i reflects the slope of Socratic scores across time. The session-specific residuals (eti) from these models serve as the estimates of within-patient variation in Socratic questioning. From this point forward, we refer to these intercept and residual terms by appending “–Between” or “–Within” to the process score of interest (e.g., Socratic-Within, Socratic-Between). By examining deviations from patient-specific slopes of the variable of interest, Curran and Bauer have argued that this approach removes any time trend in the repeated measures data (i.e., detrends the data). This approach also avoids violating the assumption of stationarity (i.e., the assumption of"
+  },
+  {
+    "doc_id": "pmc13376847_abs",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In traditional human psychotherapy, the therapeutic alliance (TA) is regarded as a fundamental factor that describes the client-therapist relationship, mainly due to strong evidence demonstrating its impact on treatment outcomes regardless of theoretical orientation. More recently, advances in artificial intelligence (AI) and other technologies have led to the emergence of the concept of digital TA, used to characterize the relationship between clients and AI-based therapeutic systems. This approach replicates human dynamics but overlooks key differences between human therapists and digital agents. Prematurely translating the concept of TA into the digital context fails to address issues such as the sycophantic"
+  },
+  {
+    "doc_id": "pmc13376847_c2",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The rapid advancement of computer science, and in particular artificial intelligence (AI), has permeated nearly every area of human knowledge. In the field of mental health, this development has led to a remarkable proliferation of digital therapeutic interventions, including AI-based chatbots, often considered promising tools for reducing the well-known gap in access to mental health care. However, this emerging landscape also poses considerable challenges. Clinicians, researchers, and developers are increasingly facing questions about how these digital interventions should be understood, evaluated, and integrated into therapeutic contexts. This Viewpoint aims to contribute to the field by proposing a framewor"
+  },
+  {
+    "doc_id": "pmc13376847_c3",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Therapist-Client Relationship",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Several factors influence the therapist-client relationship, and it takes different forms depending on the theoretical paradigm adopted by the therapist. For instance, within the psychodynamic approach, the focus lies on the interpretation of transference, countertransference, and resistance, with the therapist seen as an expert and often as a figure onto whom the client projects unresolved conflicts [1,2]. In contrast, in cognitive behavioral therapy (CBT), attention is directed toward action plans and a collaborative, goal-based working alliance; the therapist acts primarily as an expert, trainer, or educator [2,3]. On the other hand, within a humanistic-existential approach, the central theme is to work on t"
+  },
+  {
+    "doc_id": "pmc13376847_c4",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Therapist-Client Relationship",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Recently, however, many therapists have tended to adopt an eclectic or integrative approach in clinical practice as they gain experience, shifting the focus from the theoretical model to the patient’s needs [5-7]. Along the same lines, several additional factors, either independent of a specific theoretical framework or transversal to several of them, have also been identified as moderating factors in the therapeutic relationship. These include the therapist’s empathy [8,9], genuineness [10], warmth and competence [11], mutuality [12], language style matching [13], and nonverbal synchrony [14]."
+  },
+  {
+    "doc_id": "pmc13376847_c5",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Therapeutic Alliance",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The concept of therapeutic alliance (TA), synthesized by Bordin [15], is one of the most robust and widely recognized concepts that describes the relationship between therapist and client. Its classical definition focuses on 3 main factors: agreement on goals, assignment of tasks, and development of bonds between the 2 parties. Additional relational features include empathy and mutuality, which are considered essential for building rapport and trust."
+  },
+  {
+    "doc_id": "pmc13376847_c6",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Therapeutic Alliance",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "One of the main reasons for the widespread acceptance of TA lies in its relative ease of measurement and the subsequent accumulation of solid evidence supporting its role as a transversal predictor of therapeutic outcomes. This is supported by numerous meta-analyses and reviews suggesting that a strong TA consistently leads to better therapeutic outcomes than does a therapy with a weak TA, regardless of the therapist’s theoretical orientation [15,16]. With this in mind, we will focus on the TA to describe the client-therapist relationship."
+  },
+  {
+    "doc_id": "pmc13376847_c7",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Therapeutic Alliance",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "It is worth noting that in clinical practice, TA does not mean permanent harmony. Across therapies, there are moments when the therapist needs to challenge the patient to promote change and growth, which may lead, for example, to disagreements on goals, a lack of collaboration on tasks, or tension in the emotional bond. These situations are known as ruptures and represent a temporary deterioration in the alliance. However, studies show that therapeutic outcomes can benefit greatly from these ruptures, with a growing body of literature indicating that, once acknowledged and resolved, confrontations can result in new insights and reinforce the alliance [17,18]. In other words, therapeutic progress depends on the "
+  },
+  {
+    "doc_id": "pmc13376847_c8",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Therapeutic Alliance",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Maintaining a solid bond between therapist and client becomes increasingly difficult when session regularity cannot be guaranteed due to external factors. This situation is occurring more frequently due to the increased prevalence of mental disorders, which has led to a growing demand for mental health professionals [19]. Subsequently, not only is access to care for new patients limited, but the continuity of ongoing therapeutic processes is also often disrupted. Consistently, recent studies show that even in high-income countries, only 27% of individuals with depression receive treatment that meets minimal standards of care [20]. This disparity underscores the need for enhancing access to mental health care se"
+  },
+  {
+    "doc_id": "pmc13376847_c9",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Therapeutic Alliance",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Understanding how users form relationships with AI systems is fundamental to evaluating their therapeutic potential. Research in cognitive psychology has shown that people readily attribute humanlike reasoning to nonhuman entities—a tendency known as anthropomorphism [25]—and that humanlike features, whether physical, vocal, or behavioral, reliably increase the attribution of mental states to artificial agents [26]. Recent evidence suggests that these dynamics also extend to conversational AI systems, where the user’s imagination seems to play a pivotal role in building and maintaining these digital relationships [27]. For example, a recent study on human-AI friendships suggests that such relationships differ s"
+  },
+  {
+    "doc_id": "pmc13376847_c10",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Digital TA",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In an attempt to address the relationship between patients and digital therapists, the concept of the digital TA (DTA) emerged [29]. However, the scarce number of studies measuring DTA fails to distinguish between human-human and human-computer relationships, as these studies limit themselves to minimally adapting existing measures of TA in human-human therapy [30]. Two modified examples are the short, 6-item digital Working Alliance Inventory [31] and the mobile Agnew Relationship Measure [32]. Later, Malouin-Lachance et al [33] went one step further by building on the concept of TA by Bordin [15], which underpins the basis of the Working Alliance Inventory, and expanding it so that the DTA also encompasses th"
+  },
+  {
+    "doc_id": "pmc13376847_c11",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Digital TA",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In human-human therapy, challenge acts as a catalyst for change across therapeutic styles. Whether through cognitive restructuring in CBT [35], interpretation in psychodynamic therapy [36], or experiential confrontation in other modalities [37-39], clinicians question clients’ beliefs and maladaptive behaviors in a measured manner. The therapeutic bond established beforehand helps contain the tension of the disagreement, allowing the repair of the alliance ruptures [17,40]."
+  },
+  {
+    "doc_id": "pmc13376847_c12",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — The Digital TA",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In contrast, language models supporting today’s chatbots are designed to be sycophantic, nonconfrontational pleasers: they mirror, validate, flatter, and agree to maximize their perceived utility to users and promote user retention [34]. The result is a seemingly warm relationship that lacks the constructive tension necessary to promote psychological growth and well-being. The consequences of this sycophancy extend beyond the theoretical field. Among vulnerable users, including teenagers and individuals with mental illness, indiscriminate flattery and validation have led to tragic outcomes, with several cases documented in the press that claim chatbot involvement in delusional escalation, suicide, and even homi"
+  },
+  {
+    "doc_id": "pmc13376847_c13",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — Main Argument",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To rectify the aforementioned circumstances, we propose two courses of action. First, there must be a clear linguistic differentiation and reorganization of the concept of DTA relative to TA. Second, we propose the introduction and differentiation of interaction levels with AI in therapeutic contexts. The following presentation outlines our novel concept of the “digital therapeutic nexus” (DTN)."
+  },
+  {
+    "doc_id": "pmc13376847_c14",
+    "source": "JMIR Mental Health (2026) · Digital Therapeutic Relationships — Main Argument",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Our proposal aims to elucidate that the relationship between humans and AI systems constitutes a discrete type whose characteristics cannot categorically be compared with those of human-human relationships, especially in a therapeutic context. Within this framework, the term “nexus” signifies a connection between entities of different natures [45]. In this instance, it is used to denote the connection between human and artificial entities. This conceptual framework enables a novel and autonomous examination of the relationship between humans and AI systems. This enhanced understanding facilitates the identification of potential risks and the development of effective solutions."
+  },
+  {
+    "doc_id": "pmc13080544_abs",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This randomized clinical trial assesses the efficacy of a conversational artificial intelligence (AI)–based platform for anxiety, depression, posttraumatic stress disorder, well-being, and life satisfaction among university students in Israel reporting psychological distress. Does a conversational artificial intelligence (AI)-based platform reduce psychiatric symptoms compared with face-to-face group therapy or a waiting list control? In this randomized clinical trial of 995 university students, the AI intervention was associated with greater reduction in anxiety and improvement in well-being than both comparators, and greater reductions in depression and life satisfaction than the waiting list control; no sign"
+  },
+  {
+    "doc_id": "pmc13080544_c2",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The global mental health crisis is urgent and escalating. About 1 in 8 people worldwide is currently affected by a mental disorder, yet only a quarter of those who need care receive it.1 This treatment gap reflects structural constraints in conventional 1-to-1 models of care, including a shortage of trained professionals, unequal distribution of services, and persistent stigma around help-seeking.2 Addressing these barriers requires scalable, accessible, and high-quality interventions that can support large populations without placing additional strain on already burdened systems."
+  },
+  {
+    "doc_id": "pmc13080544_c3",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Digital technologies have become a promising avenue to meet these needs. Digital mental health interventions, ranging from self-guided applications to integrated platforms that incorporate artificial intelligence (AI), can remove geographic and logistical barriers to care.3 Despite this promise, many commercially available apps struggle with sustained engagement. Passive or impersonal formats often lead to rapid attrition, with some studies reporting fewer than 4% of users remaining active after the first month.4 Attrition is frequently attributed to static and nonrelational designs that do not reproduce the empathic and adaptive qualities associated with effective therapy.5"
+  },
+  {
+    "doc_id": "pmc13080544_c4",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To address these shortcomings, attention has turned to interactive interventions and, in particular, to conversational agents. Unlike general purpose chatbots, newer AI companions are designed to simulate natural dialogue and to cultivate a sense of connection through empathic exchanges and personalized support.6 Advances in large language models and natural language processing have improved contextual sensitivity and the ability to approximate key ingredients of therapeutic dialogue, including empathy, responsiveness, and personalization.7 Consistent with the computers as social actors framework, users tend to respond to these systems as relational partners, which may support disclosure of sensitive concerns.6"
+  },
+  {
+    "doc_id": "pmc13080544_c5",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The empirical base for conversational agents is expanding. Meta-analytic evidence indicates small to moderate effects on mental health outcomes, with benefits observed most consistently for depressive symptoms and more variable effects for anxiety and well-being.9,10 A recent randomized clinical trial of a generative AI system reported symptom reductions in depression and anxiety compared with a waiting list control in a clinical sample over a short-term intervention period.11 However, much of the evidence comes from smaller or short-term studies,9,10 often outside clinical practice settings. There is limited knowledge about the durability of effects, the generalizability of outcomes, and the role of relational"
+  },
+  {
+    "doc_id": "pmc13080544_c6",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The present randomized clinical trial addressed these gaps by evaluating the efficacy of a conversational AI platform for emotional support, compared with face-to-face group therapy and a waiting list control among university students reporting psychological distress. Primary outcomes included symptoms of anxiety, depression, and posttraumatic stress disorder (PTSD) alongside well-being and life satisfaction. The secondary outcome was intention to seek therapy. Additionally, the study examined whether perceived therapeutic alliance with the AI platform was associated with user engagement and psychological outcomes. We hypothesized that the AI intervention would be associated with greater symptom reduction than "
+  },
+  {
+    "doc_id": "pmc13080544_c7",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Trial Design and Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This 3-arm, parallel-group randomized clinical trial was conducted in Israel between April 1 and October 27, 2025. The trial followed the Consolidated Standards of Reporting Trials (CONSORT) reporting guideline, was registered with ISRCTN, and was approved by the Reichman University institutional ethics committee. Recruitment, screening, consent, and baseline assessments occurred remotely on a rolling basis between February 1 and March 31, 2025. Participants were recruited through university networks and online platforms via targeted advertisements seeking students experiencing current emotional distress. Interested individuals accessed a secure link to complete screening and provide electronic written informed"
+  },
+  {
+    "doc_id": "pmc13080544_c8",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Trial Design and Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Eligibility was assessed via the 4-item Patient Health Questionnaire (PHQ-4) and a clinical safety protocol. Scores on the PHQ-4 range from 0 to 12, with higher scores indicating greater psychological distress. Inclusion criteria were university students (18-35 years of age) reporting current psychological distress, defined as a score of 3 or higher on either the anxiety or depression subscales of the PHQ-4, Hebrew fluency, and internet access. Exclusion criteria included active suicidal ideation or psychiatric crisis, current psychotherapy or psychiatric medication, and a history of severe mental disorders. Individuals indicating acute risk during screening were excluded and directed to crisis resources. Parti"
+  },
+  {
+    "doc_id": "pmc13080544_c9",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Randomization and Masking",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants were assigned to 1 of the 3 groups (1:1:1) using computer-generated variable blocks stratified by sex. Allocation was concealed through automated assignment. Masking was not feasible for participants or therapists due to the nature of the interventions."
+  },
+  {
+    "doc_id": "pmc13080544_c10",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Procedures and Interventions",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The 12-week intervention period commenced for participants between April 1 and April 25, 2025, depending on group scheduling and onboarding requirements. Assessments occurred at baseline, immediately following the completion of each participant’s 12-week intervention period, and at the 3-month follow-up. To maintain rigorous temporal equivalence, each participant’s assessment schedule was anchored to their specific start date, ensuring a uniform duration of exposure across the AI, face-to-face, and waiting list control conditions."
+  },
+  {
+    "doc_id": "pmc13080544_c11",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — AI Intervention",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants interacted with Kai, a mobile and website platform (KAI.AI Inc) delivering tailored psychological support through natural language conversations in familiar messaging environments.12,13 Onboarding included assessments of emotional state, coping challenges, and preferences that informed a personalized plan drawing from cognitive behavioral therapy, acceptance and commitment therapy, dialectical behavior therapy, mindfulness, and positive psychology. Daily exchanges included reflective prompts, stress-regulation and emotion-regulation exercises, breathing practices, and motivational messages to reinforce coping and self-awareness (eTable 1 in Supplement 2)."
+  },
+  {
+    "doc_id": "pmc13080544_c12",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — AI Intervention",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The platform integrated large language models with adaptive memory and user profiling to maintain continuity across sessions. Participants had unrestricted access and were encouraged to engage at least 3 times weekly. A multilayered safety framework monitored language for acute risk, providing automated crisis resources and enabling licensed clinicians to intervene in urgent cases. Representative screenshots are shown in eFigure 1 in Supplement 2."
+  },
+  {
+    "doc_id": "pmc13080544_c13",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Face-to-Face Group Therapy",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants attended 12 weekly 90-minute sessions facilitated by licensed psychologists. Groups of approximately 20 participants followed a semistructured format blending manualized elements with guided discussion. Sessions covered psychoeducation on depression, anxiety, and trauma-related stress reactions, alongside cognitive restructuring, behavioral activation, acceptance-based strategies for difficult emotions, mindfulness practices, relaxation and breathing techniques, and reflective writing (eTable 2 in Supplement 2). The approach matched the theoretical foundations of the AI intervention while allowing for flexibility for group process and participant needs."
+  },
+  {
+    "doc_id": "pmc13080544_c14",
+    "source": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance — Measures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Primary outcomes were symptoms of anxiety, depression, PTSD, well-being, and life satisfaction, collected via secure online questionnaires at baseline, at completion of the 12-week intervention, and at the 3-month follow-up. Anxiety was assessed with the Generalized Anxiety Disorder-714 (scores range from 0 to 21, with higher scores indicating greater anxiety severity) and depression with the Patient Health Questionnaire-915 (scores range from 0 to 27, with higher scores indicating greater depression severity); both scales use 4-point Likert items assessing symptoms over the past 2 weeks. PTSD symptoms were measured with the brief PTSD Checklist for DSM-5,16 with items rated 0 to 4 for distress severity during "
+  },
+  {
+    "doc_id": "pmc13094897_abs",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression is a highly pervasive mental health condition characterized by behavioural, affective, cognitive and somatic symptoms leading to impairments in social, interpersonal and occupational functioning. It is one of the most commonly occurring mental health disorders, affecting approximately 300 million people worldwide. The aim of the present study was to examine the impact of interpersonal cognitive distortions and automatic negative thoughts on depression. The study employed non-probability sampling and included 200 college students. A quantitative approach with an ex-post facto research design was utilized. Statistical analysis: SPSS version 25 was used to conduct descriptive and inferential statistics "
+  },
+  {
+    "doc_id": "pmc13094897_c2",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression is a highly pervasive mental health condition prevailing to be a global concern for disease and disability. It has been found to profoundly impact an individual’s daily life as well as social functioning. It is one of the most commonly occurring mental health conditions, with around 300 million people across the world being affected by depression.[1] Depression is also a highly prevalent psychological problem among university students in both developed as well as developing countries.[2] The prevalence of Major Depressive Disorder among the general population was estimated to be nearly 6.65 per cent, with approximately 11 per cent having a lifetime prevalence.[3] It is a comprehensive condition that "
+  },
+  {
+    "doc_id": "pmc13094897_c3",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Self-referent cognitions that are negative posit errors or distortions in how one perceives the world. It has been theorized that these negative cognitions are fundamental to the presence and experience of depression.[8] Beck stated that there are many layers of cognition that contribute to the onset as well as the maintenance of depression.[9] Unconscious and deeply ingrained automatic negative thoughts profoundly affect the emotions as well as the actions of individuals suffering from depression. These thoughts are usually pessimistic and lead to negative evaluations about oneself, the future and the surrounding world. These distorted thoughts, along with cognitive biases related to a pessimistic view, are co"
+  },
+  {
+    "doc_id": "pmc13094897_c4",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Another study establishes a strong relationship between depression and negative cognitions. It clearly indicates that individuals with depressive symptoms are more likely to hold negative, irrational beliefs and assumptions, which in turn play a prominent role in affecting both the physical and psychological health of the individual.[9] Similarly, a study found that rumination on loneliness was a major factor causing vulnerability to depression in patients, and a link was found between depressive symptoms, rumination and loneliness.[14] This was also confirmed by a study, which states that the greater the cognitive distortions in a juvenile delinquent, the more psychological distress they’re in and likely the m"
+  },
+  {
+    "doc_id": "pmc13094897_c5",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Research has been conducted to identify the effects of cognitive behavioural therapy-based psychoeducation on automatic negative thoughts, cognitive distortions, as well as dysfunctional attitudes among patients diagnosed with depression. The study determined that the level of depression and cognitive distortions has a significant positive link in patients who have depression. The use of CBT-based psychoeducation has proven to be highly effective in reducing the use of automatic negative thoughts, interpersonal cognitive distortions and dysfunctional attitudes. This highlights the need to understand the impact of negative thoughts on depression, as well as the various psychological interventions that target the"
+  },
+  {
+    "doc_id": "pmc13094897_c6",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A study further emphasized that various automatic negative thoughts are closely associated with depression. These contribute to the development as well as the maintenance of various symptoms of depression. The study further highlighted that repetitive negative thinking intensifies depression, with people who consistently dwell on negative experiences having a greater risk for depressive episodes.[18] An investigator determined the automatic thoughts among depression diagnosed patients and examined the changes after therapy. The study highlighted a significant positive correlation between automatic negative thoughts and symptoms of depression. CBT and CBT combined with pharmacotherapy were found to be more effec"
+  },
+  {
+    "doc_id": "pmc13094897_c7",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The above literature helps in comprehending the prevalence of depression and how important it is for us to understand the various predictors that lead to the onset and maintenance of depression. Despite this fact, depressive symptoms are not effectively managed because of lack of training, guidelines and recommendations. Cognitive theories such as Beck’s cognitive theory of depression postulate that various cognitive biases, which can be automatic, repetitive and distorted, are likely to cause depression. It states that the onset and relapse of depression are caused by persistent, self-reinforcing, negative maladaptive schemata, attributional styles and dysfunctional attitudes. Thus, it is important for researc"
+  },
+  {
+    "doc_id": "pmc13094897_c8",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The current study will strive to provide a rationale for the mechanisms of different psychological interventions such as cognitive behavioural therapy, rational emotional behavioural therapy, mindfulness-based cognitive therapy, etc. In a survey conducted by the National Mental Health Survey in the year 2015-16, it was revealed that about one in every twenty Indians suffer from depression and that approximately fifteen per cent of the adults in India need active treatment for one or more mental health issues. Though the prevalence of depression is high in India and there are strong theoretical backgrounds on the role of negative thinking on depression, there are very less studies and empirical evidence that inv"
+  },
+  {
+    "doc_id": "pmc13094897_c9",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Study design and setting",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The aim of the current study is to find the impact of interpersonal cognitive distortions, automatic thoughts on low self-esteem, helplessness and negative self-concept and negative expectations on depression. The study follows a quantitative empirical approach with an ex-post facto research design as it examines the effects and causal relationships among interpersonal cognitive distortions, automatic negative thoughts and depression that has already occurred without any manipulation. The study data was collected from various college students with the use of Google Forms that consisted of 5 sections: a consent form, demographic profile sheet, interpersonal cognitive distortions scale, patient health questionnai"
+  },
+  {
+    "doc_id": "pmc13094897_c10",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Study participants and sampling",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The study uses a non-probability convenience sampling with a sample size of 200 college students. The rule of thumb states that a sample size of N >200 for a structural equation model offers the required statistical power for adequate data analysis.[2324]"
+  },
+  {
+    "doc_id": "pmc13094897_c11",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Study participants and sampling",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Individuals between the ages of 18-25, who can read and write in English, and are full-time students enrolled in either an undergraduate or postgraduate program in a recognised institute, were included in the study. Students who are diagnosed with mental illness or have physical disabilities, and who are pursuing their education online or through distance mode, were excluded from participating in the study. The research was conducted for a duration of 4 months within the geographical grounds of Chennai in Tamil Nadu, India. The study obtained ethical approval from the Institutional Human Ethics Committee for Student Research (CARE IHEC)."
+  },
+  {
+    "doc_id": "pmc13094897_c12",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Data collection tool and technique",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The interpersonal cognitive distortions scale is a self-report questionnaire that measures cognitive distortions in all types of relationships.[25] The scale comprises of nineteen items with a 5-point Likert scale ranging between 1 (strongly disagree) to 5 (strongly agree). Higher scores represent higher cognitive distortions in the relationship. The scale has good reliability with a test-retest correlation (0.74) and a Cronbach alpha internal consistency coefficient of 0.67. The correlation between the ICDS and Conflict Tendency Scale demonstrated that the ICDS has criterion-related validity."
+  },
+  {
+    "doc_id": "pmc13094897_c13",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Data collection tool and technique",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The ATQ-30-N is a thirty-item five-point self-report scale designed to identify and measure the frequency of automatic negative thoughts. The scores range from 30 to 150, with higher scores indicating frequent occurrence of automatic negative thoughts. Studies have shown that the ATQ-30-N measures depression-related cognitions in both college and clinical populations. The questionnaire has demonstrated good psychometric properties.[26]"
+  },
+  {
+    "doc_id": "pmc13094897_c14",
+    "source": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts — Data collection tool and technique",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Patient Health Questionnaire - 9 is an instrument used towards screening and determining the severity of depression symptoms. It is a depression module with 9 items representing the DSM-IV criteria, the score of which is determined on the basis of a 4-point Likert scale ranging between 0–3 (0 = not at all; 1 = several days; 2 = more than a week; 3 = nearly every day), which is observed in the past 2 weeks. The questionnaire was found to have good reliability and validity.[2728]"
+  }
+]
