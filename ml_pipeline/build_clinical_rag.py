@@ -401,12 +401,14 @@ CORE_CLINICAL_CARDS = [
     },
     {
         "doc_id": "clark-wells-social-anxiety",
-        "source": "Clark & Wells (1995) · Cognitive Model of Social Anxiety",
-        "technique": "Shifting Self-Focused Attention & Testing Safety Behaviors",
+        "source": "Clark & Wells (1995) & Wells et al. (1998) · Cognitive Model of Social Anxiety (SKB)",
+        "technique": "Self-Focused Attention, Observer Perspective, Safety Behaviors, Post-Event Processing & Video Feedback",
         "distortions": ["MIND_READING", "FORTUNE_TELLING", "CATASTROPHIZING"],
         "text": (
-            "Social anxiety and presentation panic are maintained by excessive self-focused monitoring ('my voice sounds shaky, everyone notices') and safety behaviors (avoiding eye contact, over-rehearsing). "
-            "Invite external task-focus and test predicted social catastrophe against past reality."
+            "In Clark & Wells (1995), self-focused attention redirects processing inward so internal somatic cues (blushing, trembling) are treated as proof of how one looks to others ('processing of the self as a social object'), blocking external disconfirming feedback. "
+            "Wells et al. (1998) showed socially anxious individuals predominantly view anxious social images from an external observer perspective, which—combined with stored negative memories—reinforces distorted self-images. "
+            "Safety behaviors consume attention and can elicit colder partner responses, while post-event processing replays the distorted image after the interaction and erases positive evidence. "
+            "Targeted SKB interventions include external attention shifting and video feedback to confront the distorted mental image with objective camera footage."
         ),
     },
     {
