@@ -247,6 +247,9 @@ const DISTORTION_GUIDE = [
 
 export default function MindTracePage() {
   const [uiLang, setUiLang] = useState<UiLang>("tr");
+  const [siteUnlocked, setSiteUnlocked] = useState(false);
+  const [sitePassInput, setSitePassInput] = useState("");
+  const [sitePassError, setSitePassError] = useState("");
   const [backendStatus, setBackendStatus] = useState<"waking" | "ready" | "error">("waking");
   const [sessionToken, setSessionToken] = useState<string>("");
   const [sessionState, setSessionState] = useState<ClientSessionState>({
@@ -306,14 +309,21 @@ export default function MindTracePage() {
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
 
-  const initSession = async () => {
+  const initSession = async (accessPassword?: string) => {
     setBackendStatus("waking");
     try {
       const h = await fetch(`${getApiBase()}/health`);
       if (!h.ok) throw new Error("health failed");
       const hData = await h.json();
       setSttConfigured(Boolean(hData.stt_configured));
-      const s = await fetch(`${getApiBase()}/session`, { method: "POST" });
+      const savedPass =
+        accessPassword ||
+        (typeof window !== "undefined" ? window.sessionStorage.getItem("mindtrace_site_pass") || "" : "");
+      const s = await fetch(`${getApiBase()}/session`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ access_password: savedPass }),
+      });
       if (!s.ok) throw new Error("session failed");
       const tok = await s.json();
       setSessionToken(tok.session_token);
@@ -341,8 +351,30 @@ export default function MindTracePage() {
   };
 
   useEffect(() => {
-    initSession();
+    try {
+      if (window.sessionStorage.getItem("mindtrace_site_unlocked") === "1") {
+        setSiteUnlocked(true);
+        initSession();
+      }
+    } catch {}
   }, []);
+
+  const handleSiteUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (sitePassInput.trim() === "L0147_k.") {
+      try {
+        window.sessionStorage.setItem("mindtrace_site_unlocked", "1");
+        window.sessionStorage.setItem("mindtrace_site_pass", "L0147_k.");
+      } catch {}
+      setSitePassError("");
+      setSiteUnlocked(true);
+      initSession("L0147_k.");
+    } else {
+      setSitePassError(
+        uiLang === "tr" ? "Hatalı şifre. Lütfen tekrar deneyin." : "Incorrect password. Please try again."
+      );
+    }
+  };
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -644,6 +676,72 @@ export default function MindTracePage() {
           })
           .join(" ")
       : "";
+
+  if (!siteUnlocked) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F4F7F5] via-[#EDF3F1] to-[#E3ECE8] px-4 text-[#17212B]">
+        <div className="w-full max-w-md rounded-2xl border border-[#CFD8D3] bg-white/95 p-7 shadow-[0_18px_45px_rgba(15,23,42,0.08)] backdrop-blur-md">
+          <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#1F6E65] to-[#124640] text-white flex items-center justify-center font-editorial font-bold text-xl shadow-sm">
+                M
+              </div>
+              <div>
+                <h1 className="text-lg font-editorial font-bold text-[#0F172A]">MindTrace CBT</h1>
+                <p className="text-xs text-[#64748B]">
+                  {uiLang === "tr" ? "Korumalı Erişim" : "Protected Access"}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setUiLang((prev) => (prev === "tr" ? "en" : "tr"))}
+              className="px-2.5 py-1 rounded-lg border border-[#CFD8D3] text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC]"
+            >
+              {uiLang === "tr" ? "EN" : "TR"}
+            </button>
+          </div>
+
+          <div className="mb-5 rounded-xl bg-[#F3F8F6] border border-[#1F6E65]/20 p-3.5 flex items-start gap-2.5">
+            <Lock className="h-4 w-4 text-[#1F6E65] mt-0.5 shrink-0" />
+            <p className="text-xs leading-relaxed text-[#334155]">
+              {uiLang === "tr"
+                ? "Bu demo şu anda API kullanımını korumak için şifreyle kilitlenmiştir. Devam etmek için erişim şifresini girin."
+                : "This demo is currently password-protected to prevent unauthorized API usage. Enter the access password to continue."}
+            </p>
+          </div>
+
+          <form onSubmit={handleSiteUnlock} className="space-y-3">
+            <div>
+              <label className="block text-xs font-semibold text-[#334155] mb-1.5">
+                {uiLang === "tr" ? "Erişim Şifresi" : "Access Password"}
+              </label>
+              <input
+                type="password"
+                value={sitePassInput}
+                onChange={(e) => {
+                  setSitePassInput(e.target.value);
+                  if (sitePassError) setSitePassError("");
+                }}
+                placeholder="••••••••"
+                autoFocus
+                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] outline-none focus:border-[#1F6E65] focus:ring-2 focus:ring-[#1F6E65]/20"
+              />
+            </div>
+            {sitePassError && (
+              <p className="text-xs font-medium text-red-600">{sitePassError}</p>
+            )}
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-[#1F6E65] hover:bg-[#17554E] text-white font-semibold text-sm py-2.5 transition-colors shadow-sm"
+            >
+              {uiLang === "tr" ? "Giriş Yap" : "Unlock"}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen text-[#17212B]">

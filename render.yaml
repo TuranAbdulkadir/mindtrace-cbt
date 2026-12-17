@@ -28,5 +28,7 @@ services:
         generateValue: true
       - key: PRESENTER_PIN
         value: cbt-demo-2026
+      - key: SITE_ACCESS_PASSWORD
+        value: L0147_k.
       - key: OPENAI_API_KEY
         sync: false

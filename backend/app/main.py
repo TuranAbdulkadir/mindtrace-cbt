@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import time
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile, status
+from fastapi import Body, Depends, FastAPI, File, Form, HTTPException, Response, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -72,6 +73,10 @@ app.add_middleware(
 )
 
 
+class SessionCreateRequest(BaseModel):
+    access_password: str = Field(default="", max_length=128)
+
+
 class TtsRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=1200)
     language: str = Field(default="en", pattern="^(en|tr)$")
@@ -104,8 +109,18 @@ def model_metrics() -> dict:
 
 
 @app.post("/session", response_model=SessionTokenResponse)
-def create_session(cfg: Settings = Depends(get_settings)) -> SessionTokenResponse:
+def create_session(
+    req: SessionCreateRequest | None = Body(default=None),
+    cfg: Settings = Depends(get_settings),
+) -> SessionTokenResponse:
     """Issue a short-lived HMAC-signed session token so clients cannot forge IDs."""
+    if cfg.site_access_password:
+        provided = (req.access_password if req else "") or ""
+        if not hmac.compare_digest(provided.encode("utf-8"), cfg.site_access_password.encode("utf-8")):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Valid site access password is required.",
+            )
     session_id, token, exp = issue_session_token(
         secret=cfg.session_signing_secret,
         ttl_seconds=cfg.session_token_ttl_seconds,

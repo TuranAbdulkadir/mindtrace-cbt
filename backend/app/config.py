@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     presenter_pin: str = "cbt-demo-2026"
     presenter_max_failures: int = 5
     presenter_lockout_seconds: int = 60
+    site_access_password: str = ""
 
     # Crisis hotlines (keep configurable & verify official campus contact before class)
     crisis_emergency_tr_number: str = "112"
