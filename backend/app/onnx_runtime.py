@@ -97,8 +97,13 @@ class Phase2Runtime:
         models_dir = self.artifacts_root / "phase2_models"
         rag_dir = self.artifacts_root / "clinical_rag"
 
+        model_path = (
+            onnx_dir / "model_int8.onnx"
+            if (onnx_dir / "model_int8.onnx").exists()
+            else onnx_dir / "model.onnx"
+        )
         req_files = [
-            onnx_dir / "model.onnx",
+            model_path,
             onnx_dir / "tokenizer.json",
             models_dir / "crisis_model.json",
             models_dir / "distortion_model.json",
@@ -114,7 +119,7 @@ class Phase2Runtime:
 
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 2
-        sess = ort.InferenceSession(str(onnx_dir / "model.onnx"), sess_options=opts, providers=["CPUExecutionProvider"])
+        sess = ort.InferenceSession(str(model_path), sess_options=opts, providers=["CPUExecutionProvider"])
 
         self._tok = tok
         self._sess = sess

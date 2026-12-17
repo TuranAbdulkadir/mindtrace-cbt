@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: mindtrace-cbt-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LLM_MODE
+        value: openai
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_STT_MODEL
+        value: gpt-4o-mini-transcribe
+      - key: OPENAI_TTS_MODEL
+        value: gpt-4o-mini-tts
+      - key: ALLOWED_ORIGINS
+        value: https://mindtrace-cbt.vercel.app,http://localhost:3001
+      - key: CRISIS_EMERGENCY_TR_NUMBER
+        value: "112"
+      - key: SESSION_SIGNING_SECRET
+        generateValue: true
+      - key: PRESENTER_PIN
+        value: cbt-demo-2026
+      - key: OPENAI_API_KEY
+        sync: false
