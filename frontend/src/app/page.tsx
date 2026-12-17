@@ -25,7 +25,23 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+function getApiBase(): string {
+  if (typeof window !== "undefined") {
+    const param = new URLSearchParams(window.location.search).get("api");
+    if (param && /^https?:\/\//i.test(param)) {
+      const cleaned = param.replace(/\/+$/, "");
+      try {
+        window.localStorage.setItem("mindtrace_api_base", cleaned);
+      } catch {}
+      return cleaned;
+    }
+    try {
+      const saved = window.localStorage.getItem("mindtrace_api_base");
+      if (saved && /^https?:\/\//i.test(saved)) return saved;
+    } catch {}
+  }
+  return process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+}
 
 type RiskBand = "low" | "medium" | "high";
 type SessionStage =
@@ -234,11 +250,11 @@ export default function MindTracePage() {
   const initSession = async () => {
     setBackendStatus("waking");
     try {
-      const h = await fetch(`${API_BASE}/health`);
+      const h = await fetch(`${getApiBase()}/health`);
       if (!h.ok) throw new Error("health failed");
       const hData = await h.json();
       setSttConfigured(Boolean(hData.stt_configured));
-      const s = await fetch(`${API_BASE}/session`, { method: "POST" });
+      const s = await fetch(`${getApiBase()}/session`, { method: "POST" });
       if (!s.ok) throw new Error("session failed");
       const tok = await s.json();
       setSessionToken(tok.session_token);
@@ -255,7 +271,7 @@ export default function MindTracePage() {
       setBlockedCrisis(null);
       setBackendStatus("ready");
 
-      fetch(`${API_BASE}/metrics`)
+      fetch(`${getApiBase()}/metrics`)
         .then((r) => (r.ok ? r.json() : null))
         .then((m) => m && setEvalMetrics(m))
         .catch(() => {});
@@ -294,7 +310,7 @@ export default function MindTracePage() {
     try {
       if (currentAudioRef.current) currentAudioRef.current.pause();
       setVoiceStatus("Synthesizing therapist voice...");
-      const res = await fetch(`${API_BASE}/voice/tts`, {
+      const res = await fetch(`${getApiBase()}/voice/tts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -337,7 +353,7 @@ export default function MindTracePage() {
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: "user", text: msg }]);
 
     try {
-      const res = await fetch(`${API_BASE}/chat`, {
+      const res = await fetch(`${getApiBase()}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -476,7 +492,7 @@ export default function MindTracePage() {
           const fd = new FormData();
           fd.append("session_token", sessionToken);
           fd.append("audio", blob, "speech.webm");
-          const resp = await fetch(`${API_BASE}/voice/stt`, { method: "POST", body: fd });
+          const resp = await fetch(`${getApiBase()}/voice/stt`, { method: "POST", body: fd });
           if (!resp.ok) {
             const err = await resp.json().catch(() => ({ detail: "STT requires OpenAI or Groq API key" }));
             setVoiceStatus(err.detail || "Voice STT unavailable — type below.");
