@@ -351,6 +351,117 @@
     "text": "In OCD, debating the content of ego-dystonic intrusive thoughts via logical evidence/reassurance often backfires because: (1) arguing with or disproving the thought itself functions as a covert mental compulsion / neutralization ritual that negatively reinforces obsession frequency; (2) Wegner's ironic process theory shows deliberate thought suppression/refutation increases rebound; (3) Rachman's Thought-Action Fusion (TAF) and Salkovskis's inflated responsibility turn logical reassurance into an endless demand for 100% certainty. First-line OCD treatment therefore prioritizes Exposure and Response Prevention (ERP) and Wells's metacognitive/detached mindfulness—targeting beliefs about thoughts and intolerance of uncertainty rather than debating thought content."
   },
   {
+    "doc_id": "resick-schnicke-cpt-ptsd",
+    "source": "Resick & Schnicke (1992, 1993) · Cognitive Processing Therapy (CPT / BİT) for PTSD",
+    "technique": "Assimilation vs. Over-Accommodation vs. Accommodation; Manufactured vs. Natural Emotions",
+    "distortions": [
+      "PERSONALIZATION",
+      "OVERGENERALIZATION",
+      "ALL_OR_NOTHING"
+    ],
+    "text": "Resick & Schnicke (1992, 1993) (adapting Piaget to PTSD, distinct from Janoff-Bulman 1992 Shattered Assumptions) define three trauma-belief pathways (stuck points): (1) Assimilation: altering the meaning of the trauma to fit prior just-world/control beliefs ('It was my fault, I should have prevented it'), preserving an illusion of control rather than facing helplessness; (2) Over-accommodation: sweeping, rigid shifts across schemas ('Nowhere is safe, no one can be trusted') across 5 themes (Safety, Trust, Power/Control, Esteem, Intimacy); (3) Balanced Accommodation: updating beliefs flexibly with specific reality ('Bad unpredictable things happen and I could not control that event, yet not every person or place is dangerous'). CPT targets assimilation stuck points FIRST because self-blame generates secondary/manufactured emotions (guilt, shame) that block experiencing and extinguishing primary natural trauma emotions (grief, sadness, fear, justified anger)."
+  },
+  {
+    "doc_id": "clark-1986-panic-interoceptive",
+    "source": "Clark (1986) & Barlow · Cognitive Model of Panic Disorder & Interoceptive Conditioning",
+    "technique": "Catastrophic Misinterpretation of Benign Somatic Cues & Interoceptive Exposure",
+    "distortions": [
+      "CATASTROPHIZING",
+      "EMOTIONAL_REASONING"
+    ],
+    "text": "In Clark (1986), panic attacks escalate via catastrophic misinterpretation of normal bodily sensations (palpitations -> 'I am having a heart attack', dizziness -> 'I will faint/lose control'). Hypervigilance and safety behaviors (checking pulse, sitting near exits) block disconfirmation. Treatment uses interoceptive exposure (spinning, straw breathing, hyperventilation) paired with dropping safety props to extinguish conditioned fear of internal cues."
+  },
+  {
+    "doc_id": "foa-emotional-processing-vs-emdr",
+    "source": "Foa & Kozak (1986) Emotional Processing Theory vs. Prolonged Exposure (PE) & Shapiro EMDR",
+    "technique": "Fear Structure Activation, Habituation vs. Dual-Attention Memory Reconsolidation",
+    "distortions": [
+      "CATASTROPHIZING"
+    ],
+    "text": "Foa & Kozak (1986) propose pathological fear structures link stimulus, response, and threat meaning; Prolonged Exposure (PE) activates the structure via imaginal/in-vivo exposure to integrate corrective safety information. Shapiro's EMDR pairs trauma memory recall with bilateral stimulation (dual attention) to facilitate adaptive information processing and memory reconsolidation."
+  },
+  {
+    "doc_id": "linehan-dbt-biosocial-model",
+    "source": "Linehan (1993) · Dialectical Behavior Therapy (DBT) Biosocial Model",
+    "technique": "Emotional Vulnerability x Invalidating Environment -> Validation + Change Skills",
+    "distortions": [
+      "EMOTIONAL_REASONING",
+      "ALL_OR_NOTHING"
+    ],
+    "text": "Linehan's biosocial model posits pervasive emotion dysregulation arises from a transaction between biological emotional vulnerability (high sensitivity, intense reactivity, slow return to baseline) and a chronic invalidating environment. DBT balances radical acceptance/validation with 4 skill modules: Core Mindfulness, Distress Tolerance (TIPP, STOP), Emotion Regulation (Opposite Action, ABC PLEASE), and Interpersonal Effectiveness (DEAR MAN)."
+  },
+  {
+    "doc_id": "hayes-act-hexaflex-model",
+    "source": "Hayes, Luoma, Bond, Masuda & Lillis (2006) · ACT Psychological Flexibility (Hexaflex)",
+    "technique": "Experiential Avoidance & Cognitive Fusion vs. 6 Core Hexaflex Processes",
+    "distortions": [
+      "EMOTIONAL_REASONING",
+      "CATASTROPHIZING"
+    ],
+    "text": "Acceptance & Commitment Therapy (ACT) targets psychological inflexibility driven by experiential avoidance and cognitive fusion (treating thoughts as literal truths). Rather than disputing thought truth/content, ACT builds psychological flexibility via 6 processes: Acceptance, Cognitive Defusion, Present-Moment Contact, Self-as-Context (observing self), Values, and Committed Action."
+  },
+  {
+    "doc_id": "young-schema-therapy-modes",
+    "source": "Young, Klosko & Weishaar (2003) · Schema Therapy (EMS, Coping Styles & Modes)",
+    "technique": "Early Maladaptive Schemas, Overcompensation/Avoidance/Surrender & Limited Reparenting",
+    "distortions": [
+      "LABELING",
+      "OVERGENERALIZATION",
+      "PERSONALIZATION"
+    ],
+    "text": "Young's Schema Therapy addresses chronic characterological patterns when standard CBT stalls. Early Maladaptive Schemas (EMS; e.g., Abandonment, Defectiveness/Shame, Unrelenting Standards) are maintained via 3 coping styles: Surrender, Avoidance, or Overcompensation. Mode work maps active states (Vulnerable Child, Punitive/Demanding Critic, Detached Protector, Healthy Adult) using limited reparenting, imagery rescripting, and chairwork."
+  },
+  {
+    "doc_id": "fonagy-mbt-vaillant-defenses",
+    "source": "Fonagy & Bateman (MBT) + Vaillant Defense Hierarchy · Psychodynamic & Mentalization",
+    "technique": "Reflective Functioning, Psychic Equivalence & Mature vs. Immature Defenses",
+    "distortions": [
+      "MIND_READING",
+      "PERSONALIZATION"
+    ],
+    "text": "Mentalization-Based Treatment (MBT) strengthens reflective functioning—the capacity to understand behavior in terms of underlying mental states—especially when attachment stress triggers pre-mentalizing modes (psychic equivalence, teleological, pretend mode). Vaillant's hierarchy distinguishes psychotic/immature defenses (splitting, projection, projective identification, acting out), neurotic defenses (repression, rationalization, intellectualization, reaction formation), and mature defenses (sublimation, humor, anticipation, suppression)."
+  },
+  {
+    "doc_id": "wells-metacognitive-therapy-sref",
+    "source": "Wells (2009) · Metacognitive Therapy (MCT) & S-REF Model",
+    "technique": "Cognitive Attentional Syndrome (CAS), Metacognitive Beliefs & Detached Mindfulness",
+    "distortions": [
+      "OVERGENERALIZATION",
+      "CATASTROPHIZING"
+    ],
+    "text": "In Wells's Self-Regulatory Executive Function (S-REF) model, psychopathology is maintained not by thought content itself but by the Cognitive Attentional Syndrome (CAS): perseverative worry/rumination, threat monitoring, and unhelpful control strategies, driven by positive ('worry prepares me') and negative ('my worry is uncontrollable') metacognitive beliefs. MCT uses Detached Mindfulness and Attention Training Technique (ATT) rather than content-level disputation."
+  },
+  {
+    "doc_id": "martell-ba-trap-trac",
+    "source": "Martell, Addis & Jacobson · Behavioral Activation (BA) Functional Analysis",
+    "technique": "TRAP (Avoidance Loop) vs. TRAC (Alternative Coping) & Outside-In Change",
+    "distortions": [
+      "LOW_MOTIVATION",
+      "BEHAVIORAL_ACTIVATION"
+    ],
+    "text": "Behavioral Activation views depressive inertia through functional context rather than purely internal deficits: a Trigger evokes depressed Response, leading to Avoidance Pattern (TRAP) that provides short-term relief but removes positive environmental reinforcement. BA breaks TRAP using TRAC (Trigger -> Response -> Alternative Coping) via scheduled value-aligned activity—acting from the outside-in without waiting for mood/motivation first."
+  },
+  {
+    "doc_id": "klerman-ipt-fairburn-cbte",
+    "source": "Klerman & Weissman (IPT) + Fairburn (CBT-E) · Interpersonal & Eating Disorder Models",
+    "technique": "4 IPT Problem Domains & Transdiagnostic Eating Disorder Maintenance Cycle",
+    "distortions": [
+      "ALL_OR_NOTHING",
+      "SHOULD_STATEMENTS"
+    ],
+    "text": "Interpersonal Psychotherapy (IPT) treats depression by resolving current relational triggers across 4 domains: Grief, Role Disputes, Role Transitions, and Interpersonal Deficits. Fairburn's CBT-E for eating disorders targets the core transdiagnostic maintaining mechanism: over-evaluation of shape, weight, and their control, which drives rigid dietary restraint and triggers rebound binge/compensatory cycles."
+  },
+  {
+    "doc_id": "neurobiology-amygdala-pfc-hpa",
+    "source": "Psychotherapy Neuroscience · Amygdala-PFC Top-Down Regulation & HPA Axis",
+    "technique": "Bottom-Up Threat Reactivity vs. vmPFC Extinction & dlPFC Cognitive Reappraisal",
+    "distortions": [
+      "HIGH_DISTRESS_REGULATION",
+      "PANIC"
+    ],
+    "text": "Chronic stress dysregulates the HPA axis (CRH -> ACTH -> cortisol) and heightens amygdala threat reactivity while impairing prefrontal top-down control. Cognitive reappraisal recruits dorsolateral prefrontal cortex (dlPFC) to dampen amygdala arousal, whereas exposure extinction depends on ventromedial prefrontal cortex (vmPFC) and hippocampal context-gating of amygdala output."
+  },
+  {
     "doc_id": "pmc5478797_abs",
     "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Abstract",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
@@ -3247,5 +3358,1517 @@
       "CLINICAL_EVIDENCE"
     ],
     "text": "At baseline, background information was obtained and a 17-item Grid-Based Hamilton Depression Rating Scale (GRID-HAMD17) (34) assessment was conducted. The participants completed self-reported RRS and T&P questionnaires. The RRS and GRID-HAMD17 assessments were repeated at the 16-week follow-up visit."
+  },
+  {
+    "doc_id": "pmc13838702_abs",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Posttraumatic stress disorder (PTSD) affects approximately 23% of veterans and 8% of civilians, and is associated with substantial impairments in mental health, social and occupational functioning, and physical well-being. Although evidence-based treatments such as Cognitive Processing Therapy (CPT) are generally effective, 14-50% of those receiving treatments experience only partial and/or clinically non-meaningful improvements in PTSD severity. Augmenting these treatments with novel therapeutics that intervene on complementary mechanisms may enhance outcomes. Stellate Ganglion Block (SGB), a procedure traditionally used to treat chronic pain, has recently shown promise as one such PTSD intervention. This stud"
+  },
+  {
+    "doc_id": "pmc13838702_c2",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "PTSD is a debilitating mental health condition that impacts approximately 23% of veterans [1]. Between 2001 and 2017, the average incidence rate of PTSD in the U.S. military was 7.88 per 1000 service members, peaking at 12.94 per 1000 [2]. PTSD also affects civilians at substantial rates, with an estimated prevalence of 8% in U.S. adults [3]. Moreover, PTSD is associated with high rates of comorbid mental health conditions, substantial functional impairment, increased risk for suicide, and poorer physical health outcomes [3], [4], [5], [6], [7]. These impairments can create a self-reinforcing cycle in which increased stress and reduced functioning exacerbates PTSD symptoms [8], [9], [10], [11]. However, effecti"
+  },
+  {
+    "doc_id": "pmc13838702_c3",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — First-Line PTSD Treatments and Limitations",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The U.S. Department of Veterans Affairs (VA) and U.S. Department of Defense (DoD) Clinical practice guidelines recommend trauma-focused cognitive behavioral therapies, such as Cognitive Processing Therapy (CPT; [14]), as first-line interventions for PTSD [15]. CPT and similar evidence-based psychotherapies yield substantial and durable reductions in PTSD symptoms and improve functional impairment [12], [14], [15], [16], [17] with gains maintained for up to 10 years posttreatment [16]. These evidence-based treatments are recommended across major clinical practice guidelines and have demonstrated efficacy across diverse populations, including both civilian and military/veteran populations [18], and are widely dis"
+  },
+  {
+    "doc_id": "pmc13838702_c4",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — First-Line PTSD Treatments and Limitations",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "While first-line psychotherapies are effective for many, persistent symptoms are common [18], [19]. Specifically, 14-50% of those receiving these treatments show limited response [18], [19], [20], and up to two-thirds continue to meet PTSD diagnostic criteria following treatment [21]. Meta-analyses suggest that service members and veterans (SMVs), in particular, tend to exhibit lower treatment response rates than civilians [22]. Treatment discontinuation is also a concern, with dropout occurring in a substantial proportion of individuals receiving first-line psychotherapies [23]. PTSD symptoms may also present challenges to treatment engagement and completion, further underscoring the importance of strategies t"
+  },
+  {
+    "doc_id": "pmc13838702_c5",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Stellate Ganglion Block (SGB)",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "SGB involves the injection of a local anesthetic near the stellate ganglion–a bundle of nerves in the sympathetic nervous system located at the base of the neck–to temporarily block sympathetic outflow. The SGB procedure was originally developed for chronic pain and other physical health concerns [22], [23], [24], [25], [26], [27], but has recently been used to effectively reduce PTSD severity [28], [29], [30]. Several case series and reviews support the safety and effectiveness of SGB in reducing PTSD severity [29], [30], [31], [32], [33], particularly for hyperarousal symptoms [34]. This is important because first-line psychotherapies have been shown to have limited impact on hyperarousal symptoms [35], [36]."
+  },
+  {
+    "doc_id": "pmc13838702_c6",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Cognitive Processing Therapy (CPT)",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "CPT [14] is a first-line structured, trauma-focused cognitive behavioral therapy, which targets maladaptive trauma-related beliefs about oneself, others, and the world [14], [39]. CPT aims to reduce avoidance, foster adaptive reappraisal, and improve overall functioning by identifying and challenging distorted cognitions. CPT teaches individuals to identify negative posttraumatic cognitions about the cause of the traumatic event (i.e., “It was my fault,” “If only I had done something differently the event wouldn't have happened), as well as overgeneralized beliefs stemming from the trauma about themselves, others, and the world (i.e., “The world is unsafe,” “I can't trust anyone”) and identify related emotions "
+  },
+  {
+    "doc_id": "pmc13838702_c7",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Cognitive Processing Therapy (CPT)",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "CPT is typically delivered in 12 weekly sessions, though research indicates that briefer and massed (i.e., more than one session per week) formats can achieve comparable outcomes [40], [41]. Previous studies have shown that massed delivery of CPT reduces the amount of time needed to complete treatment without compromising effectiveness [37], [41], [42], [43]. Massed CPT also produces reductions in PTSD severity that last for at least 12 months [41], [43], [44]."
+  },
+  {
+    "doc_id": "pmc13838702_c8",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Complementary Treatment Mechanisms",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "SGB and CPT are theorized to reduce PTSD severity via distinct, potentially complementary, mechanisms. SGB is postulated to exert its therapeutic effects on PTSD through modulation of the sympathetic nervous system [45], leading to reduced sympathetic tone and a subsequent decrease in the heightened arousal associated with PTSD [37]. Notably, individuals with PTSD reported significant improvements in the initial week following the SGB procedure [34].This immediate post-procedural period might serve as an opportune time to initiate trauma-focused psychotherapy. The primary mechanism behind CPT treatment gains, on the other hand, is theorized to be cognition change brought about by reduced avoidance of a traumati"
+  },
+  {
+    "doc_id": "pmc13838702_c9",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Complementary Treatment Mechanisms",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "These mechanisms may complement one another, suggesting that combining them could enhance overall treatment effectiveness. For example, downregulating the sympathetic nervous system via SGB may enable patients to more effectively engage in CPT by reducing PTSD symptoms, enabling patients to learn cognitive restructuring skills to manage trauma-related reactions long-term. Another mechanistic synergy is that SGB may be most effective for the PTSD hyperarousal symptoms [46], which are known to be less responsive to psychotherapy alone. Together, SGB and CPT could provide short-term relief and engender enduring changes in PTSD. Despite their potentially complementary effects–to our knowledge–only one study has inv"
+  },
+  {
+    "doc_id": "pmc13838702_c10",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Complementary Treatment Mechanisms",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Taken together, evidence points to the ability of SGB and CPT to reduce the severity of PTSD symptoms in short periods of time via two distinct psychological (i.e., changes in trauma-related cognitions) and biological (i.e., sympathetic/parasympathetic balance) mechanisms. Given that CPT is widely disseminated and SGB is an established procedure within pain medicine, evidence that SGB + CPT leads to improved outcomes relative to each treatment alone could be translated into clinical settings where appropriate procedural expertise and infrastructure are available."
+  },
+  {
+    "doc_id": "pmc13838702_c11",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Pilot Findings",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This protocol was based on an earlier pilot study conducted by our research team at Rush University Medical Center. The pilot trial investigated the feasibility of randomly assigning N = 39 participants to either active SGB or placebo saline injection followed by 1-week massed CPT. Findings from that trial suggested that massed CPT in combination with an injection could be delivered with high feasibility (94.9% treatment completion rate), and both groups experienced large improvements in PTSD (baseline to 3-month: d = 1.77 on the CAPS-5; d = 1.67 on the PCL-5) and depression (d = 0.86 on the PHQ-9). Treatment condition by time interactions were not significant for clinician-rated or self-reported PTSD severity;"
+  },
+  {
+    "doc_id": "pmc13838702_c12",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Research Objectives and Hypotheses",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The primary aim of the present study is to evaluate the efficacy of combining CPT and SGB for the treatment of PTSD. Our first hypothesis (H1a) predicts that participants receiving CPT + SGB will experience greater reductions in PTSD symptoms and improvements in functioning compared to those receiving either intervention alone. Furthermore, we hypothesize (H1b) that the CPT + SGB group will show more significant symptom reductions immediately after treatment and at the 3- and 6-month follow-ups compared to the other conditions."
+  },
+  {
+    "doc_id": "pmc13838702_c13",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Research Objectives and Hypotheses",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The second aim of this study is to explore potential mechanisms of PTSD severity change, including the improvement of negative posttraumatic cognitions and autonomic regulation via heart rate variability (HRV). We hypothesize that: H2a) negative posttraumatic cognitions will improve more in the conditions delivering CPT than the condition involving daily monitoring with SGB alone; H2b) conditions involving active SGB injections will lead to greater sympathetic/parasympathetic balance, as indicated by HRV, than in the condition involving placebo saline injections; and H2c) changes in negative cognitions and HRV will predict reductions in PTSD symptoms and functional improvements at each follow-up."
+  },
+  {
+    "doc_id": "pmc13838702_c14",
+    "source": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We plan to enroll 270 individuals to reach a final sample size of 180 individuals (i.e., approximately n = 90 SMVs and n = 90 civilians). All participants will meet criteria for PTSD, as outlined in the Diagnostic and Statistical Manual of Mental Disorders (5th ed. Text Revision; DSM-5; [47]) and verified by the Clinician Administered PTSD Scale for DSM-5-Revised (CAPS-5-R; [48], [49]). Inclusion criteria are: a) 18 years or older; b) fluent in English; c) meet DSM-5 criteria for PTSD via the Clinician Administered PTSD Scale for DSM-5; d) never previously received an SGB; e) and have a smartphone that can be used for the entire duration of the study."
+  },
+  {
+    "doc_id": "pmc13675997_abs",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Borderline personality disorder (BPD) is characterized by affective instability and amygdala hyperreactivity. Although dialectical behavior therapy (DBT) reduces symptoms and amygdala-related abnormalities, many patients show only partial remission. Real-time functional magnetic resonance imaging (fMRI) amygdala neurofeedback (amy-NF) directly targets hyperactive limbic responses and has shown promise in uncontrolled trials. We examined whether amy-NF adds benefit to inpatient DBT. Thirty-six mid-therapy people with BPD and clinically significant residual symptoms (BSL-23 > 1.5) were randomized to DBT plus amy-NF (n = 23) or DBT alone, termed treatment as usual (TAU = 13). Post-treatment assessments were comple"
+  },
+  {
+    "doc_id": "pmc13675997_c2",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Borderline Personality Disorder (BPD) is characterized by intense emotional instability and impulsivity that has been linked to hyperactivity in the amygdala [1]. This is accompanied by disturbed amygdala connectivity within fronto-limbic networks, particularly with prefrontal and anterior cingulate regions, which are thought to support modulation of emotional responses [2]. These neural aberrations contribute to exaggerated affective responses and emotion dysregulation in BPD, as evidenced by consistent findings from fMRI (functional magnetic resonance imaging) studies and meta-analyses showing heightened amygdala activation to aversive stimuli [3, 4]. There are several evidence-based treatments for BPD recomm"
+  },
+  {
+    "doc_id": "pmc13675997_c3",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Real-time functional magnetic resonance imaging (rt-fMRI) amygdala neurofeedback (amy-NF) enables participants to receive live feedback about activity in their amygdala and use that feedback to learn to modulate this activity. Compared to traditional psychotherapy treatments, amy-NF directly targets hyperactive amygdala responses [10]. Pilot amy-NF studies in BPD demonstrate sustained reductions in amygdala activation and BPD symptom severity after amy-NF training [11, 12]. Assuming that DBT and amy-NF act on the same neural circuit, amy-NF may be used to leverage psychotherapy when it is administered as an add-on to DBT. Recent research has increasingly focused on augmenting psychotherapy with pharmacological "
+  },
+  {
+    "doc_id": "pmc13675997_c4",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In this study, we aimed to study the additional value of combining amy-NF treatment with DBT. While prior amy-NF studies in BPD showed amygdala downregulation and improved emotion regulation, these studies lacked control groups and long-term follow-ups [11, 12]. The current study addressed these limitations by incorporating a treatment-as-usual (TAU) control arm and 3- and 6-month follow-up assessments. Building on results from the single-arm neurofeedback trial by Zaehringer at al., we used Ecological Momentary Assessment (EMA) to measure daily-life instability of negative affect as our primary endpoint [12]. The secondary endpoints included self-report measures and neural outcomes to further evaluate the clin"
+  },
+  {
+    "doc_id": "pmc13675997_c5",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Methods",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants aged between 18 and 50 years undergoing a 12-week residential DBT program at the Department of Psychosomatic Medicine and Psychotherapy, Central Institute of Mental Health, were screened for eligibility between July 2020 and August 2023. Subjects were eligible if they fulfilled five or more of the Diagnostic and Statistical Manual of Mental Disorders-criteria for BPD [19], and their BSL-23 score was equal to or higher than 1.5 mid-therapy (i.e. after 6 weeks). The cutoff was originally 1.87, and was lowered to 1.5 during the study to support recruitment. Exclusion criteria were current pharmacotherapy with opioids, standing benzodiazepines (bedtime-only benzodiazepines and anti-histamines allowed),"
+  },
+  {
+    "doc_id": "pmc13675997_c6",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Methods",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Table 1Sample demographics, baseline self-report measures and psychiatric characteristicsN (%)NFTAUTotal23 (63.9)13 (36.1)36 (100)Female, N (%)20 (87.0)12 (92.3)32 (88.9)Male, N (%)3 (13)1 (7.7)4 (11.1) Mean SD Mean SD Mean SD U (n1, n2) p Age26.138.0526.239.0826.178.31145 (13, 23)0.895Self-report measureDissociative Experience Scale31.414.2624.3814.4328.8314.4974.5 (11, 19)0.204State-Trait Anxiety Inventory68.375.0263.6414.8166.639.8399 (11, 19)0.829Childhood Trauma Questionnaire72.6314.8354.3616.5165.9317.6247.5 (11, 19) 0.015 Difficulties in Emotion Regulation Scale138.0518.04128.8229.76134.6722.9890 (11, 19)0.546Beck Depression Inventory II40.006.2335.8215.4938.4710.5498.5 (11, 19)0.813PTSD Checklist for DS"
+  },
+  {
+    "doc_id": "pmc13675997_c7",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Methods",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The protocol was preregistered on ClinicalTrials.gov in April 2020 (https://clinicaltrials.gov/study/NCT04333888) [20], further details on preregistration and deviations are provided in the Supplement. Reporting followed the CONSORT 2025 and the CONSORT extension for randomized pilot and feasibility trials [21, 22]."
+  },
+  {
+    "doc_id": "pmc13675997_c8",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Ecological momentary assessment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The pre-, post-, and 3-month-follow-up EMA lasted 4 days each and was scheduled to include two workdays and two weekend days or public holidays. EMA prompts were delivered via the movisensXS app (movisens GmbH, Karlsruhe, Germany) at randomized intervals, approximately once per hour between 9:00 a.m. and 10:00 p.m., with a minimum interval of 45 min, resulting in 13 prompts per day. Each prompt included 17 items assessing positive and negative affect, inner tension, dissociative symptoms (DSS-4), and positive and negative experiences. A full list of items is provided in the supplement."
+  },
+  {
+    "doc_id": "pmc13675997_c9",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Functional magnetic resonance imaging",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Functional and structural MRI data were acquired at three timepoints: pre-, post-, and at the 3-month-follow-up session. All scans were conducted at the same 3T Siemens MAGNETOM Prisma Fit scanner using a 64-channel head coil. High-resolution structural images were acquired using a T1-weighted MPRAGE sequence (repetition time (TR) = 2 300 ms, echo time (TE) = 2.32 ms, inversion time (TI) = 900 ms, flip angle = 8°, voxel size = 0.9 × 0.9 × 0.9 mm³). Each session included two runs of resting-state fMRI (2 × 5 min; 150 volumes per run), an emotion regulation task (563 volumes), and an affective face-viewing task (370 volumes). All functional data were acquired using a T2*-weighted gradient echo-planar imaging (EPI"
+  },
+  {
+    "doc_id": "pmc13675997_c10",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Functional magnetic resonance imaging",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The emotion regulation task consisted of the presentation of negative and neutral images. The task comprised three conditions: Regulate, View Negative, and View Neutral. In the Regulate condition, participants were instructed to regulate their emotional response to the image. In the View conditions, they were asked to simply view the image without trying to alter their emotional state. At the beginning of each trial, an instruction cue indicated the condition. Each trial lasted 12 s, during which the image was displayed on screen. Following the image presentation, participants rated their current level of emotional arousal using a 9-point SAM scale [23]. Trials were separated by an interstimulus interval with a"
+  },
+  {
+    "doc_id": "pmc13675997_c11",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Functional magnetic resonance imaging",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "During the faces task, participants viewed faces [24] displaying disgust, sadness, or fear (aversive condition) and scrambled face images (neutral condition) in a block design comprising 12 blocks per condition, with 6 stimuli per block. Each image was presented for 3 s (block duration: 18 s). Blocks were separated by an intertrial interval during which a fixation cross was shown for 12–13.5 s. To maintain attention, participants indicated the gender of the face in aversive blocks or the color of a surrounding frame in neutral blocks via button press."
+  },
+  {
+    "doc_id": "pmc13675997_c12",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Self-report questionnaires",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The questionnaire battery included measures of borderline symptom severity (BSL-23) [17], difficulties in emotion regulation (Difficulties in Emotion Regulation Scale; DERS) [25], depressive symptoms (Beck Depression Inventory–II; BDI-II) [26], trait impulsivity (Barratt Impulsiveness Scale–11; BIS-11) [27], posttraumatic stress symptoms (PTSD Checklist for DSM-5; PCL-5) [28], quality of life (WHOQOL-BREF) [29], and subjective sleep quality (Pittsburgh Sleep Quality Index; PSQI) [30]."
+  },
+  {
+    "doc_id": "pmc13675997_c13",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Neurofeedback training",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The neurofeedback session consisted of two functional runs, acquired using a T2*-weighted EPI sequence (TR = 2 000 ms, TE = 30 ms, flip angle = 80°, voxel size = 3 × 3 × 3 mm³, 36 slices, GRAPPA acceleration factor = 2, 370 volumes per run)."
+  },
+  {
+    "doc_id": "pmc13675997_c14",
+    "source": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder — Neurofeedback training",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Functional images (TR = 2 s) were processed online using SPM12 and custom MATLAB scripts. The feedback signal was computed as the difference between right amygdala and control ROI activity and expressed as percent signal change. This signal was translated into an eight-level thermometer scale updated with each TR. The detailed description of the real-time analysis was previously published [31]. Each functional run comprised 4 cycles, during which participants were presented with negative images and instructed either to passively view the images (View condition) or to regulate the amygdala signal presented as feedback on both sides of the image, without receiving explicit strategy instructions (Regulate conditio"
+  },
+  {
+    "doc_id": "pmc13614472_abs",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Borderline personality disorder (BPD) is associated with substantial distress and a high risk for suicide. Individuals with BPD may be unable to access evidence-based treatments like dialectical behavior therapy (DBT). Artificial intelligence conversational agents (AI-CA) are increasingly discussed as scalable tools for mental health support, but little is known about how DBT clinicians understand the possible role of AI-CA in treatment. This study aimed to explore DBT psychologists’ perspectives on integrating AI-CA into DBT for BPD in the future. Seventeen psychologists in Sweden, each with at least 1 year of clinical DBT experience (mean 6.4 years, SD 5.6), participated in semistructured interviews as part o"
+  },
+  {
+    "doc_id": "pmc13614472_c2",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Borderline personality disorder (BPD) is associated with significant functional impairment and profound distress [1]. It is characterized by intense, unstable interpersonal relationships marked by alternating idealization and devaluation, an unstable sense of self, affective instability, and a heightened risk of self-harm and suicidal behavior [1]. Yet access to specialist treatments such as dialectical behavior therapy (DBT) is limited [2], and there are implementation challenges [3,4]. Earlier digital interventions for BPD, predating AI-CA and commonly based on DBT or CBT, have shown mixed efficacy, with meta-analytic benefits for suicidal ideation and paranoia but not for overall symptom severity [5]. These "
+  },
+  {
+    "doc_id": "pmc13614472_c3",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — DBT, BPD, and Implementation Challenges",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Standard DBT is an evidence-based treatment for BPD [8], delivered through individual therapy, group skills training (including homework assignment and review), phone coaching, and therapist consultation team [9,10]. These four modes serve DBT’s core functions: building patients’ skills, strengthening motivation to change, promoting generalization of skills to daily life, structuring the environment, and sustaining therapists’ capability and motivation [9,10]. DBT assumes that many difficulties reflect skills deficits [9,10]. Across treatment, therapists balance acceptance and change while helping patients act from Wise Mind, the integration of emotion mind and reasonable mind [9,10]. DBT combines validation of"
+  },
+  {
+    "doc_id": "pmc13614472_c4",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — DBT, BPD, and Implementation Challenges",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For example, a patient who has just received a poor exam grade calls with high urges to self-harm. The therapist first validates the distress (“you worked so hard on that exam, and now you are anxious about failing the course”), then coaches a specific plan for the rest of the evening, and, when risk warrants it, also helps the patient reduce access to means. This real-time intervention reduces the risk of self-harm while helping the patient plan to cope with pain in more adaptive ways. Yet phone coaching is among the DBT components most challenging to implement and the least frequently delivered [3,4]. Perceived provider burden is a frequently cited reason for omission [14]. These implementation difficulties p"
+  },
+  {
+    "doc_id": "pmc13614472_c5",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Conversational Agents, AI, and Mental Health",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "AI-based conversational agents are increasingly being investigated as potentially scalable tools for mental health support, although evidence for their effectiveness and implementation in routine care remains limited [7,15,16]. Conversational agents relevant to mental health vary both in technical architecture and primary design intent. Architecturally, they range from rule-based systems using predefined scripts or decision trees, through hybrid systems combining natural language processing or machine learning with rule-based constraints, to generative AI systems, often large language model (LLM)-based, that produce more open-ended and contextually responsive dialogue [16-18]. In terms of design intent, agents "
+  },
+  {
+    "doc_id": "pmc13614472_c6",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Conversational Agents, AI, and Mental Health",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "How patients and professionals perceive AI-CA is central to responsible implementation, as multiple factors at both the patient and provider level shape the acceptability and adoption of conversational agents in health care [24]. Several studies have examined how users perceive generative AI-CA and AI-CA for mental health support [25-28]. Common findings indicate that AI-CA are perceived as accessible, helpful, and nonjudgmental, but also limited by a lack of emotional depth, difficulties with complex situations, and an inability to actively guide the therapeutic process. Clinicians, in turn, tend to favor administrative uses of AI, such as documentation, while showing uncertainty toward client-facing applicati"
+  },
+  {
+    "doc_id": "pmc13614472_c7",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Potential AI-CA Integration in DBT: Opportunities and Functional ",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The relevance of AI-CA to DBT cannot be evaluated only by asking whether AI can produce empathic, coherent, or clinically plausible responses. DBT therapists respond strategically, reinforcing skillful behavior; that is, responding so that the behavior becomes more likely to recur. Whether a behavior is skillful is not given by its topography (the observable form of the behavior, described independently of its consequences) but by its function (the effect it produces in a given context) [9,11]. Determining this requires attention to the context, frequency, and duration of the behavior, to the patient’s current capabilities, and to the patient’s short- and long-term goals. Calling for support during an intense u"
+  },
+  {
+    "doc_id": "pmc13614472_c8",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Potential AI-CA Integration in DBT: Opportunities and Functional ",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Two features of AI-CA are relevant against this background. First, generative AI-CA tends toward sycophancy, affirming users’ statements and self-image rather than challenging them, a tendency linked to reduced prosocial intentions and increased dependence [31]. An agent that responds affirmingly to whatever the patient brings may therefore reinforce what treatment targets for change, for example, by supporting avoidance where exposure is indicated, or by confirming a patient’s belief that they cannot cope. The concern is not merely hypothetical: studies of suicide-related AI responses show inadequate crisis responses, limited contextual understanding, and a need for safety evaluation [22,32]. Second, unlike hu"
+  },
+  {
+    "doc_id": "pmc13614472_c9",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Potential AI-CA Integration in DBT: Opportunities and Functional ",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "There is a need for understanding how AI-CA might be responsibly integrated into DBT, particularly given limited access to specialist BPD treatments such as DBT [2] and the potential for AI-CA to support between-session skills practice and generalization. However, methodological guidance on how to integrate AI into psychotherapy remains underdeveloped [7], and the perspectives of method-specific clinicians who would be responsible for such integration have received limited attention. Because the adoption of AI-enabled health care tools depends on stakeholders’ perceptions and acceptability [24], qualitative methods are well suited to capture how clinicians make sense of risks, responsibilities, and fit within c"
+  },
+  {
+    "doc_id": "pmc13614472_c10",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Study Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This qualitative study used semistructured interviews to explore DBT clinicians’ expectations about the imagined integration of AI-CA into DBT. Data were generated and analyzed using reflexive thematic analysis (RTA) within a constructivist epistemological framework [35], in which knowledge and meaning are understood as actively constructed through the researcher’s engagement with the data, rather than as preexisting patterns awaiting discovery. RTA within a constructivist framework was chosen because the knowledge sought is interpretive rather than observational. The first author’s dual positioning, as a DBT clinician and as a developer of an AI-CA prototype, was treated as an analytic resource rather than a b"
+  },
+  {
+    "doc_id": "pmc13614472_c11",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Ethical Considerations",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study was approved by and followed guidelines from the Swedish Ethical Review Authority (Diary Number: 2024-03541-01). All participants gave written informed consent, participated voluntarily, and did not receive compensation. To protect privacy, data were pseudonymized, removed identifiers before publication, and stored securely by the research team in compliance with the General Data Protection Regulation (GDPR)."
+  },
+  {
+    "doc_id": "pmc13614472_c12",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Participant Characteristics and Context Setting",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Seventeen psychologists were purposively recruited by emailing DBT teams in publicly funded psychiatric outpatient services in Västra Götaland and Skåne, 2 of Sweden’s largest health care regions, serving approximately 3.2 million inhabitants combined. Inclusion criteria were at least 1 year of experience working with DBT and being a licensed psychologist. In Sweden, psychologist licensure requires a 5-year MSc in Psychology and 1 year of supervised clinical practice. DBT training typically comprises about 10 days over 1 year, considered the minimum team-based standard for delivering DBT in Sweden. Fifteen of the seventeen participants worked in standard 4-mode DBT programs; the remaining 2 in programs without "
+  },
+  {
+    "doc_id": "pmc13614472_c13",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The interview guide provided a common structure oriented toward DBT-specific implementation questions, including relational positioning, responsibility, treatment functions, and BPD-specific concerns (Multimedia Appendix 1); it was used flexibly, with follow-up probes pursuing clinically and analytically salient issues. Attention to anticipated AI-CA capacity to understand reinforcement contingencies developed early, after participant 3, and informed subsequent interviews. Participants were asked to consider a not-yet-implemented, DBT-integrated AI-CA whose autonomy and role were left open for them to position themselves."
+  },
+  {
+    "doc_id": "pmc13614472_c14",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The mean interview length was 51 (SD 9.9; range 36-80) minutes. The participant group comprised 13 women and 4 men, with a mean age of 43 (SD 10.3, range 24-60) years and a mean of 6.4 (SD 5.6; range 1-18) years of DBT experience. No participant dropped out after agreeing to take part. One pilot interview was conducted to refine the interview guide and was included in the study. Three participants from the first author’s DBT team were included but interviewed by coauthor LA, who has no connection to the participants, and the rest by the first author. Interviews were conducted via secure video (12 of 17) or, when it was possible, in person from January 28 to June 3, 2025, at the workplaces of participants. Infor"
+  },
+  {
+    "doc_id": "pmc13752607_abs",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Exams are a common source of emotions in adolescence, requiring regulation for performance and well‐being. Psychological flexibility (PF), the ability to stay open to difficult thoughts and feelings while pursuing meaningful goals, and psychological inflexibility (PI), involving avoidance and self‐criticism, represent adaptive and maladaptive regulation styles that remain understudied in adolescence. We examined whether PF/PI is associated with adolescents' emotional trajectories during a semi‐high‐stakes mathematics examination and whether they differ by gender or mathematics performance. Participants were 694 Finnish Year 8–9 students (48.7% girls). Before the examination, students completed the Children's Ps"
+  },
+  {
+    "doc_id": "pmc13752607_c2",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Adolescence is marked by heightened emotional intensity, expanding cognitive and social demands, and mounting performance pressures. During this developmental period, approximately one in seven adolescents experiences a mental disorder, accounting for 15% of the global burden of disease in this age group (World Health Organization, n.d.). Academic evaluations, particularly semi‐high‐stakes exams, often elicit emotions that shape motivation and performance (Goetz et al., 2023; Zeidner, 2014)."
+  },
+  {
+    "doc_id": "pmc13752607_c3",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In the present study, we focused on four core achievement emotions—happiness, relaxation, frustration and boredom—selected to capture students' affective experiences in temporal proximity to engagement with an exam task. These emotions were chosen because they represent commonly studied achievement emotions that differ systematically in valence (positive vs. negative) and activation (activating vs. deactivating), distinctions shown to be central for understanding motivational engagement, persistence and disengagement in academic contexts (Pekrun, 2006; Pekrun & Perry, 2014). Considering emotions across these dimensions allows examination of qualitatively different emotional experiences and their associated copi"
+  },
+  {
+    "doc_id": "pmc13752607_c4",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Emotions that are primarily oriented towards anticipated or future outcomes (e.g. anxiety, hope, hopelessness) were not examined, as our interest was in emotions unfolding in relation to the exam activity itself rather than to results that are expected or received. Although emotions were assessed at different phases surrounding the exam, the measures were intended to capture students' concurrent emotional experiences during the exam context. Importantly, frustration does not represent a unitary arousal state: It may involve high‐arousal components such as irritation or anger, as well as lower‐arousal components such as sadness or resignation, depending on how learners interpret and respond to task‐related obsta"
+  },
+  {
+    "doc_id": "pmc13752607_c5",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Psychological flexibility",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A central construct for understanding how adolescents regulate exam‐related emotions is psychological flexibility (PF), the capacity to remain open to difficult thoughts and feelings while acting in ways consistent with personal values (Hayes et al., 2012). In academic settings, students with higher PF can acknowledge exam‐related frustration without being overwhelmed, thereby sustaining focus and engagement despite discomfort. By contrast, psychological inflexibility (PI) involves rigid attempts to avoid or control unwanted experiences, such as suppressing distress or fusing with self‐critical thoughts, which can heighten stress and impair performance (Gillanders et al., 2014; Hayes et al., 2012; Zeidner, 2014"
+  },
+  {
+    "doc_id": "pmc13752607_c6",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Psychological flexibility",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Rooted in Acceptance and Commitment Therapy (ACT; Hayes et al., 2012), PF comprises six interrelated subprocesses: acceptance (willingness to experience difficult emotions), cognitive defusion (distancing from unhelpful thoughts), present‐moment awareness (attentional flexibility), self‐as‐context (perspective‐taking), values clarification (identifying personally meaningful values and goals) and committed action (persistent value‐consistent behaviour). The Children's Psychological Flexibility Questionnaire (CPFQ; Lenoir et al., 2022) captures these processes specifically in adolescents across three higher‐order dimensions—Committed Action and Awareness (PF‐Action), Acceptance and Defusion (PF‐Accept), and Fusio"
+  },
+  {
+    "doc_id": "pmc13752607_c7",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Psychological flexibility",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "PF functions as a meta‐skill supporting emotion regulation and value‐based persistence under pressure. Although related, PF and PI are distinct yet complementary dimensions, each contributing uniquely to well‐being (Cherry et al., 2021; Rolffs et al., 2018). Within this framework, acceptance, defusion and awareness reduce reactivity to distressing thoughts, while values and committed action sustain purposeful engagement."
+  },
+  {
+    "doc_id": "pmc13752607_c8",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Psychological flexibility",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Empirical evidence indicates that higher PF and lower PI are associated with lower stress and depression symptoms (Puolakanaho et al., 2023), better coping with evaluative stress, including test‐related anxiety (Türk, 2025) and enhanced emotion regulation (Halliburton & Cooper, 2015) in adolescent samples. Comparable patterns have been documented in adult and younger samples across educational and clinical contexts (Bi & Li, 2021; Kashdan & Rottenberg, 2010; López‐Crespo et al., 2025; Macri & Rogge, 2024; Mursalzade et al., 2025; Stabbe et al., 2019; Tyndall et al., 2020). School‐focused syntheses further support the relevance of PF across developmental periods from childhood through adolescence (Blewitt et al."
+  },
+  {
+    "doc_id": "pmc13752607_c9",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Control‐value theory",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Control‐Value Theory (CVT; Pekrun, 2006, 2024; Pekrun & Perry, 2014) describes how emotions arise in academic settings. It distinguishes achievement emotions linked to activities (e.g. studying, working on tasks, taking an exam) and those linked to outcomes (e.g. success or failure). In this framework, activity emotions occur during task engagement, whereas outcome emotions stem from anticipated, ongoing or received performance results (Pekrun, 2006, 2024). Activity emotions are shaped by two appraisals: perceived control over the task (e.g. ‘Can I handle this exam?’) and the subjective value attributed to it (e.g. ‘How important is this exam?’). High value paired with low control tends to produce frustration, "
+  },
+  {
+    "doc_id": "pmc13752607_c10",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Control‐value theory",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Positive and negative emotions can co‐occur rather than exist at opposite ends of a continuum (Cacioppo & Berntson, 1994; Larsen & McGraw, 2011). In mathematics education, emotions such as happiness, relaxation, frustration and boredom often coexist, each showing distinct trajectories and implications for motivation and performance. Evidence comes from both adolescent samples (Gómez et al., 2020; Sakaki et al., 2024) and older student samples (Bieleke et al., 2023). In the present study, however, we examined each emotion separately to model their distinct trajectories across the exam, rather than their co‐occurrence. According to CVT, happiness and relaxation decline as perceived control weakens, frustration ri"
+  },
+  {
+    "doc_id": "pmc13752607_c11",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Integrating psychological flexibility with control‐value theory",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Integrating PF with CVT offers a comprehensive framework for understanding how students regulate achievement emotions as they unfold. CVT identifies the appraisal pathways that generate these emotions, whereas PF captures the internal processes that support adaptive responses in real time. PF‐Accept can ease the impact of self‐critical thoughts, values clarification enhances task focus, present‐moment awareness anchors attention on the task and committed action maintains effort despite discomfort. Together, these processes illustrate how PF complements CVT by providing mechanisms for in‐the‐moment emotional regulation and sustained engagement during semi‐high‐stakes examinations."
+  },
+  {
+    "doc_id": "pmc13752607_c12",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Developmental and methodological gaps",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Early adolescence is a critical period for examining PF, as emotion regulation abilities are still maturing while executive control and self‐reflection are developing but not yet fully efficient (Cole et al., 1994). These capacities underpin ACT subprocesses such as defusion and present‐moment awareness; when underdeveloped, adolescents may be more vulnerable to PI during academic stress (Puolakanaho et al., 2023). As these skills strengthen, students become better able to recognize unhelpful thoughts, tolerate difficult emotions and stay engaged with valued goals (Lenoir et al., 2022). Even those high in trait‐level PF may experience lapses during exams, as effective PF‐Accept depends on momentary cognitive re"
+  },
+  {
+    "doc_id": "pmc13752607_c13",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Developmental and methodological gaps",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Existing findings support PF as a protective factor across adulthood and adolescence. However, important gaps remain. Most studies rely on cross‐sectional or short‐term designs, limiting inference about temporal dynamics (Cherry et al., 2021; Gloster et al., 2020; Halliburton & Cooper, 2015; Kashdan & Rottenberg, 2010; Liinamaa et al., 2022; Macri & Rogge, 2024; Puolakanaho et al., 2023; Türk, 2025; Wang et al., 2023). In particular, we know little about how PF and PI shape emotional change in evaluatively demanding or potentially stressful situations, or whether these processes operate differently across salient demographic subgroups (e.g. gender)."
+  },
+  {
+    "doc_id": "pmc13752607_c14",
+    "source": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories — Developmental and methodological gaps",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Methodological constraints also limit current understanding (e.g. Ong et al., 2025). Many common PF measures, such as the Multidimensional Psychological Flexibility Inventory (MPFI; Rolffs et al., 2018), merge flexibility and inflexibility indicators, thereby reducing precision, especially for adolescents. The CPFQ (Lenoir et al., 2022) addresses these gaps with a multidimensional, developmentally appropriate structure that distinguishes PF from PI. Theoretically, while CVT explains how achievement emotions stem from control and value appraisals, it overlooks the self‐regulatory skills that enable students to manage those emotions in real time."
+  },
+  {
+    "doc_id": "pmc13837983_abs",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Although Schema Therapy (ST) shows promise as an intervention for cluster‐C personality disorders (PD), little is known about how patients experience ST. This study explored patients' experiences with Individual ST (IST) and Group ST (GST), and exploratively compared these with specialized Treatment As Usual (sTAU). Specifically, we explored patients' experiences with regard to the format (group vs. individual), the therapeutic relationship, specific ST techniques, patients' ability to participate and practical aspects of the protocols. Thirty participants from a multicenter randomized controlled trial (RCT), comparing IST, GST, and sTAU, were interviewed after completing treatment. The data were analyzed using"
+  },
+  {
+    "doc_id": "pmc13837983_c2",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Methods",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This qualitative research is part of the QUEST‐CLC study (QUalitative and Effectiveness study to Select optimal Treatment for cluster‐C PD; Groot et al. 2022), a multicenter RCT that compares GST, IST, and sTAU. A total of 375 individuals with a primary cluster‐C PD diagnosis participated in this study within 10 mental health sites in the Netherlands. Approval was granted by the ethics committee of the department of Psyhology of the University of Amsterdam (2020‐CP‐12948). Informed consent for participation in the qualitative study was obtained separately for all participants. The procedure and result for this qualitative study are reported following the COREQ‐criteria (Tong et al. 2007)."
+  },
+  {
+    "doc_id": "pmc13837983_c3",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Methods",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Patients in the QUEST‐CLC study were randomly assigned to either GST, IST, or sTAU. The GST‐condition consisted of 30 weekly group sessions of 90 min led by two experienced therapists following the GST‐protocol (Tjoa and Muste 2021), which is based on the Farrell & Shaw model (Farrell et al. 2014). Treatment was started with two individual sessions to get acquainted with ST and concluded by 4 monthly booster sessions in small groups. In addition, patients had up to 300 min of individual time with one of the two therapists. IST consisted of 50 sessions of 45 min with decreasing frequency: the first 15 weeks 2 times a week, followed by 15 weekly sessions and completed with 5 monthly booster sessions. sTAU mimics "
+  },
+  {
+    "doc_id": "pmc13837983_c4",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Participant Selection and Recruitment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A selected group of 30 patients participating in the QUEST‐CLC study were invited for an interview. Inclusion criteria for the larger QUEST‐CLC study consisted of: (1) a primary diagnosis of avoidant, obsessive‐compulsive or dependent PD diagnosed with a SCID‐5‐PD (Arntz et al. 2017); (2) being 18 years or older; (3) sufficient Dutch language skills; (4) being available and motivated to participate in treatment and assessments. Patients were excluded if they presented with acute suicidality or if they received ST in the preceding year. For each participating site, at least three patients were interviewed, one from each treatment arm. Recruitment was based on diversity (Green and Thorogood 2004) rather than stat"
+  },
+  {
+    "doc_id": "pmc13837983_c5",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Participant Selection and Recruitment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Of the 72 approached patients, 11 participants could not be reached and 31 declined the interview (9 were not interested, 6 were too busy, 2 indicated that the topic was too burdensome, 6 indicated that participating in the larger RCT was already too intensive, 1 patient did not want to participate via videocall, 7 patients initially agreed to an interview but could not be reached by the interviewer). Demographic characteristics of the 30 participating patients are presented in Table 1."
+  },
+  {
+    "doc_id": "pmc13837983_c6",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Interviewers",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Two junior researchers (PhD‐students, both female) and one experienced schema therapist (female) conducted the interviews. The two junior researchers (IG and AV) both have backgrounds in (clinical)psychology and research methods. Both are coordinating the QUEST‐CLC study and have some experience in clinical work. The third interviewer was also involved in the QUEST‐CLC study as therapist. She has over 14 years of experience in providing psychotherapy of which 7 years in ST. She did not interview any patients treated by herself or a colleague at the site."
+  },
+  {
+    "doc_id": "pmc13837983_c7",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Interviewers",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Interviews took place between March 2023 and June 2024. The interviewers met regularly to discuss interview techniques and to ensure probing was done in a similar manner. Time was scheduled at the beginning of each interview to build rapport with the participant, to get acquainted, and to explain the rationale of the study. The duration of the interviews was between 45 to 134 min (M = 87 min). Since interviewees were widely spread throughout the Netherlands, interviews (except for one) took place online. Participants were questioned in an open manner about their experiences, reflections and opinions on the proposed topics and were also encouraged to discuss related topics they deemed relevant. In this way, new "
+  },
+  {
+    "doc_id": "pmc13837983_c8",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Interview",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "First, in co‐creation with the study board's expert panel, a topic list for the patient interview was developed by IG. Co‐authors AV, AA, and NB commented on successive versions of the guideline. In addition to being experienced researchers, AA and NB are practicing therapists, and experts in the field of ST. Subsequently, two therapists involved in delivering the treatment protocols and two experts by experience (former patients) were invited to review the questions to ensure most relevant topics were covered. Furthermore, after each interviewer had piloted 1–2 interviews, the guidelines were slightly revised and then used in subsequent interviews. The final interview questions can be found in Appendix A. All "
+  },
+  {
+    "doc_id": "pmc13837983_c9",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Quality Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To acknowledge the different perspectives and positions researchers bring to an interview, multiple interviewers were included so that their diverse approaches could contribute to a better understanding of the phenomena (Malterud 2001). Along these lines, throughout the interview design, codebook development and data analysis, a team of researchers, participants and experts by experience were consulted to rule out researcher bias and enhance validity. We followed the empirical guidelines for data saturation, which suggests that saturation occurs after 9–17 interviews (Hennink and Kaiser 2022) and included 10 participants per subgroup due to the homogeneity of the group. Although a member check was initially pla"
+  },
+  {
+    "doc_id": "pmc13837983_c10",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Data were analyzed using thematic analysis. Although the phases proposed by Braun and Clarke (2006) informed the analytic process, a more structured coding procedure involving a codebook and assessment of coding agreement was used. First, IG read all interviews and made notes about possible patterns to become familiar with the data. A preliminary codebook was developed deductively from the interview guidelines, previous literature and theoretical considerations. During coding, codes were generated inductively, when data did not fit existing codes or categories."
+  },
+  {
+    "doc_id": "pmc13837983_c11",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Three coders (IG and two experienced psychologists) applied the codebook to a subset of the data. The first six interviews were double‐coded for training purposes and refinement of the codebook based on discrepancies. A second set of six interviews was used to assess the inter‐coder agreement using Krippendorff's alpha (Hayes and Krippendorff 2007; Krippendorff 1970) within ATLAS.ti (Version 23.0.1). Coders independently coded two interviews, followed by two interviews using the predefined segments identified by the first coder. Coders coded these segments and added new ones when they thought it to be appropriate. We calculated the Krippendorff's alpha binary (ca‐binary), to assess agreement on segment identifi"
+  },
+  {
+    "doc_id": "pmc13837983_c12",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "After all interviews had been coded, the first author grouped codes into themes in an inductive manner and reviewed the data to ensure that no relevant codes had been overlooked. Themes were then described by the first author, in consultation with NB, AA, and an expert by experience. In reporting the results, the themes are described in text, while underlying codes and illustrative examples are presented in the tables. To provide insight into the frequency of code mentioning, we followed the guidelines of Hill et al. (2005) and Knox et al. (2006) for larger samples: “general” indicates the code was mentioned by >90%, “typical” (50%–90%), “variant” (20%–50%), and “rare” (<20%) of the cases. These frequencies sho"
+  },
+  {
+    "doc_id": "pmc13837983_c13",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Domain 1: Facilitating and Hindering Factors of Group Versus Indi",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We analyzed the experiences of patients within the GST‐arm and the patients who followed a group format within the sTAU‐arm (n = 16 in total). A summary of the theme codes, frequencies, and examples can be found in Table 3, overarching themes will be described below."
+  },
+  {
+    "doc_id": "pmc13837983_c14",
+    "source": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders — Theme: Group as Learning Environment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Patients participating in group therapies reported that they gained valuable insights from their fellow group members. Receiving advice from other patients was beneficial (Table 3: “Learning from others”) and observing how others managed problems and stress was particularly useful. In addition, watching others facing the same difficulties functioned like a mirror: By observing others, I realized I could reflect and think: if I can give this advice to someone else who is doing the same as me, why can't I say it to myself and actually listen to it? Patients indicated that it was easier to recognize their own behavioral patterns as they saw it presented in others. Finally, some patients enjoyed being able to help "
+  },
+  {
+    "doc_id": "pmc13690714_abs",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Few studies have investigated the therapeutic alliance in treatment of patients with borderline personality disorder (BPD), particularly regarding alliance in group psychotherapy. This study aimed to investigate the development of therapeutic alliance in a 3-year outpatient mentalization-based treatment (MBT) program for BPD combining individual and group psychotherapy, and to examine whether reflective functioning (RF) predicted alliance development. Patients with BPD or significant sub-threshold borderline personality pathology were included, with baseline data from 47 patients and longitudinal data from 42. Baseline assessment comprised diagnostic interviews, self-report measures, and interview-based measure"
+  },
+  {
+    "doc_id": "pmc13690714_c2",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Therapeutic alliance is a pan-theoretical concept applied across different treatment approaches and modalities, and one of the most investigated factors influencing treatment outcome (Fluckiger et al., 2018; Lo Coco et al., 2022; Henderson et al., 2026). In the treatment of borderline personality disorder (BPD), establishing and maintaining a therapeutic alliance can be particularly challenging, thus potentially undermining treatment compliance and outcome (Notsu et al., 2024; Levy et al., 2010). Yet, empirical research on alliance in the treatment of BPD remains limited, especially regarding how it develops over the course of therapy (Folmo et al., 2021; Kratzer et al., 2024). The present study examines the le"
+  },
+  {
+    "doc_id": "pmc13690714_c3",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In individual psychotherapy, the alliance has been conceptualized in various ways, such as therapeutic alliance, helping alliance, or working alliance (Zetzel, 1956; Luborsky, 1976; Bordin, 1979). In Bordin's (1979) pan-theoretical model—widely influential in psychotherapy research—the working alliance comprises the affective bond between patient and therapist and their agreement on tasks and goals of treatment, thereby emphasizing the collaborative stance in the therapeutic dyad. In the present study, therapeutic alliance denotes alliance in both individual and group psychotherapy. In group psychotherapy, however, the conceptualization of the therapeutic alliance is more complex. Two dominant perspectives defi"
+  },
+  {
+    "doc_id": "pmc13690714_c4",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The alliance in individual psychotherapy has been extensively investigated, with strong evidence for its robust positive association with treatment outcome, with small-to-medium effect sizes (Fluckiger et al., 2018; Horvath et al., 2011). Alliance in group psychotherapy has received less research attention, and findings regarding its association with clinical outcomes have been mixed. Nonetheless, it appears to be a contributing factor to patient improvement and lower dropout (Lo Coco et al., 2022; Henderson et al., 2026; Burlingame et al., 2018; Alldredge et al., 2021; Stoffers-Winterling et al., 2022). For patients with BPD, however, research on the therapeutic alliance remains scarce, irrespective of treatme"
+  },
+  {
+    "doc_id": "pmc13690714_c5",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Yet, several characteristic features of BPD may impact the development and stability of the therapeutic alliance, such as insecure or disorganized attachment, epistemic mistrust (i.e., an impaired capacity to recognize others as reliable and relevant sources of information and to remain open to knowledge transmission), unstable emotional and cognitive states, high sensitivity to perceived misunderstanding or rejection, proneness to regression and acting out, and alternating idealization and devaluation of the therapist or fellow patients (Bender, 2005; Skodol et al., 2002; Bröcker et al., 2026; Nolte et al., 2023). Therapeutic alliance is emphasized as a crucial but vulnerable factor in the treatment of BPD, bu"
+  },
+  {
+    "doc_id": "pmc13690714_c6",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Group psychotherapy is a common treatment format for BPD, yet research on the development of therapeutic alliance in this context is limited. In a 30-session randomized, controlled trial for BPD, patient-rated therapeutic alliance was assessed early (session 3) and later (session 8) in, respectively, interpersonal group psychotherapy (n = 16) and individual dynamic psychotherapy (n = 18; Marziali et al., 1999). In both modalities, the alliance was rated as moderately positive at both time points, with no statistically significant differences between early and later ratings. Moreover, in a study of a 20-week DBT skills group for patients with suicidal behaviors and BPD (N = 42), alliance was assessed repeatedly "
+  },
+  {
+    "doc_id": "pmc13690714_c7",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "With regard to MBT for BPD, only one study has investigated the development of working alliance during treatment (Folmo et al., 2021). It was conducted during an earlier period at the same clinic as the present study, focusing solely on the individual therapy. Initial levels of alliance were satisfactory, and good-outcome therapies were characterized by a process in which the alliance strengthened over time. However, MBT is typically provided as a combined individual and group treatment, with the latter regarded as a core treatment component (Barrett et al., 2025; Karterud and Bateman, 2010). To our knowledge, no study has examined the development of the therapeutic alliance in outpatient MBT programs for BPD, "
+  },
+  {
+    "doc_id": "pmc13690714_c8",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Despite alliance challenges in BPD treatment, few studies have investigated patient characteristics that may affect it. Studies investigating the significance of current symptom distress have shown inconsistent results. In the study of Marziali et al. (1999), neither pretreatment symptom distress nor social functioning affected the alliance, whereas more pretreatment problem behaviors predicted poorer patient-rated alliance in the group therapy. In the study of DBT and supportive therapy by Richardson-Vejlgaard et al. (2013), however, higher baseline patient-reported depression, anxiety, and hopelessness predicted lower patient-rated alliance after 2 months of treatment. A few other studies have examined person"
+  },
+  {
+    "doc_id": "pmc13690714_c9",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "One possible patient-related predictor of therapeutic alliance is mentalizing capacity, a social-cognitive capacity operationalized as reflective functioning (RF), referring to the ability to understand one's own and others' behavior in terms of underlying mental states (Fonagy and Luyten, 2009). A growing body of research indicates that impaired RF characterizes many forms of psychopathology, but is a core feature of BPD, where patients typically show low and fluctuating RF (Luyten et al., 2020). Research suggests that RF may moderate psychotherapy outcome and might be a mediator of change (Luyten et al., 2024). RF has also been theorized to foster epistemic trust, thereby potentially enhancing treatment engag"
+  },
+  {
+    "doc_id": "pmc13690714_c10",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In sum, there is insufficient knowledge regarding how the therapeutic alliance develops in MBT programs for BPD with conjoint individual and group psychotherapy, and whether RF predicts this development. The primary aim of this study was to investigate the development of the therapeutic alliance in an outpatient MBT program for BPD addressing both the individual and group therapy. Our hypotheses were that the alliance in individual therapy would be in the medium to high range in the first part of treatment, whereas for group therapy the therapeutic alliance would be in the medium range, and for both modalities the alliance would gradually improve through the course of treatment. The secondary aim was to investi"
+  },
+  {
+    "doc_id": "pmc13690714_c11",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Design, sample, and treatment setting",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The study has a longitudinal, observational design and was conducted from October 2019 to March 2025 as part of the project “Reflective functioning and psychotherapy processes in MBT” at Oslo University Hospital, in an outpatient clinic for patients with personality disorder (PD). It comprises baseline data from 47 patients, and longitudinal data from 42. Patients were referred to the clinic internally within the specialist mental health service. The outpatient clinic is part of the Norwegian Network for Personality Disorders (The Network), a cross-regional collaboration of PD treatment units (Pedersen et al., 2022)."
+  },
+  {
+    "doc_id": "pmc13690714_c12",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Treatment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "After an initial diagnostic assessment, patients with BPD or significant BPD traits were offered treatment in the MBT program (Karterud and Bateman, 2010; Karterud, 2019, 2012). Patients with alcohol or substance dependency, autism spectrum disorder, cognitive impairment, bipolar disorder type I, schizoaffective disorder, and schizophrenia were not included in the MBT program. As a general rule, if any of these conditions developed or were uncovered during treatment, participants were withdrawn from the program and transferred to other, more appropriate services. The MBT format comprised conjoint individual and group therapies, i.e., the patients' individual therapist was different from their group therapists. "
+  },
+  {
+    "doc_id": "pmc13690714_c13",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Treatment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "At the start of treatment, an MBT case formulation was collaboratively developed by the patient and individual therapist, focusing on the patient's tasks and goals of therapy and potential challenges in the therapy process. The case formulation was revised in the individual therapy sessions as needed during the treatment (Karterud and Bateman, 2010; Bateman and Fonagy, 2016; Karterud and Kongerslev, 2019). MBT therapists collaborated closely in a treatment team with regular case discussions and weekly group-based supervision of video-taped individual and group therapy sessions, in accordance with MBT manuals (Karterud and Bateman, 2010; Karterud, 2019, 2012; Kvarstein et al., 2025). To facilitate therapist-pati"
+  },
+  {
+    "doc_id": "pmc13690714_c14",
+    "source": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning — Therapist qualifications and MBT fidelity",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The majority of therapists were clinical psychologists, psychologists in postgraduate training, and psychiatrists. Other professions included one resident doctor, two social workers, one psychiatric nurse, and one occupational therapist. Basic knowledge of and training in MBT was emphasized. Eight were qualified MBT therapists, five had advanced training in psychodynamic psychotherapy, and eight had advanced training in group psychotherapy. Several therapists held more than one of these qualifications."
+  },
+  {
+    "doc_id": "pmc13384990_abs",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression is highly prevalent in middle-aged women (MAW), but head-to-head comparisons of first-line interventions in this population are scarce. This systematic review and individual participant data (IPD) meta-analysis examined the comparative efficacy of antidepressant medication (ADM) and interpersonal psychotherapy (IPT) for MAW (aged 40–64) versus other adults (men and non-MAW) on depression, quality of life, and interpersonal problem measures. PubMed, PsycINFO, Embase, and the Cochrane Library were searched January 1, 2025 to identify randomized trials comparing ADM and IPT for adults with depression. IPD were requested and analyzed using mixed-effects models. IPD were obtained from 9 of the 15 (60%) id"
+  },
+  {
+    "doc_id": "pmc13384990_c2",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression affects more than 332 million people worldwide, ranking it among the most prevalent mental disorders. Imposing significant costs for individuals, their families, and society at large, depression is considered the leading cause of disability worldwide (James et al. 2018, World Health Organization 2025). On average, women are 1.5 times as likely as men (World Health Organization 2025) to experience depression and middle-aged women (MAW) are more likely to have depressive episodes than women in any other age group (Angst et al. 2002; Arias de La Torre et al. 2021; Freeman et al. 2004; Kessler et al. 1994; Kulkarni et al. 2024; Llaneza et al. 2012; Soares and Shea 2021)."
+  },
+  {
+    "doc_id": "pmc13384990_c3",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Middle age, defined as ages 40–64 (Thomas et al. 2018), is a distinct life stage characterized by biological, social, and psychological transitions, which can co-occur and are associated with the onset of depressive symptoms and depression in women (Dennerstein and Soares 2008). Risk factors for depression in MAW can be either continuous or periodic (Soares and Shea 2021). Continuous risk factors (i.e., not specific to middle age) include health, demographic, socioeconomic, and psychosocial factors. In contrast, periodic risk factors relate to specific times or contexts and for MAW include peri-menopausal phenomena (e.g., hormonal fluctuations, sleeping problems, and vasomotor symptoms), stressful life events ("
+  },
+  {
+    "doc_id": "pmc13384990_c4",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Antidepressant medications (ADM) and psychological interventions such as interpersonal psychotherapy (IPT) are empirically supported first-line interventions for mild to moderate depression (American Psychological Association 2019; National Institute for Health and Care Excellence 2022; Canadian Network for Mood and Anxiety Treatments 2023). ADM and IPT are presumed to align well with the specific periodic risk factors during this stage of life. ADM positively affect sleep, vasomotor symptoms, and mood in women undergoing menopause (Maki et al. 2019; Khushboo and Sharma 2017; Freeman et al. 2006). Additionally, ADM may be effective in reducing depressive symptoms resulting from an increased sensitivity to hormo"
+  },
+  {
+    "doc_id": "pmc13384990_c5",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "An increasing number of studies have examined the treatment of depressive symptoms occurring during the perimenopausal transition, and recommend ADM as an effective therapeutic option for women in this phase (Freeman et al. 2017; Frey et al. 2013; Gambacciani et al. 2003; Kornstein et al. 2010; Maki et al. 2019; Soares et al. 2009, 2010; Soares 2023; Zhou et al. 2021), with no evidence supporting one ADM over others (Soares 2023). First-line psychotherapeutic interventions for depression, such as IPT, have not been specifically studied in women with hormone-driven depression or in MAW, but are recommended based on their established positive effects in the general population (Maki et al. 2019; Soares 2023). To t"
+  },
+  {
+    "doc_id": "pmc13384990_c6",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The World Health Organization (WHO) highlights the need for further research into gender-specific antidepressant treatment approaches (WHO 2022). Given the high prevalence of depression among MAW and the treatment challenges posed by its multifactorial etiology, this study aimed to examine the comparative efficacy of ADM and IPT for MAW versus other adults (men and non-MAW). In line with recent calls to evaluate multiple domains of functioning, we operationalized efficacy as changes in depressive symptoms, quality of life, and interpersonal problems (Cuijpers 2020; Hirschfeld et al. 2000; Kennedy et al. 2001), recognizing that periodic risk factors in MAW may also substantially affect psychosocial functioning. "
+  },
+  {
+    "doc_id": "pmc13384990_c7",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To address questions of efficacy of treatments for depression in women in mid-life with robust methods, we conducted an individual participant data (IPD) meta-analysis. In contrast to conventional meta-analysis, which is based on study-level information extracted from publications, IPD meta-analysis combines participant-level datasets of the included studies, offering several advantages. Data analysis methods can be standardized across studies, results of primary studies can be verified, and data not reported in original publications can be analyzed, yielding more precise effect estimates (Stewart and Parmar 1993; Riley et al. 2010). Most importantly, IPD meta-analyses allows examination of potential moderators"
+  },
+  {
+    "doc_id": "pmc13384990_c8",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This IPD meta-analysis is part of a larger project with a published detailed protocol (Driessen et al. 2021), listed on the PROSPERO International prospective register of systematic reviews (No. CRD42020219891). The larger project's outcomes have been described elsewhere (Cohen et al. 2024). We pre-registered the current study on Open Science Framework (https://osf.io/m425h)."
+  },
+  {
+    "doc_id": "pmc13384990_c9",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Eligibility criteria",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We included RCTs comparing ADM and IPT in the acute-phase treatment of adults with depression. We defined ADM as any oral antidepressant medication within the therapeutic dose range: e.g., selective serotonin reuptake inhibitors, tricyclic antidepressants, and monoamine oxidase inhibitors. An intervention was considered IPT if it was based on the manuals developed by Klerman and Weissman (Klerman et al. 1984; Weissman et al. 2018) or on the manual for the shortened version, interpersonal counseling (IPC; Weissman et al. 2014). Sessions could be delivered in any setting, format, or time frame so long as a clinician provided therapy. Participants had to be 18 years or older and were considered to have a depressio"
+  },
+  {
+    "doc_id": "pmc13384990_c10",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Study selection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Studies were identified by searching the METAPSY database of psychotherapy RCTs for depression, which derives from comprehensive literature searches in the bibliographic databases PubMed, PsycINFO, Embase, and the Cochrane Library (exact terms are available; https://osf.io/nv3ea/). Searches were conducted up to January 1st, 2025. Two independent raters assessed study eligibility in each phase with disagreement being resolved in consensus (Driessen et al. 2021)."
+  },
+  {
+    "doc_id": "pmc13384990_c11",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Data collection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Authors of the included studies were contacted using a multi-step protocol and invited to contribute the anonymized participant-level data of their studies. The request encompassed all demographic, clinical, and psychological participant characteristics assessed before treatment start as well as all outcome measures assessed on all time points included in the study. We conducted data integrity checks to assess whether the data set received matched the data reported in the publication, included all outcome variables, and contained no invalid items on the variables of interest for the current study (Driessen et al. 2021)."
+  },
+  {
+    "doc_id": "pmc13384990_c12",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Data collection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Table 1Characteristics of included studiesStudyN(ADM/IPT)aCountryDepression diagnosisADM typeIPT FormatN sessions Altamura et al., 201755 (28/27)ItalyMajor Depressive Disorder (DSM-5); HAMD ≥ 8SSRIIndividualb6 Blom et al., 200797 (47/50)NetherlandsMajor Depressive Disorder (DSM-4); HAMD ≥ 14OthercIndividual12 Browne et al., 2002460 (229/231)CanadaDysthymic disorder, with orwithout Major Depressive Disorder(DSM-4)SSRIIndividual12 Elkin et al., 1989126 (63/63)USAMajor Depressive Disorder (RDC);HAMD ≥ 14TCAIndividual16–20Finkenzeller et al., 2009 51 (24/27)GermanyDepressive disorder (ICD-10);HADS > 7; HAMD ≥ 14SSRIGroup8–16 Frank et al., 2011291 (142/149)USA; ItalyMajor depressive episode (DSM-4);HAMD ≥ 15SSRIIndi"
+  },
+  {
+    "doc_id": "pmc13384990_c13",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Data collection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Two independent raters assessed risk-of-bias in the included studies at outcome level using the Cochrane Collaboration’s risk-of-bias tool for randomized trials (version 2; Higgins et al. 2022). Disagreements were resolved by consensus or discussed with a third rater (Driessen et al. 2021)."
+  },
+  {
+    "doc_id": "pmc13384990_c14",
+    "source": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis — Measures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "All instruments explicitly measuring depressive symptom level, quality of life, and interpersonal problems were included. Because different instruments were used to assess these constructs, scores for each outcome were standardized by conversion to z-scores within time-point and study (Driessen et al. 2021). MAW were defined as participants who self-reported as women in the age range 40–64 years (Thomas et al. 2018)."
+  },
+  {
+    "doc_id": "pmc13788198_abs",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Panic disorder (PD) is characterized by exaggerated defensive responding to panic-related somatic sensations. It remains poorly understood how greater PD and depressive symptom severity are linked to dysregulated defensive functioning and how this manifests during disorder-relevant interoceptive threat. Addressing this question is critical for elucidating pathomechanisms underlying disorder maintenance and the frequent PD–depression comorbidity. We therefore examined how depressive symptom severity and PD severity dimensions uniquely and jointly relate to defensive mobilization during interoceptive perturbation. Eighty-five treatment-seeking patients with a principal diagnosis of PD with/without agoraphobia com"
+  },
+  {
+    "doc_id": "pmc13788198_c2",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A wide range of emotional disorders have been linked to interoceptive dysfunctions, i.e., aberrant processing of and responding to bodily sensations [1, 2]. These dysfunctions are assumed to be rooted in altered reactivity of the brain’s survival circuit to interoceptive cues which entail overexpressed defensive mobilization [3]. This overexpression of defensive mobilization, reflected in exaggerated fear and maladaptive behaviors such as avoidance of body sensations, represent the core features of panic disorder (PD) - one of the most debilitating anxiety disorders [4]. PD is marked by recurrent out of the blue panic attacks and persistent interoceptive fears and anxiety related to the recurrence of panic atta"
+  },
+  {
+    "doc_id": "pmc13788198_c3",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "There is growing evidence that a progression from more circumscribed to broader and more generalized symptom presentations within and across anxiety disorders has been linked to progressively more pronounced dysregulation of the brain’s defensive network [10–12], indexed by modulation of the startle eyeblink reflex, a cross-species readout of amygdala-centered defensive system activation [13–15]. Specifically, patients with more severe panic symptomatology have been shown to be characterized by – on the one hand – blunted startle potentiation during vivid imagery of panic-related scenes [10], but – on the other hand – exaggerated startle potentiation during anticipation of unpredictable shocks [12, 16]. These s"
+  },
+  {
+    "doc_id": "pmc13788198_c4",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A further major source of heterogeneity in defensive reactivity and a clinically consequential concomitant in PD concerns depressive symptomatology. Depressive symptoms frequently co-occur in PD and are associated with greater chronicity, severity, impairment, and suicidality [6–8]. Depressive symptomatology has been associated with dysfunctions in fear processing circuitry (e.g., exaggerated defensive circuit activation [20–22]) and in interoceptive processing (e.g. altered interoceptive accuracy, inference, and interpretation of bodily states [2, 23, 24]), which may potentiate defensive mobilization during interoceptive perturbation in PD. However, evidence on depression-related alterations in defensive respo"
+  },
+  {
+    "doc_id": "pmc13788198_c5",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To investigate the dysregulation of defensive reactivity to interoceptive threat across the PD severity spectrum, this study employs an interoceptive challenge, i.e., a standardized hyperventilation (HV) task inducing bodily perturbations (e.g., palpitation, sweating, or breathlessness). In a first step, we adopt a traditional approach used in prior studies [12, 17] to test whether severity of PD (patient-report and clinician-rated) and self-reported depressive symptoms modulate defensive reactivity to interoceptive perturbations. By using a network analytic approach, we, moreover, aimed to provide granular insights into how the severity of depressive symptoms and specific dimensions of panic pathology interact"
+  },
+  {
+    "doc_id": "pmc13788198_c6",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In line with previous studies [34–36], the standardized HV procedure was expected to increase breathing rate and reduce end-tidal pCO₂, accompanied by autonomic mobilization and increases in anxiety and panic symptoms, with autonomic indices expected to remain elevated immediately after HV and then normalize toward baseline by the end of the 10-min post-HV phase. In parallel, we expected a pronounced potentiation of the startle eyeblink reflex that would outlast the normalization of breathing and autonomic responding [34, 35]. Based on the hypothesized sensitization of the defensive system to bodily symptoms in relation to PD severity [17], we further expected that greater clinician-rated and self-reported PD s"
+  },
+  {
+    "doc_id": "pmc13788198_c7",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Eighty-five treatment-seeking patients aged 18 to 67 years meeting DSM IV diagnostic criteria for PD with or without AG as the principal diagnosis were recruited. Diagnoses were determined using a structured clinical interview [39, 40] and verified by a certified psychotherapist. Exclusion criteria were current suicidal intent, any psychotic or bipolar disorder, borderline personality disorder, a medical condition that could explain patients’ symptoms, or physical contradictions regarding the use of hyperventilation (e.g., seizures). Physical health-related medication (e.g., thyroid medication) and psychotropic medication (e.g., SSRI, or SNRI) except for benzodiazepines were allowed. Medication had to be stable"
+  },
+  {
+    "doc_id": "pmc13788198_c8",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Transparency and openness",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study was not preregistered. Analyses examining panic disorder severity, depressive symptom burden, and defensive mobilization were theoretically motivated by prior work, whereas the symptom-level network analyses were exploratory. Individual-level data are not publicly available because they contain sensitive clinical and psychophysiological information, and public data sharing was not covered by the participants’ consent or the ethics approval obtained for this study. The analysis code is available on figshare at https://doi.org/10.6084/m9.figshare.33271230."
+  },
+  {
+    "doc_id": "pmc13788198_c9",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Apparatus",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Bioamplifiers (Coulbourn Instruments, Holliston, United States) registered electromyographic (EMG) activity over the left musculus orbicularis oculi, electrodermal and electrocardiographic activity, as well as respiration as described in the supplement. Data acquisition was realized using VPM software [41]."
+  },
+  {
+    "doc_id": "pmc13788198_c10",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Materials, hyperventilation task and procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The laboratory session started with a 2 min adaptation phase, after which participants rated their anxiety and severity of 14 panic symptoms experienced during this phase on a Likert Scale ranging from 1 (not at all) to 10 (very strong) via computer keyboard. The items covered the 13 DSM-IV panic-attack symptoms, with the combined symptom “feeling dizzy, unsteady, light-headed, or faint” divided into two separate items assessing “feeling unsteady or dizzy” and “feeling faint” (see Melzig et al. [34, 42]). The interoceptive threat was induced using a highly standardized HV task introduced as a “fast breathing exercise” to the participants. During the 3-min HV period, auditory pacing tones guided breathing at 20 "
+  },
+  {
+    "doc_id": "pmc13788198_c11",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Materials, hyperventilation task and procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A 50 ms burst of broadband white noise (95 dBA, rise/fall time < 1 ms) was presented binaurally via AKG K-66 headphones (AKG Acoustics GmbH, Austria) to serve as a startle-eliciting stimulus. Startle probes were presented using VPM software [41]. During adaptation phase, eight startle probes were delivered at variable inter-probe intervals (mean inter-probe interval: 15 s) to habituate startle response magnitudes to a stable baseline. During each 10-min post-HV and control phase, 30 startle probes (3/min) were presented at variable inter-probe intervals (mean inter-probe interval: 20 s). No startle probes were presented during the guided breathing task."
+  },
+  {
+    "doc_id": "pmc13788198_c12",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Clinician-rated and patient-reported symptom severity measures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We assessed PD symptom severity across four core facets: (1) panic attack frequency/severity, using the respective subscale of the Panic and Agoraphobia Scale (PAS; [44]); (2) anxious apprehension, using the PAS anxious apprehension subscale; (3) fear of bodily symptoms, indexed by the Anxiety Sensitivity Index (ASI; [45]) and the Body Sensations Questionnaire (BSQ; [46]), and (4) agoraphobic avoidance, assessed with the PAS agoraphobic avoidance subscale and the Mobility Inventory (MI; unaccompanied; [47]). In addition, we computed an overall patient-reported PD severity composite and assessed clinician-rated global PD severity using the Clinical Global Impression–Severity scale (CGI-S; [48, 49]) as well as de"
+  },
+  {
+    "doc_id": "pmc13788198_c13",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Data reduction and analyses",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The orbicularis oculi EMG was filtered, rectified and smoothed offline. The onset (20-100 ms after probe delivery) and peak amplitude (within 150 ms after probe delivery) of the signal was manually determined. Raw startle response magnitudes showed excellent internal consistency across all experimental phases (all Cronbach’s α > 0.92). Startle amplitudes (in µV) were transformed to T-scores (M = 50, SD = 10) to remove inter-individual variability unrelated to the experimental tasks [50]. Skin conductance level, heart rate, end-tidal pCO2, and respiratory rate were processed and derived from the recorded signals as described in the supplement."
+  },
+  {
+    "doc_id": "pmc13788198_c14",
+    "source": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder — Data reduction and analyses",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In all statistical analyses of physiological and self-report measures, a within-subject analysis of variance (ANOVA) was applied. As a manipulation check, physiological effects of HV were evaluated relative to the preceding adaptation phase and across the 3-min HV period. Thus, changes in respiration, autonomic arousal, and symptoms from baseline levels were tested using onset (adaptation vs. first minute of HV) as within-subject factors. Moreover, the course of respiratory and autonomic responding during HV was evaluated including minute (minutes 1 through 3) as within-subject factors. The effect of interoceptive threat during the post-HV phase was examined including condition (post-HV vs. control phase), minu"
+  },
+  {
+    "doc_id": "pmc13446235_abs",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This preliminary study investigated adolescent and young adult (AYA) perceptions of online cognitive‐behavioral therapy (CBT) for eating disorders (EDs), examining attitudes toward online versus face‐to‐face treatment and perceived effectiveness of online CBT interventions. Of 258 patients contacted, 75 (29%) completed a survey and 54 (21%) were eligible for inclusion (83.3% female; mean age = 18.33 years), all of whom received telehealth services between March 2020 and December 2022. Measures assessed attitudes toward online and face‐to‐face counseling, satisfaction with online therapy, and perceived effectiveness of CBT interventions delivered online. Data were analyzed using t‐tests, Pearson correlations, an"
+  },
+  {
+    "doc_id": "pmc13446235_c2",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Eating disorders (EDs) disproportionately affect adolescents and young adults (AYAs), with incidence rates rising since the COVID‐19 pandemic (Gilsbach et al. 2022; Hartman‐Munick et al. 2022; Trafford et al. 2023). While treatment programs initially transitioned to remote delivery as a pandemic necessity (Murphy et al. 2020), online therapy remains widespread post‐pandemic (Ferguson et al. 2024). Evidence suggests comparable ED symptom improvements whether treatment is online or in‐person (Drury et al. 2025; Levinson et al. 2021; Ortiz et al. 2023; Raykos et al. 2021; Steiger et al. 2022). However, patient perspectives about online therapy vary. Some studies report neutral to positive perceptions (Linardon et "
+  },
+  {
+    "doc_id": "pmc13446235_c3",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Despite guidelines for online cognitive‐behavioral therapy (CBT) for EDs (Couturier et al. 2020; Murphy et al. 2020; Waller et al. 2020), its acceptability among AYAs remains insufficiently explored, particularly regarding specific CBT interventions. Certain interventions (e.g., education) may translate more effectively to online formats than others (e.g., open weighing). This study examined AYAs' perceptions of online CBT for EDs—specifically assessing its perceived value, comfort level, and satisfaction—while also determining whether participants viewed individual CBT interventions as equally effective online versus in‐person."
+  },
+  {
+    "doc_id": "pmc13446235_c4",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Given that adolescents may prefer in‐person over online therapy (Lewis et al. 2021; Stewart et al. 2021), we hypothesized that AYAs would perceive in‐person CBT as more valuable and comfortable than online CBT. Nevertheless, since most adolescents find online therapy acceptable despite such preferences (Ahmadiankalati et al. 2020; Pretorius et al. 2009; Stewart et al. 2021), we predicted that AYAs would report satisfaction with online CBT. Given evidence that adolescents reported stronger preferences for in‐person therapy than their parents (Stewart et al. 2021), we hypothesized that favorable attitudes toward online therapy would be negatively associated with younger age. We also predicted that the proportion "
+  },
+  {
+    "doc_id": "pmc13446235_c5",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Participants and Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants were recruited from the Penn State Adolescent Medicine and Eating Disorders Clinic if they received telehealth services between March 2020 and December 2022. Of 258 patients contacted via email or in person, 75 (29%) completed a survey and 54 (21%) were eligible for inclusion. Participants completed electronic consent through REDCap; parental consent was waived given low risk. Enrollment and measure completion occurred from April 2021 to December 2022, with participants completing surveys reflecting their past treatment experiences. The clinic uses a flexible CBT model with parent collateral sessions, incorporating CBT‐consistent strategies for family support (e.g., psychoeducation, meal support) r"
+  },
+  {
+    "doc_id": "pmc13446235_c6",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Participants and Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To be eligible, participants must have completed at least one online session. Twenty‐one participants were excluded for: receiving only in‐person services (n = 5), age over 30 years (n = 2), multiple survey completions (n = 2), or completing less than 50% of questions or failing the validity check (n = 12). The final sample (N = 54) was predominantly White (90.7%) and female (83.3%) (Table 1), with a mean age of 18.33 years (range: 12–28). Self‐reported diagnoses included: anorexia nervosa (68.5%), bulimia nervosa (3.7%), binge‐eating disorder (5.6%), avoidant/restrictive food intake disorder (13.0%), and other specified feeding or eating disorder (9.3%)."
+  },
+  {
+    "doc_id": "pmc13446235_c7",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Participants and Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Treatment format availability evolved with pandemic restrictions. All programs transitioned to virtual delivery in March 2020. Outpatient therapy offered format choice by June 2020. The Partial Hospitalization and Intensive Outpatient Programs (PHP/IOPs) varied: the adult PHP/IOP operated a hybrid model July–November 2020 before returning to fully virtual through Summer 2021; the child PHP/IOP remained fully virtual until July 2021. The child PHP/IOP transitioned back to in‐person by July 2021, followed by the adult PHP/IOP in September 2021. All participants retained the same therapist across transitions."
+  },
+  {
+    "doc_id": "pmc13446235_c8",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Participants and Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Service combinations varied: 50.9% received both PHP/IOP and outpatient CBT, 22.6% received PHP/IOP only, and 26.4% received outpatient only. Proportion of online sessions also varied: 33.3% received mostly in‐person therapy (10%–30% online), 24.1% had similar exposure to both (40%–60% online), 20.4% received mostly online therapy (70%–90% online), and 22.2% received exclusively online therapy."
+  },
+  {
+    "doc_id": "pmc13446235_c9",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Online Counseling Attitudes Scales",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The Online Counseling Attitudes Scales (OCAS) (Rochlen et al. 2004) evaluates attitudes toward online counseling with two subscales: Value (OC‐V) and Discomfort (OC‐D). Items use a 6‐point Likert scale (1 = strongly disagree to 6 = strongly agree). Higher scores indicate greater perceived value and discomfort, respectively. Both subscales demonstrated good internal consistency: OC‐V (α = 0.759) and OC‐D (α = 0.821)."
+  },
+  {
+    "doc_id": "pmc13446235_c10",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Face‐to‐Face Counseling Attitudes Scales",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The Face‐to‐Face Counseling Attitudes Scale (FCAS) (Rochlen et al. 2004) mirrors the OCAS with “face‐to‐face” substituted for “online.” Both the Value (FC‐V) and Discomfort (FC‐D) subscales demonstrated good internal consistency: FC‐V (α = 0.895) and FC‐D (α = 0.885)."
+  },
+  {
+    "doc_id": "pmc13446235_c11",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Client Satisfaction Questionnaire (CSQ‐8)",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The CSQ‐8 (Larsen et al. 1979) assessed satisfaction with online psychotherapy using eight items rated on a 4‐point scale (1 = low satisfaction to 4 = high satisfaction; total scores: 8–32). Scores were dichotomized at the midpoint: > 20 = satisfied, ≤ 20 = dissatisfied. The CSQ‐8 demonstrated excellent internal consistency (α = 0.962)."
+  },
+  {
+    "doc_id": "pmc13446235_c12",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Perceptions of CBT Interventions for EDs",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We developed 10 items assessing perceived effectiveness of online CBT interventions: education about EDs, discussing motivation to recover, open weighing, meal planning, reviewing food records, cognitive restructuring, exposure therapy, rewards plan, family sessions, and therapeutic alliance. Participants rated whether each was as effective online as in‐person (1 = strongly disagree to 5 = strongly agree), with a “not applicable” option."
+  },
+  {
+    "doc_id": "pmc13446235_c13",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We used IBM SPSS 30.0. Within‐samples t‐tests examined differences in perceived value and discomfort between online and face‐to‐face counseling. Pearson correlations assessed relationships between age, proportion of online therapy, and attitudes. Chi‐square tests explored whether satisfaction and perceived effectiveness ratings differed from chance. Sensitivity analyses excluded participants with exclusively online therapy to evaluate potential biases from differential treatment exposure."
+  },
+  {
+    "doc_id": "pmc13446235_c14",
+    "source": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E) — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Post hoc power analyses using G*Power 3.1.9.7 (Faul et al. 2007) with standard effect size estimates (Cohen 1992) and α = 0.05 showed: for t‐tests, power was 30.3%, 95.0%, and 99.9% to detect small, medium, and large effects; for correlations, power was 11.1%, 60.6%, and 97.7%; for chi‐square tests (degrees of freedom = 1–4) power was 7.8%–11.1%, 38.6%–59.7%, and 85.2%–95.7%."
+  },
+  {
+    "doc_id": "pmc12227033_abs",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "As digital interventions gain prominence in mental health care, they present opportunities to improve access and scalability. Despite their potential, the overall impact of digital behavioral activation (BA) interventions across different formats and populations is not yet fully understood. This systematic review examines the characteristics and functions of digital BA interventions and evaluates their effectiveness for mental health and other patient-related outcomes. A comprehensive search of databases (PubMed, Embase, Web of Science, APA PsycInfo, and ClinicalTrials.gov) was performed in November 2023 to identify randomized controlled trials (RCTs) assessing the effectiveness of digital BA interventions for "
+  },
+  {
+    "doc_id": "pmc12227033_c2",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression and anxiety persist as prevalent and debilitating mental health threats worldwide [1-3] and significantly impact an individual’s quality of life (QoL) [4,5], functioning [6,7], and overall health outcomes [8,9]. Various psychotherapeutic treatments help alleviate symptoms of depression and anxiety, including psychosocial education, mindfulness, and cognitive behavioral therapy (CBT) [10]. CBT is a widely used and effective behavioral treatment shown to reduce depression symptoms and anxiety [11-13]. CBT is a structured, goal-oriented talk therapy that helps individuals recognize how their beliefs may influence their actions, unlearn negative thoughts, and replace them with healthier thinking patterns"
+  },
+  {
+    "doc_id": "pmc12227033_c3",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Due to the growing use of and advancements in digital health technologies, BA has been adapted over the past decade into digital formats that offer accessible and scalable treatment options [17]. In addition, digital BA treatments delivered via web-based platforms and mobile apps address other social and structural barriers to accessing mental health services, such as mental health stigma [18], insufficient mental health resources, and costs associated with traditional in-person therapy [19]."
+  },
+  {
+    "doc_id": "pmc12227033_c4",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A systematic review of 9 randomized controlled trials (RCT) highlighted the efficacy of internet-based BA (iBA) interventions such as smartphone apps and websites for treating depression and anxiety symptoms and improving QoL [20]. Of these 9 interventions, 6 solely used BA, and 3 combined BA with other therapy components like problem-solving therapy and acceptance and commitment therapy (ACT). The review concluded that iBA interventions showed promise to be as effective as traditional face-to-face methods at reducing various forms of depression including subthreshold depression, postpartum depression, and depression with comorbid chronic conditions like diabetes. A similar updated review [21] assessing the cum"
+  },
+  {
+    "doc_id": "pmc12227033_c5",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Our review objectives were 3-fold: first, to characterize the nature and functions of digital BA interventions; second, to ascertain the impact of digital BA interventions on patient outcomes; and finally, to highlight gaps in research and future directions for digital BA intervention research and its use in practice."
+  },
+  {
+    "doc_id": "pmc12227033_c6",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Search Strategy",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The published literature was searched for RCTs on digital BA interventions for depression and anxiety using strategies created by a medical librarian (MD) and established using a combination of standardized terms and keywords. The search was run on November 15, 2023, without any date limits, in the databases Embase.com, Ovid MEDLINE, Web of Science, PubMed, Clinicaltrials.gov, and APA PsycInfo from database inception. The search was restricted using an English-language filter and the Cochrane-approved RCT filter was used in Embase, Ovid MEDLINE, and Web of Science. The search in APA PsycInfo was restricted using its methodology filter for clinical trials. Full search strategies are provided in Multimedia Append"
+  },
+  {
+    "doc_id": "pmc12227033_c7",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Study Screening and Selection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Titles and abstracts of the retrieved articles were screened for eligibility by one reviewer (JM) using Covidence, a web-based collaboration software platform that streamlines the production of systematic reviews [22]. Eligible studies included RCTs of digital mental health interventions using BA in adults older than 18 years who screened positive for symptoms of either anxiety or depression, or both. Digital mental health interventions were defined as evidence-based digital interventions to prevent, manage, or treat mental disorders or diseases [23], including smartphone and tablet apps, internet-based programs, virtual reality, media-based programs, video games, computer programs, chatbots, telehealth, social"
+  },
+  {
+    "doc_id": "pmc12227033_c8",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Study Screening and Selection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Titles and abstracts that met the inclusion criteria and seemed relevant were retrieved for full-text review. A total of 2 reviewers (JM and EJ) independently assessed full-text articles for inclusion and disagreements were discussed and resolved with a third reviewer (JA). References from included articles were also screened for eligibility in line with standard practice to reduce the risk of publication bias and to identify as much relevant evidence as possible [24]."
+  },
+  {
+    "doc_id": "pmc12227033_c9",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Data Extraction and Management",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A data abstraction form for extracting the relevant data from the included studies was iteratively developed and pilot-tested (refer to Multimedia Appendix 4 for the data extraction template). The final extraction was duplicated by 2 reviewers (JM and EJ), who independently extracted data pertaining to the population, intervention, comparison group, and outcomes (PICO) characteristics. Data discrepancies were reviewed and adjudicated by a third reviewer (JA)."
+  },
+  {
+    "doc_id": "pmc12227033_c10",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Data Analysis and Synthesis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A total of 2 reviewers (JM and EJ) coded the extracted data from the included studies. For example, to fully characterize the nuances underlying the interventions, the reviewers coded the technology type, intervention design approaches, theories driving the intervention, and so on (refer to Multimedia Appendix 5 for definitions of terms used in the review). All outcomes reported in the included studies were retrieved and organized as a matrix to avoid reporting bias. Studies reporting similar outcomes were pooled for meta-analysis and narrative synthesis."
+  },
+  {
+    "doc_id": "pmc12227033_c11",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Meta-Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We conducted a meta-analysis across studies to ascertain the effects of digital BA interventions on the selected outcomes. RCTs that reported similar outcomes (with ≥2 studies) were included in the meta-analysis. Standard mean differences with corresponding 95% CIs were evaluated in the meta-analysis since studies with similar outcomes often used different measures for either anxiety or depression, or both [25]. RCTs were excluded from a meta-analysis if they had insufficient data needed for a pooled analysis. However, where possible, missing aggregate data such as the aggregate SD for 2 separate trials within the same study were estimated through weighted averages using the provided means and SDs from each sub"
+  },
+  {
+    "doc_id": "pmc12227033_c12",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Narrative Synthesis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Narrative synthesis was conducted for studies corresponding to RCTs with insufficient reporting of outcome data, outcomes with a small number of studies (<2 studies per outcome), and studies that compared more than one intervention to the control; these studies had outcomes that could not be pooled for the meta-analysis or vote counting."
+  },
+  {
+    "doc_id": "pmc12227033_c13",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Risk of Bias Assessment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The Cochrane risk of bias (RoB) 1.0 Tool [26] was used to assess the quality of RCTs as having high, low, or unclear bias across 7 different domains: random sequence generation, allocation concealment, blinding of personnel and participants, blinding of outcome assessment, incomplete outcome data, selective outcome reporting, and other bias. RoB was independently assessed by 2 reviewers (JM and EJ) and adjudicated by a third reviewer (JA). Approximately 10% of the data required further review due to disagreements resolved through team discussion until 100% consensus was reached."
+  },
+  {
+    "doc_id": "pmc12227033_c14",
+    "source": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis — Results",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Our search yielded a total of 735 citations which were imported into the Covidence system. After removing 263 duplicates identified by Covidence, 472 articles were selected for initial title and abstract screening. After title and abstract screening, 50 full-text articles were retrieved for full-text review of which 34 (68%) articles were excluded. As such, 4 additional articles were identified through manually screening reference lists of the included studies; 2 of the manually screened studies were excluded. Based on our full-text review, 18 articles met the eligibility criteria; however, 2 articles reported on the same intervention [27,28], resulting in a total of 18 included articles with 17 RCTs evaluating"
+  },
+  {
+    "doc_id": "pmc13670996_abs",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Obsessive–compulsive disorder (OCD) is a chronic and disabling condition, and although exposure and response prevention (ERP) is the first‐line psychological treatment, many patients decline it, drop out, or retain residual symptoms. According to Wells’ metacognitive model, OCD is maintained less by intrusive thoughts themselves than by metacognitive beliefs about the significance, danger, and control of thoughts, which metacognitive therapy (MCT) targets directly. However, individual MCT has been evaluated almost exclusively in high‐income Western settings, and whether metacognitive belief change temporally precedes symptom improvement remains untested. This multisite, assessor‐blinded randomized controlled tr"
+  },
+  {
+    "doc_id": "pmc13670996_c2",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Obsessive–compulsive disorder (OCD) is characterized by intrusive, unwanted thoughts, images, or urges (obsessions) and repetitive behaviors or mental acts (compulsions) performed to reduce distress or prevent feared outcomes (American Psychiatric Association [1]). OCD typically begins in adolescence or early adulthood and may follow a persistent course with substantial functional impairment, comorbidity, and reduced quality of life when symptoms are moderate to severe [2]. Although effective treatments exist, epidemiological and service‐use data indicate that many people with OCD do not receive adequate evidence‐based care, with particularly low treatment contact reported in many low‐ and middle‐income country"
+  },
+  {
+    "doc_id": "pmc13670996_c3",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Cognitive‐behavioral therapy with exposure and response prevention (ERP) remains the first‐line psychological treatment for OCD and is supported by systematic reviews and meta‐analyses of randomized controlled trials (RCTs) [5–7]. Nevertheless, ERP is not universally available, acceptable, or sufficient for all patients. It requires specialist competence, systematic exposure practice, response prevention, supervision, and sustained patient engagement, and adherence difficulties are common in routine care [8]. These considerations provide a clinical rationale for evaluating theoretically distinct interventions that may function as alternatives or complements to ERP."
+  },
+  {
+    "doc_id": "pmc13670996_c4",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Metacognitive therapy (MCT) for OCD, as evaluated in the present trial, is a therapist‐led, formulation‐based psychotherapy delivered in one‐to‐one sessions. It is derived from Wells’ metacognitive model and the Self‐Regulatory Executive Function (S‐REF) framework, which propose that emotional disorder is maintained not primarily by the content of intrusive thoughts but by a perseverative style of responding to internal experiences [9–11]. Central to this account is the Cognitive‐Attentional Syndrome (CAS), a pattern of threat monitoring, repetitive negative thinking, thought‐control attempts, reassurance seeking, checking, washing, and other maladaptive coping strategies that are guided by metacognitive belief"
+  },
+  {
+    "doc_id": "pmc13670996_c5",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Applied to OCD, the metacognitive model assumes that intrusive thoughts are common and not inherently pathological; obsessional distress is maintained when intrusions are interpreted through beliefs that thoughts are dangerous, meaningful, uncontrollable, or must be neutralized [10, 12, 13]. Compulsions, reassurance‐seeking, mental checking, washing, and thought suppression are therefore conceptualized as CAS‐linked coping strategies that may briefly reduce distress but maintain the perceived importance of intrusions and prevent flexible disengagement over time [10, 12]. The core therapeutic targets in Wells‐based MCT are therefore metacognitive beliefs about intrusive thoughts, beliefs about the necessity or u"
+  },
+  {
+    "doc_id": "pmc13670996_c6",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The efficacy evidence for the Wells‐based MCT provides a direct rationale for testing this intervention in an RCT. In the original case series, Fisher and Wells [12] reported clinically significant improvement across four consecutively referred adults with OCD, with gains largely maintained at a 6‐month follow‐up. Subsequent randomized work extended this preliminary evidence. Glombiewski et al. [14] randomized 37 outpatients to 14 weekly sessions of MCT or ERP and found large reductions in OCD symptoms in both conditions, no statistically significant between‐treatment difference, and less therapist face‐to‐face time in the MCT condition. Melchior et al. [15] then randomized 90 outpatients to MCT or ERP and foun"
+  },
+  {
+    "doc_id": "pmc13670996_c7",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Other OCD interventions also use the term metacognitive, but they represent different treatment formats. My metacognitive training for OCD (myMCT; [17]) was developed as a self‐help manual for independent use and is organized around psychoeducational exercises that patients can apply without continuous therapist‐led case formulation. Metacognitive training for OCD (MCT–OCD), developed by Miegel, Jelinek, Moritz, and colleagues, is a highly structured, group‐based metacognitive training program delivered using standardized, slide‐supported materials and modular exercises [18–20]. Its modules target OCD‐relevant dysfunctional beliefs, cognitive biases, metacognitions, and coping strategies, including perfectionis"
+  },
+  {
+    "doc_id": "pmc13670996_c8",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The distinction among these approaches is therefore conceptual and procedural, not merely a difference between individual and group delivery. Wells‐based MCT is an individualized psychotherapy guided by a patient‐specific metacognitive case formulation and an active therapist role; myMCT is a self‐help manual intended for independent use; and MCT‐OCD is a standardized group training format with modular psychoeducational content. These formats differ in delivery mode, degree of standardization, therapist involvement, and content focus. The present trial evaluated the individual therapist‐delivered format rather than the myMCT or MCT–OCD for two reasons. First, the strongest randomized efficacy evidence for a Wel"
+  },
+  {
+    "doc_id": "pmc13670996_c9",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A central unresolved issue is whether changes in metacognitive beliefs actually function as mechanisms of later symptom improvement. MCT is designed to modify maladaptive metacognitive beliefs, and prior research indicates that metacognitive beliefs can change during OCD treatment and are associated with symptom outcomes [21, 22]. However, improvement in both beliefs and symptoms does not establish that belief change temporally precedes symptom change. Symptoms may improve first and subsequently alter belief endorsement, or both processes may change in parallel because of shared therapeutic learning."
+  },
+  {
+    "doc_id": "pmc13670996_c10",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For this reason, mechanism testing requires designs that separate treatment effects, changes in the mediator, and changes in the later outcome. Psychotherapy mechanism research emphasizes that mediation claims are strongest when the proposed mediator is measured before the later outcome, prior outcome levels are controlled, and competing temporal directions are tested [23–25]. These requirements are especially important in OCD, where prior studies have shown that cognitive and behavioral process variables may change concurrently with symptoms or may be predicted by earlier symptom improvement rather than clearly preceding it [26–28]. A three‐wave panel mediation model therefore provides a more stringent test of"
+  },
+  {
+    "doc_id": "pmc13670996_c11",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In the present RCT, adults with OCD were randomized to 12 weekly sessions of manual‐guided MCT or documented treatment as usual (TAU), with assessments at baseline, post‐treatment, and 6‐month follow‐up. The study had three aims. First, we evaluated whether MCT produced greater reductions in clinician‐rated OCD severity than TAU using intention‐to‐treat (ITT) mixed‐effects models. Second, we tested whether MCT produced greater reductions in dysfunctional metacognitive beliefs across the five Metacognitions Questionnaire‐30 domains. Third, we examined whether post‐treatment metacognitive beliefs mediated the effect of treatment on follow‐up OCD severity in a temporally ordered three‐wave panel model that control"
+  },
+  {
+    "doc_id": "pmc13670996_c12",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 1. Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Based on the metacognitive model and previous outcome evidence, we hypothesized that MCT would reduce OCD severity more than TAU and would produce greater reductions in dysfunctional metacognitive beliefs [10, 12, 15, 16]. We further hypothesized that lower post‐treatment metacognitive belief endorsement would mediate the effect of treatment on lower OCD severity at follow‐up, while recognizing that the panel model provided a conservative test because it adjusted for earlier symptom severity and allowed reciprocal symptom‐belief pathways to be examined."
+  },
+  {
+    "doc_id": "pmc13670996_c13",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 2.1. Study Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This multisite, assessor‐blinded, parallel‐group RCT evaluated individualized, manual‐guided MCT versus documented TAU for adults with OCD in Pakistan. The active intervention was a formulation‐based MCT protocol grounded in Wells’ metacognitive model and delivered in 12 weekly individual sessions. TAU was documented using a usual care guide and session checklists. Participants were allocated 1:1 to MCT or TAU and were assessed at baseline (T0), immediately post‐treatment after the 12‐session intervention phase (T1), and at 6‐month follow‐up (T2). The primary objective was to test whether MCT produced greater reductions in clinician‐rated OCD severity (Yale–Brown Obsessive‐Compulsive Scale [Y‐BOCS]) over time c"
+  },
+  {
+    "doc_id": "pmc13670996_c14",
+    "source": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT — 2.2. Participants and Recruitment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants were recruited from two outpatient clinical settings in Islamabad, Pakistan. Recruitment was conducted in collaboration with clinical staff at both sites. Prior to enrollment, the research team met with administrators and clinicians to review the study aims, eligibility criteria, assessor blinding procedures, confidentiality safeguards, and standardized data collection procedures. Clinicians introduced the study to potentially eligible patients during routine appointments and referred interested individuals to trained research assistants. Patients were informed that participation was voluntary and that declining participation would not affect their clinical care. After providing written informed co"
+  },
+  {
+    "doc_id": "pmc13452815_abs",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Cognitive-behavioral therapy (CBT) is the first-line treatment for obsessive-compulsive disorder (OCD), yet a significant number of patients do not achieve remission or substantial symptom relief. This study aims to enhance the prediction of CBT outcomes in OCD by integrating demographic, clinical, and neuroimaging data using machine learning (ML) models. We conduct a comprehensive analysis on a well-characterized clinical sample, employing a rigorous validation scheme to avoid data leakage, and comparing multiple ML algorithms to minimize bias. Out of four different ML models trained on demographic and clinical data, structural MRI, and resting-state MRI functional connectivity data, no model was able to predi"
+  },
+  {
+    "doc_id": "pmc13452815_c2",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Cognitive-behavioral therapy (CBT) is currently the first-line treatment for internalizing disorders including obsessive-compulsive disorder1,2. Although it has been shown to be highly effective for OCD treatment overall3–5, up to half of patients do not experience remission from their disorder5,6 or even clinically relevant symptom relief4,5,7,8. This inconsistent response to treatment has motivated research into predicting which patients will benefit from psychotherapy and who is at risk of non-response (for an overview of CBT outcome studies in psychiatric disorders, see9)."
+  },
+  {
+    "doc_id": "pmc13452815_c3",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Researchers have tried to identify OCD patients at risk of non-response based on sets of demographic and clinical variables alone5,10–12. Overall OCD symptom severity and individual items measuring OCD symptoms have allowed for prediction of treatment outcome10,11. However, predictive variables beyond symptom severity, as well as predictive performance vary considerably across studies5,9–12. Which clinical variables constitute robust and informative predictors for OCD treatment beyond symptom severity measures thus continues to pose an open question."
+  },
+  {
+    "doc_id": "pmc13452815_c4",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In addition to clinical features, machine learning (ML) studies have tried to boost predictive performance by including neuroimaging data as a source of information on endophenotypes. Indeed, the presence of endophenotypes in OCD is supported by some electroencephalographic (EEG) studies (e.g.13,14). Findings from functional magnetic resonance imaging (fMRI) suggest connectivity alterations in OCD (for a review see15), including aberrant connectivity in default-mode and fronto-parietal networks16,17. One study examined graph-theoretic measures of dynamic functional connectivity in OCD18. These measures can concisely characterize brain connectivity profiles and provide global summary features as a sparse set of "
+  },
+  {
+    "doc_id": "pmc13452815_c5",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "These reports on OCD endophenotypes motivate research suggesting that resting-state fMRI may enhance ML predictive performance in OCD19–21. Fullana et al.19 controlled for baseline symptom severity and were able to predict treatment outcome based on amygdala to ventromedial prefrontal cortex connectivity alone. Their regression analyses indicated that decreased connectivity was related to better treatment outcome, suggesting a restoring effect of CBT. Reggente et al.21 included network connectivity, baseline symptom severity, and medication in their prediction analyses, yielding 67% balanced accuracy scores based on default-mode network connectivity. Corroborating the predictive value of resting-state fMRI, Kwa"
+  },
+  {
+    "doc_id": "pmc13452815_c6",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Findings on the predictive value of structural MRI features are similarly inconclusive. Some studies report prefrontal cortex volume and thickness to predict CBT outcome23–25; however, these studies either had very small sample sizes24,25 or did not employ a cross-validation scheme23–25. A recent large-scale study identified prefrontal cortex thickness as a CBT outcome predictor in a pediatric sample but found no evidence for structural MRI features being predictive of treatment outcome in an adult OCD patient sample26."
+  },
+  {
+    "doc_id": "pmc13452815_c7",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A recent meta-analysis by Vieira et al.9 examined research using ML to predict CBT outcome in a range of mental disorders and reports average classification accuracies of 76% for OCD. However, the authors report a clear association between classification accuracy and sample size, with larger studies showing reduced effects. Neuroimaging studies in particular often suffer from small sample sizes, raising concerns about the robustness of reported predictions. This inconsistent landscape of predictors for OCD treatment outcome, particularly the unclear role of neuroimaging data, motivates further comprehensive investigations. The present study aims to systematically evaluate the predictive power of demographic, cl"
+  },
+  {
+    "doc_id": "pmc13452815_c8",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In this study, we aim to assess CBT outcome prediction in OCD using a combination of demographic, clinical, and brain measures. We employ a relatively large dataset with a clinically characterized sample regarding OCD symptomatology and unspecific clinical features (analysis of flanker task fMRI data of a part of this sample was published in22). Methodologically, strict analysis and validation standards were adopted. A standardized ML-pipeline allowed us to compare multiple ML-models to minimize model-related bias. A repeated nested cross-validation scheme was used for parameter selection, and permutation testing was applied to evaluate prediction accuracy significance."
+  },
+  {
+    "doc_id": "pmc13452815_c9",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The dataset comprised a consecutive patient sample collected at the OCD outpatient clinic at Humboldt-Universität zu Berlin. Patients were diagnosed with OCD by trained clinicians based on the German version of the Structured Clinical Interview for DSM-IV27 and had a severity score of ≥ 12 in the Yale-Brown Obsessive-Compulsive Scale (Y-BOCS28). Patients with OCD (further inclusion criteria were: no prominent suicidal ideation, no lifetime substance dependence, no borderline personality disorder, no comorbid psychotic disorders, no history of head trauma or neurological diseases) received CBT within the standard outpatient framework of up to 80 sessions after being screened for participation in the study. The n"
+  },
+  {
+    "doc_id": "pmc13452815_c10",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The study was approved by the ethical review board of the Humboldt-Universität zu Berlin. All data collection adhered to institutional ethical requirements and the 1964 Helsinki Declaration and its amendments. All patients gave written informed consent after receiving verbal and written explanation of the purpose and procedures of the study."
+  },
+  {
+    "doc_id": "pmc13452815_c11",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A participant flow chart is provided in Fig. 1. The initial sample consisted of 142 patients. Seven patients were excluded from the study due to withdrawal from the study and one patient due to neurological anomalies. Another 15 patients were missing treatment outcome information and were therefore excluded from the prediction analysis, leaving 119 patients in the tabular data analysis sample. Out of 119 patients, 72 had a significant treatment response and 60 showed remission. Structural MRI scans were available for 90 patients, with a subsample of 80 patients also obtaining a resting-state fMRI scan. Maximum sample size available per modality was used when conducting the ML analyses."
+  },
+  {
+    "doc_id": "pmc13452815_c12",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Demographic and clinical data",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Demographic and clinical variables spanned 31 features. Clinical scales related to OCD included the six subscales (washing, obsessing, ordering, checking, neutralizing, and hoarding) of the Obsessive-Compulsive Inventory-Revised (OCI-R29), as well as two trait-like motivational dimensions of OCD (harm avoidance and incompleteness), assessed with the Obsessive-Compulsive Trait Core Dimensions Questionnaire (OCTCDQ30), and the age at first OCD diagnosis. Baseline measures of OCD severity (Y-BOCS subscale sum scores for compulsions and obsessions) were also included. Clinical scales not directly related to OCD included severity of depressive symptoms, trait anxiety, dimensional scores of personality disorders (SCI"
+  },
+  {
+    "doc_id": "pmc13452815_c13",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Demographic and clinical data",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The number of CBT sessions received was not included as a predictor, as it is unavailable at the pre-treatment decision point targeted by the model. Including a post-treatment variable would constitute temporal data leakage and compromise the prospective utility of the pipeline. As a supplementary analysis, session count was used as the sole predictor and as an additional predictor alongside all clinical features to confirm that treatment duration does not carry unique predictive variance beyond pre-treatment characteristics (balanced accuracy: 50%–55% as sole predictor for response and 47%−48% when combined with the full clinical feature set; 48%–53% as sole predictor for remission and 64%−66% when combined wi"
+  },
+  {
+    "doc_id": "pmc13452815_c14",
+    "source": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD — Demographic and clinical data",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Twenty-six patients discontinued CBT before completing the planned treatment protocol. To maximize the available sample size, treatment outcome for these patients was determined using a last-observation-carried-forward approach based on their final available Y-BOCS assessment. Early discontinuation was not assumed to be equivalent to treatment failure, as 8 of these patients met the response criterion and 6 met the remission criterion. Furthermore, the number of completed treatment sessions varied substantially within this subgroup (mean = 29 sessions) and was comparable between responders and non-responders as well as between remitters and non-remitters. These patterns indicate that their clinical categorizati"
   }
 ]

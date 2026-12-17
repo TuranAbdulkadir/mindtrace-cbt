@@ -119,6 +119,54 @@ PMC_PAPERS = [
         "pmcid": "12855471",
         "citation": "PMC12855471 · Rumination Change Following CBT in Major Depression",
     },
+    {
+        "pmcid": "13838702",
+        "citation": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD",
+    },
+    {
+        "pmcid": "13675997",
+        "citation": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder",
+    },
+    {
+        "pmcid": "13614472",
+        "citation": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT)",
+    },
+    {
+        "pmcid": "13752607",
+        "citation": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories",
+    },
+    {
+        "pmcid": "13837983",
+        "citation": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders",
+    },
+    {
+        "pmcid": "13690714",
+        "citation": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning",
+    },
+    {
+        "pmcid": "13384990",
+        "citation": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis",
+    },
+    {
+        "pmcid": "13788198",
+        "citation": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder",
+    },
+    {
+        "pmcid": "13446235",
+        "citation": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E)",
+    },
+    {
+        "pmcid": "12227033",
+        "citation": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis",
+    },
+    {
+        "pmcid": "13670996",
+        "citation": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT",
+    },
+    {
+        "pmcid": "13452815",
+        "citation": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD",
+    },
 ]
 
 CORE_CLINICAL_CARDS = [
@@ -483,6 +531,119 @@ CORE_CLINICAL_CARDS = [
             "(2) Wegner's ironic process theory shows deliberate thought suppression/refutation increases rebound; "
             "(3) Rachman's Thought-Action Fusion (TAF) and Salkovskis's inflated responsibility turn logical reassurance into an endless demand for 100% certainty. "
             "First-line OCD treatment therefore prioritizes Exposure and Response Prevention (ERP) and Wells's metacognitive/detached mindfulness—targeting beliefs about thoughts and intolerance of uncertainty rather than debating thought content."
+        ),
+    },
+    {
+        "doc_id": "resick-schnicke-cpt-ptsd",
+        "source": "Resick & Schnicke (1992, 1993) · Cognitive Processing Therapy (CPT / BİT) for PTSD",
+        "technique": "Assimilation vs. Over-Accommodation vs. Accommodation; Manufactured vs. Natural Emotions",
+        "distortions": ["PERSONALIZATION", "OVERGENERALIZATION", "ALL_OR_NOTHING"],
+        "text": (
+            "Resick & Schnicke (1992, 1993) (adapting Piaget to PTSD, distinct from Janoff-Bulman 1992 Shattered Assumptions) define three trauma-belief pathways (stuck points): "
+            "(1) Assimilation: altering the meaning of the trauma to fit prior just-world/control beliefs ('It was my fault, I should have prevented it'), preserving an illusion of control rather than facing helplessness; "
+            "(2) Over-accommodation: sweeping, rigid shifts across schemas ('Nowhere is safe, no one can be trusted') across 5 themes (Safety, Trust, Power/Control, Esteem, Intimacy); "
+            "(3) Balanced Accommodation: updating beliefs flexibly with specific reality ('Bad unpredictable things happen and I could not control that event, yet not every person or place is dangerous'). "
+            "CPT targets assimilation stuck points FIRST because self-blame generates secondary/manufactured emotions (guilt, shame) that block experiencing and extinguishing primary natural trauma emotions (grief, sadness, fear, justified anger)."
+        ),
+    },
+    {
+        "doc_id": "clark-1986-panic-interoceptive",
+        "source": "Clark (1986) & Barlow · Cognitive Model of Panic Disorder & Interoceptive Conditioning",
+        "technique": "Catastrophic Misinterpretation of Benign Somatic Cues & Interoceptive Exposure",
+        "distortions": ["CATASTROPHIZING", "EMOTIONAL_REASONING"],
+        "text": (
+            "In Clark (1986), panic attacks escalate via catastrophic misinterpretation of normal bodily sensations (palpitations -> 'I am having a heart attack', dizziness -> 'I will faint/lose control'). "
+            "Hypervigilance and safety behaviors (checking pulse, sitting near exits) block disconfirmation. Treatment uses interoceptive exposure (spinning, straw breathing, hyperventilation) paired with dropping safety props to extinguish conditioned fear of internal cues."
+        ),
+    },
+    {
+        "doc_id": "foa-emotional-processing-vs-emdr",
+        "source": "Foa & Kozak (1986) Emotional Processing Theory vs. Prolonged Exposure (PE) & Shapiro EMDR",
+        "technique": "Fear Structure Activation, Habituation vs. Dual-Attention Memory Reconsolidation",
+        "distortions": ["CATASTROPHIZING"],
+        "text": (
+            "Foa & Kozak (1986) propose pathological fear structures link stimulus, response, and threat meaning; Prolonged Exposure (PE) activates the structure via imaginal/in-vivo exposure to integrate corrective safety information. "
+            "Shapiro's EMDR pairs trauma memory recall with bilateral stimulation (dual attention) to facilitate adaptive information processing and memory reconsolidation."
+        ),
+    },
+    {
+        "doc_id": "linehan-dbt-biosocial-model",
+        "source": "Linehan (1993) · Dialectical Behavior Therapy (DBT) Biosocial Model",
+        "technique": "Emotional Vulnerability x Invalidating Environment -> Validation + Change Skills",
+        "distortions": ["EMOTIONAL_REASONING", "ALL_OR_NOTHING"],
+        "text": (
+            "Linehan's biosocial model posits pervasive emotion dysregulation arises from a transaction between biological emotional vulnerability (high sensitivity, intense reactivity, slow return to baseline) and a chronic invalidating environment. "
+            "DBT balances radical acceptance/validation with 4 skill modules: Core Mindfulness, Distress Tolerance (TIPP, STOP), Emotion Regulation (Opposite Action, ABC PLEASE), and Interpersonal Effectiveness (DEAR MAN)."
+        ),
+    },
+    {
+        "doc_id": "hayes-act-hexaflex-model",
+        "source": "Hayes, Luoma, Bond, Masuda & Lillis (2006) · ACT Psychological Flexibility (Hexaflex)",
+        "technique": "Experiential Avoidance & Cognitive Fusion vs. 6 Core Hexaflex Processes",
+        "distortions": ["EMOTIONAL_REASONING", "CATASTROPHIZING"],
+        "text": (
+            "Acceptance & Commitment Therapy (ACT) targets psychological inflexibility driven by experiential avoidance and cognitive fusion (treating thoughts as literal truths). "
+            "Rather than disputing thought truth/content, ACT builds psychological flexibility via 6 processes: Acceptance, Cognitive Defusion, Present-Moment Contact, Self-as-Context (observing self), Values, and Committed Action."
+        ),
+    },
+    {
+        "doc_id": "young-schema-therapy-modes",
+        "source": "Young, Klosko & Weishaar (2003) · Schema Therapy (EMS, Coping Styles & Modes)",
+        "technique": "Early Maladaptive Schemas, Overcompensation/Avoidance/Surrender & Limited Reparenting",
+        "distortions": ["LABELING", "OVERGENERALIZATION", "PERSONALIZATION"],
+        "text": (
+            "Young's Schema Therapy addresses chronic characterological patterns when standard CBT stalls. Early Maladaptive Schemas (EMS; e.g., Abandonment, Defectiveness/Shame, Unrelenting Standards) are maintained via 3 coping styles: Surrender, Avoidance, or Overcompensation. "
+            "Mode work maps active states (Vulnerable Child, Punitive/Demanding Critic, Detached Protector, Healthy Adult) using limited reparenting, imagery rescripting, and chairwork."
+        ),
+    },
+    {
+        "doc_id": "fonagy-mbt-vaillant-defenses",
+        "source": "Fonagy & Bateman (MBT) + Vaillant Defense Hierarchy · Psychodynamic & Mentalization",
+        "technique": "Reflective Functioning, Psychic Equivalence & Mature vs. Immature Defenses",
+        "distortions": ["MIND_READING", "PERSONALIZATION"],
+        "text": (
+            "Mentalization-Based Treatment (MBT) strengthens reflective functioning—the capacity to understand behavior in terms of underlying mental states—especially when attachment stress triggers pre-mentalizing modes (psychic equivalence, teleological, pretend mode). "
+            "Vaillant's hierarchy distinguishes psychotic/immature defenses (splitting, projection, projective identification, acting out), neurotic defenses (repression, rationalization, intellectualization, reaction formation), and mature defenses (sublimation, humor, anticipation, suppression)."
+        ),
+    },
+    {
+        "doc_id": "wells-metacognitive-therapy-sref",
+        "source": "Wells (2009) · Metacognitive Therapy (MCT) & S-REF Model",
+        "technique": "Cognitive Attentional Syndrome (CAS), Metacognitive Beliefs & Detached Mindfulness",
+        "distortions": ["OVERGENERALIZATION", "CATASTROPHIZING"],
+        "text": (
+            "In Wells's Self-Regulatory Executive Function (S-REF) model, psychopathology is maintained not by thought content itself but by the Cognitive Attentional Syndrome (CAS): perseverative worry/rumination, threat monitoring, and unhelpful control strategies, driven by positive ('worry prepares me') and negative ('my worry is uncontrollable') metacognitive beliefs. "
+            "MCT uses Detached Mindfulness and Attention Training Technique (ATT) rather than content-level disputation."
+        ),
+    },
+    {
+        "doc_id": "martell-ba-trap-trac",
+        "source": "Martell, Addis & Jacobson · Behavioral Activation (BA) Functional Analysis",
+        "technique": "TRAP (Avoidance Loop) vs. TRAC (Alternative Coping) & Outside-In Change",
+        "distortions": ["LOW_MOTIVATION", "BEHAVIORAL_ACTIVATION"],
+        "text": (
+            "Behavioral Activation views depressive inertia through functional context rather than purely internal deficits: a Trigger evokes depressed Response, leading to Avoidance Pattern (TRAP) that provides short-term relief but removes positive environmental reinforcement. "
+            "BA breaks TRAP using TRAC (Trigger -> Response -> Alternative Coping) via scheduled value-aligned activity—acting from the outside-in without waiting for mood/motivation first."
+        ),
+    },
+    {
+        "doc_id": "klerman-ipt-fairburn-cbte",
+        "source": "Klerman & Weissman (IPT) + Fairburn (CBT-E) · Interpersonal & Eating Disorder Models",
+        "technique": "4 IPT Problem Domains & Transdiagnostic Eating Disorder Maintenance Cycle",
+        "distortions": ["ALL_OR_NOTHING", "SHOULD_STATEMENTS"],
+        "text": (
+            "Interpersonal Psychotherapy (IPT) treats depression by resolving current relational triggers across 4 domains: Grief, Role Disputes, Role Transitions, and Interpersonal Deficits. "
+            "Fairburn's CBT-E for eating disorders targets the core transdiagnostic maintaining mechanism: over-evaluation of shape, weight, and their control, which drives rigid dietary restraint and triggers rebound binge/compensatory cycles."
+        ),
+    },
+    {
+        "doc_id": "neurobiology-amygdala-pfc-hpa",
+        "source": "Psychotherapy Neuroscience · Amygdala-PFC Top-Down Regulation & HPA Axis",
+        "technique": "Bottom-Up Threat Reactivity vs. vmPFC Extinction & dlPFC Cognitive Reappraisal",
+        "distortions": ["HIGH_DISTRESS_REGULATION", "PANIC"],
+        "text": (
+            "Chronic stress dysregulates the HPA axis (CRH -> ACTH -> cortisol) and heightens amygdala threat reactivity while impairing prefrontal top-down control. "
+            "Cognitive reappraisal recruits dorsolateral prefrontal cortex (dlPFC) to dampen amygdala arousal, whereas exposure extinction depends on ventromedial prefrontal cortex (vmPFC) and hippocampal context-gating of amygdala output."
         ),
     },
 ]

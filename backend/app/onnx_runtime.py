@@ -88,6 +88,21 @@ TR_EN_CLINICAL_GLOSSARY: dict[str, tuple[str, ...]] = {
     "okb": ("ocd", "obsessive", "intrusive", "erp", "salkovskis", "rachman", "wegner"),
     "intruzif": ("intrusive", "ocd", "compulsion", "taf", "erp"),
     "kompulsiyon": ("compulsion", "neutralization", "erp", "ocd"),
+    "tssb": ("ptsd", "trauma", "cpt", "resick", "prolonged exposure", "emdr"),
+    "travma": ("trauma", "ptsd", "cpt", "resick", "pe", "emdr"),
+    "bit": ("cpt", "cognitive processing therapy", "resick", "assimilation", "accommodation"),
+    "bilissel isleme": ("cognitive processing therapy", "resick", "assimilation", "accommodation"),
+    "ozumseme": ("assimilation", "resick", "stuck points", "manufactured"),
+    "uyumsama": ("accommodation", "over-accommodation", "resick"),
+    "dogal duygu": ("natural", "manufactured", "resick", "cpt"),
+    "panik": ("panic", "clark", "interoceptive", "catastrophic"),
+    "interoseptif": ("interoceptive", "panic", "clark"),
+    "ustbilis": ("metacognitive", "wells", "s-ref", "cas", "detached mindfulness"),
+    "yeme bozuklugu": ("eating disorders", "fairburn", "cbt-e"),
+    "kisilerarasi": ("interpersonal", "ipt", "klerman"),
+    "zihinsellestirme": ("mentalization", "mbt", "fonagy", "reflective functioning"),
+    "amigdala": ("amygdala", "pfc", "hpa", "reappraisal"),
+    "kortizol": ("cortisol", "hpa", "amygdala"),
 }
 
 
@@ -448,7 +463,20 @@ class Phase2Runtime:
                 if top_key in tags:
                     ranked_sims[i] += 0.18
 
-        top_indices = np.argsort(ranked_sims)[::-1][:4]
+        # Enforce per-source diversity (max 2 chunks per paper/source) so 1 paper never hogs all 4 slots
+        ranked_order = np.argsort(ranked_sims)[::-1]
+        top_indices: list[int] = []
+        source_counts: dict[str, int] = {}
+        for idx in ranked_order:
+            doc = self._kb[int(idx)]
+            src_key = doc.get("source", "").split("·")[0].strip()
+            if source_counts.get(src_key, 0) >= 2:
+                continue
+            top_indices.append(int(idx))
+            source_counts[src_key] = source_counts.get(src_key, 0) + 1
+            if len(top_indices) >= 4:
+                break
+
         citations: list[ProtocolCard] = []
         for idx in top_indices:
             doc = self._kb[int(idx)]
