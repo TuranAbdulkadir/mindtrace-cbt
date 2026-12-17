@@ -426,9 +426,12 @@ export default function MindTracePage() {
     setInputText("");
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: "user", text: msg }]);
 
+    const chatAbort = new AbortController();
+    const chatTimeout = setTimeout(() => chatAbort.abort(), 30000);
     try {
       const res = await fetch(`${getApiBase()}/chat`, {
         method: "POST",
+        signal: chatAbort.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: msg,
@@ -475,6 +478,7 @@ export default function MindTracePage() {
         },
       ]);
     } finally {
+      clearTimeout(chatTimeout);
       setIsSending(false);
     }
   };

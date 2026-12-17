@@ -308,6 +308,7 @@ class Phase2Runtime:
         )
 
         expanded_q = expand_bilingual_query(text)
+        used_openai_dense = False
 
         if self.cloud_lite:
             crisis_prob = 0.0
@@ -355,6 +356,7 @@ class Phase2Runtime:
             q_cloud = self._embed_openai_query(expanded_q)
             if q_cloud is not None and self._kb_openai_vecs is not None:
                 raw_sims = np.dot(self._kb_openai_vecs, q_cloud)
+                used_openai_dense = True
             else:
                 raw_sims = np.zeros(len(self._kb), dtype=np.float32)
         else:
@@ -432,6 +434,7 @@ class Phase2Runtime:
             mistreatment=mistreatment,
             top_distortion_tag=top_dist_tag,
             top_k=3,
+            is_openai_dense=used_openai_dense,
         )
         citations = hybrid_res.citations
         best_card = citations[0] if citations else None

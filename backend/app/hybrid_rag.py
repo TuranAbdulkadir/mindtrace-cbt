@@ -65,6 +65,10 @@ CLINICAL_TR_EN_EXPANSIONS: dict[str, str] = {
     "savunma mekanizma": "defense mechanisms hierarchy vaillant psychodynamic",
     "oz sefkat": "self compassion neff common humanity",
     "farkindalik": "mindfulness mbct",
+    "davranissal aktivasyon": "behavioral activation martell trap trac avoidance positive reinforcement",
+    "trap-trac": "trap trac behavioral activation martell avoidance coping",
+    "trap–trac": "trap trac behavioral activation martell avoidance coping",
+    "kacinma dongusu": "avoidance cycle trap trac behavioral activation",
     "kabul ve kararlilik": "acceptance and commitment therapy act cognitive defusion",
     "diyalektik davranis": "dialectical behavior therapy dbt distress tolerance",
     "kisilerarasi psikoterapi": "interpersonal psychotherapy ipt klerman weissman",
@@ -182,6 +186,7 @@ def retrieve_hybrid(
     mistreatment: bool,
     top_distortion_tag: str | None,
     top_k: int = 3,
+    is_openai_dense: bool = False,
 ) -> HybridRetrievalResult:
     """Fuse dense cosine + BM25 + metadata reranker and enforce hard abstention threshold."""
     bm25_norm = bm25_index.score_normalized(expanded_query)
@@ -232,10 +237,16 @@ def retrieve_hybrid(
 
     ranked_order = np.argsort(hybrid_scores)[::-1]
 
-    # Hard relevance threshold (dense-dominant so broad single-word BM25 matches cannot trigger false PASS)
-    HYBRID_MIN = 0.38 if strategy == ClinicalStrategy.LITERATURE_QA else 0.32
-    DENSE_MIN = 0.35 if strategy == ClinicalStrategy.LITERATURE_QA else 0.26
-    BM25_MIN = 0.42 if strategy == ClinicalStrategy.LITERATURE_QA else 0.32
+    # Two-tier hard relevance threshold for LITERATURE_QA (OpenAI dense: top1 >= 0.55, supporting >= 0.45)
+    if strategy == ClinicalStrategy.LITERATURE_QA:
+        top1_dense_min = 0.55 if is_openai_dense else 0.35
+        support_dense_min = 0.45 if is_openai_dense else 0.30
+        hybrid_min = 0.45 if is_openai_dense else 0.38
+    else:
+        top1_dense_min = 0.26
+        support_dense_min = 0.26
+        hybrid_min = 0.32
+
     selected: list[int] = []
     pmc_counts: dict[str, int] = {}
 
@@ -243,13 +254,11 @@ def retrieve_hybrid(
         i = int(idx)
         h = float(hybrid_scores[i])
         d = float(dense_sims[i])
-        b = float(bm25_norm[i])
         doc = kb_docs[i]
         is_mistreatment_card = mistreatment and "EXTERNAL_MISTREATMENT" in doc.get("distortions", [])
         if not is_mistreatment_card:
-            if h < HYBRID_MIN:
-                continue
-            if d < DENSE_MIN and b < BM25_MIN:
+            req_dense = top1_dense_min if len(selected) == 0 else support_dense_min
+            if d < req_dense or h < hybrid_min:
                 continue
         pmcid = doc.get("pmcid", doc.get("doc_id", ""))
         if doc.get("source_type", "").startswith("pmc") and pmc_counts.get(pmcid, 0) >= 2:

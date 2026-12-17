@@ -386,24 +386,24 @@ CORE_CLINICAL_CARDS = [
     _make_card(
         card_id="salkovskis-rachman-wegner-ocd-intrusive",
         theory_name="Cognitive-Behavioral & Metacognitive Mechanisms of OCD Intrusive Thoughts",
-        primary_authors_year="Salkovskis (1985), Rachman (1993), Wegner (1987) / Foa & Kozak (1986) ERP",
+        primary_authors_year="Salkovskis (1985), Rachman (1993), Shafran et al. (1996), Wegner (1987, 1994) / Foa & Kozak (1986) ERP",
         target_disorders=["Obsessive-Compulsive Disorder (OKB / OCD)"],
         first_line_protocol="Exposure and Response Prevention (ERP / Maruz Bırakma ve Tepki Önleme)",
         keywords_tr=[
             "okb", "obsesif kompulsif", "intruzif düşünce", "içerik odaklı", "geri tepme",
             "zihinsel kompulsiyon", "nötralizasyon", "güvence arayışı", "düşünce eylem kaynaşması",
-            "abartılmış sorumluluk", "düşünce bastırma", "ironik süreç", "erp"
+            "abartılmış sorumluluk", "düşünce bastırma", "ironik süreç", "erp", "shafran"
         ],
         keywords_en=[
             "ocd", "intrusive thoughts", "content-focused restructuring", "backfire", "mental compulsion",
-            "neutralizing", "reassurance seeking", "thought-action fusion", "inflated responsibility",
-            "thought suppression", "ironic process", "erp", "exposure and response prevention"
+            "neutralizing", "reassurance seeking", "thought-action fusion", "shafran 1996", "inflated responsibility",
+            "thought suppression", "ironic process", "wegner 1994", "erp", "exposure and response prevention"
         ],
         core_mechanisms=(
             "Unwanted intrusive thoughts occur in nearly everyone, but in OCD each theorist explains a distinct maintenance mechanism: "
             "(1) Salkovskis (1985) — Inflated Responsibility: appraising the intrusion as meaning one is personally responsible for preventing harm; "
-            "(2) Rachman (1993) — Thought-Action Fusion (TAF): equating thinking an unacceptable act with morally committing it or making it more likely; "
-            "(3) Wegner (1987) — Ironic Process Theory: deliberate thought suppression activates an ironic monitoring loop that increases intrusion frequency; "
+            "(2) Rachman (1993) & Shafran, Thordarson & Rachman (1996) — Thought-Action Fusion (TAF): Rachman (1993) introduced TAF, and Shafran et al. (1996) operationalized it into Moral TAF (thinking an act is morally equivalent to doing it) and Likelihood TAF (thinking it increases real-world probability); "
+            "(3) Wegner et al. (1987) & Wegner (1994) — Thought Suppression & Ironic Process Theory: Wegner et al. (1987) demonstrated the white-bear rebound effect, and Wegner (1994) formalized how conscious suppression recruits an automatic ironic monitoring process that increases intrusion frequency; "
             "(4) Foa & Kozak (1986) — ERP: Exposure and Response Prevention targets threat appraisals and intolerance of uncertainty without neutralizing. "
             "Content-focused restructuring ('proving with logic that the thought is false') backfires because logical debate becomes a covert mental compulsion / reassurance ritual."
         ),
@@ -535,6 +535,34 @@ CORE_CLINICAL_CARDS = [
             "Misattributing CPT's Assimilation / Over-Accommodation / Accommodation terms to Janoff-Bulman (1992) simply because both were published in 1992."
         ),
         distortions=["CATASTROPHIZING", "OVERGENERALIZATION"],
+    ),
+    _make_card(
+        card_id="martell-behavioral-activation-trap-trac",
+        theory_name="Behavioral Activation (BA): TRAP–TRAC Functional Analysis of Avoidance",
+        primary_authors_year="Martell, Addis & Jacobson (2001) / Martell, Dimidjian & Herman-Dunn (unverified exact second manual year; see PMC12227033)",
+        target_disorders=["Major Depressive Disorder", "Behavioral Avoidance", "Anhedonia"],
+        first_line_protocol="Behavioral Activation (Davranışsal Aktivasyon — TRAP / TRAC)",
+        keywords_tr=[
+            "davranışsal aktivasyon", "martell", "trap", "trac", "kaçınma döngüsü",
+            "tetikleyici", "alternatif başa çıkma", "düşünce kaydı farkı"
+        ],
+        keywords_en=[
+            "behavioral activation", "martell", "trap", "trac", "trigger response avoidance pattern",
+            "alternative coping", "avoidance cycle", "thought record difference"
+        ],
+        core_mechanisms=(
+            "Behavioral Activation targets the functional context of avoidance rather than disputing internal thought content. "
+            "TRAP maps the depressive cycle: Trigger (tetikleyici) -> Response (emotional distress) -> Avoidance Pattern (short-term relief via withdrawal that reduces positive reinforcement and worsens depression). "
+            "TRAC shifts to Trigger -> Response -> Alternative Coping (value-consistent engagement that breaks the avoidance loop and restores contact with natural environmental reinforcers)."
+        ),
+        distinct_from=(
+            "Distinct from Beck's Thought Record / Cognitive Restructuring, which evaluates and modifies the verbal validity of automatic thoughts; "
+            "TRAP–TRAC performs functional behavioral analysis (outside-in action before mood/thought shift) without requiring cognitive debate."
+        ),
+        common_misconceptions=(
+            "Reducing Behavioral Activation to generic 'pleasant activity scheduling' instead of functional analysis of avoidance loops via TRAP–TRAC."
+        ),
+        distortions=["LOW_MOTIVATION", "BEHAVIORAL_ACTIVATION"],
     ),
     _make_card(
         card_id="who-pm-plus-stress",
