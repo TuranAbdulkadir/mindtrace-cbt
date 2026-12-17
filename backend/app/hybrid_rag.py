@@ -77,7 +77,8 @@ _STOPWORDS = {
     "theory", "model", "therapy", "disorder", "disorders", "clinical", "psychology",
     "bir", "ve", "ile", "icin", "neden", "nasil", "nedir", "gibi", "daha", "olan", "olarak",
     "bu", "su", "o", "da", "de", "mi", "mu", "ne", "ya", "veya", "ama", "fakat", "ancak",
-    "kuram", "kurami", "modeli", "terapi", "terapisi", "psikoloji", "psikolojide", "klinik",
+    "kuram", "kurami", "modeli", "terapi", "terapisi", "terapisinde", "psikoloji", "psikolojide", "klinik",
+    "travma", "travma sonrasi", "trauma", "ptsd", "tssb", "kaygi", "anksiyete", "anxiety",
 }
 
 
@@ -196,20 +197,20 @@ def retrieve_hybrid(
         source_type = doc.get("source_type", "pmc_study")
         tags = doc.get("distortions", [])
 
-        # Lightweight metadata/keyword reranker
+        # Lightweight metadata/keyword reranker (favor multi-word mechanism terms over broad 1-word tags)
         rerank = 0.0
         kw_list = [fold_tr(k) for k in (doc.get("keywords_tr", []) + doc.get("keywords_en", []))]
-        phrase_hits = sum(1 for kw in kw_list if kw and kw in folded_exp)
-        if phrase_hits:
-            rerank += min(0.75, 0.25 * phrase_hits)
+        specific_hits = sum(1 for kw in kw_list if kw and len(kw) >= 6 and kw in folded_exp)
+        if specific_hits:
+            rerank += min(0.65, 0.22 * specific_hits)
 
-        theory_tokens = set(tokenize_clinical(doc.get("theory_name", "") + " " + " ".join(doc.get("target_disorders", []))))
+        theory_tokens = set(tokenize_clinical(doc.get("theory_name", "")))
         if theory_tokens and q_tokens:
             overlap = len(theory_tokens & q_tokens) / max(1, min(len(theory_tokens), 6))
             rerank += min(0.35, 0.35 * overlap)
 
-        if source_type in ("card", "pmc_review") and (dense >= 0.28 or sparse >= 0.25):
-            rerank += 0.12
+        if source_type == "pmc_review" and dense >= 0.35:
+            rerank += 0.06
 
         if strategy != ClinicalStrategy.LITERATURE_QA:
             if mistreatment and "EXTERNAL_MISTREATMENT" in tags:
@@ -227,14 +228,14 @@ def retrieve_hybrid(
 
         rerank = min(1.0, rerank)
         rerank_scores[i] = rerank
-        hybrid_scores[i] = 0.58 * dense + 0.30 * sparse + 0.12 * rerank
+        hybrid_scores[i] = 0.72 * dense + 0.18 * sparse + 0.10 * rerank
 
     ranked_order = np.argsort(hybrid_scores)[::-1]
 
-    # Hard relevance threshold
-    HYBRID_MIN = 0.40 if strategy == ClinicalStrategy.LITERATURE_QA else 0.34
-    DENSE_MIN = 0.34 if strategy == ClinicalStrategy.LITERATURE_QA else 0.27
-    BM25_MIN = 0.40 if strategy == ClinicalStrategy.LITERATURE_QA else 0.32
+    # Hard relevance threshold (dense-dominant so broad single-word BM25 matches cannot trigger false PASS)
+    HYBRID_MIN = 0.38 if strategy == ClinicalStrategy.LITERATURE_QA else 0.32
+    DENSE_MIN = 0.35 if strategy == ClinicalStrategy.LITERATURE_QA else 0.26
+    BM25_MIN = 0.42 if strategy == ClinicalStrategy.LITERATURE_QA else 0.32
     selected: list[int] = []
     pmc_counts: dict[str, int] = {}
 
@@ -243,11 +244,13 @@ def retrieve_hybrid(
         h = float(hybrid_scores[i])
         d = float(dense_sims[i])
         b = float(bm25_norm[i])
-        if h < HYBRID_MIN:
-            continue
-        if d < DENSE_MIN and b < BM25_MIN:
-            continue
         doc = kb_docs[i]
+        is_mistreatment_card = mistreatment and "EXTERNAL_MISTREATMENT" in doc.get("distortions", [])
+        if not is_mistreatment_card:
+            if h < HYBRID_MIN:
+                continue
+            if d < DENSE_MIN and b < BM25_MIN:
+                continue
         pmcid = doc.get("pmcid", doc.get("doc_id", ""))
         if doc.get("source_type", "").startswith("pmc") and pmc_counts.get(pmcid, 0) >= 2:
             continue

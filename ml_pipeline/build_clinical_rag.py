@@ -400,10 +400,12 @@ CORE_CLINICAL_CARDS = [
             "thought suppression", "ironic process", "erp", "exposure and response prevention"
         ],
         core_mechanisms=(
-            "Unwanted intrusive thoughts occur in nearly everyone, but in OCD they are misappraised via Inflated Responsibility (Salkovskis) and Thought-Action Fusion / TAF (Rachman: thinking an act is morally equivalent to or increases the likelihood of doing it). "
-            "Applying classic content-focused restructuring ('proving with logic that the thought is false') backfires because: (1) logical debate/evidence-checking itself becomes a covert mental compulsion / neutralizing ritual or reassurance-seeking that negatively reinforces obsessional doubt; "
-            "(2) trying to suppress or disprove the thought triggers Wegner's ironic monitoring process, increasing intrusion frequency; and (3) obsessions resist certainty, so demanding logical proof fuels intolerance of uncertainty. "
-            "First-line ERP targets appraisals about having thoughts and tolerating uncertainty without neutralizing."
+            "Unwanted intrusive thoughts occur in nearly everyone, but in OCD each theorist explains a distinct maintenance mechanism: "
+            "(1) Salkovskis (1985) — Inflated Responsibility: appraising the intrusion as meaning one is personally responsible for preventing harm; "
+            "(2) Rachman (1993) — Thought-Action Fusion (TAF): equating thinking an unacceptable act with morally committing it or making it more likely; "
+            "(3) Wegner (1987) — Ironic Process Theory: deliberate thought suppression activates an ironic monitoring loop that increases intrusion frequency; "
+            "(4) Foa & Kozak (1986) — ERP: Exposure and Response Prevention targets threat appraisals and intolerance of uncertainty without neutralizing. "
+            "Content-focused restructuring ('proving with logic that the thought is false') backfires because logical debate becomes a covert mental compulsion / reassurance ritual."
         ),
         distinct_from=(
             "Distinct from depressive rumination / Beck (1979) Cognitive Triad ('I am a failure'): OCD intrusions are ego-dystonic and maintained by neutralizing, reassurance, and TAF—NOT depressive self-world-future schemas."
@@ -504,13 +506,14 @@ CORE_CLINICAL_CARDS = [
             "(1) Assimilation: altering the meaning of the trauma to fit prior just-world/control beliefs ('It was my fault; if I had acted differently I could have prevented it'), preserving an illusion of control rather than minimizing the event; "
             "(2) Over-Accommodation: altering schemas excessively into extreme, overgeneralized rules across safety, trust, power/control, esteem, and intimacy ('Nowhere is safe; nobody can ever be trusted'); "
             "(3) Balanced Accommodation: modifying beliefs realistically to integrate the trauma ('Bad things can happen even when I cannot control them, though not every person or place is dangerous'). "
-            "CPT targets Assimilation beliefs FIRST because assimilated self-blame generates 'manufactured' (secondary) emotions—such as unwarranted guilt and shame—that block access to 'natural' (primary) trauma emotions (grief/sadness, peri-traumatic fear, justified anger) which need to be felt so they can naturally extinguish, clearing the path to work on over-accommodation."
+            "CPT targets Assimilation beliefs FIRST because assimilated self-blame generates 'manufactured' (secondary) emotions—in Turkish: "
+            "'üretilmiş / yapay duygular' (NEVER translate as 'üretken duygular', which means productive)—such as unwarranted guilt and shame that block access to 'natural' (primary) trauma emotions (grief/sadness, peri-traumatic fear, justified anger) which need to be felt so they can naturally extinguish, clearing the path to work on over-accommodation."
         ),
         distinct_from=(
-            "Strictly distinct from Ronnie Janoff-Bulman (1992) Shattered Assumptions Theory (benevolence, meaningfulness, self-worth), which addresses shattered worldviews broadly rather than CPT's Assimilation vs. Over-Accommodation vs. Accommodation triad and Manufactured vs. Natural emotion processing."
+            "Strictly distinct from Ronnie Janoff-Bulman (1992) Shattered Assumptions Theory (benevolence, meaningfulness, self-worth), which addresses shattered worldviews broadly rather than CPT's Assimilation vs. Over-Accommodation vs. Accommodation triad and Manufactured ('üretilmiş') vs. Natural emotion processing."
         ),
         common_misconceptions=(
-            "Attributing CPT's Assimilation/Over-Accommodation/Accommodation framework to Janoff-Bulman (1992), or defining assimilation as 'minimizing the event' while omitting manufactured vs. natural emotions."
+            "Attributing CPT's Assimilation/Over-Accommodation/Accommodation framework to Janoff-Bulman (1992), defining assimilation as 'minimizing the event', or mistranslating manufactured emotions as 'üretken duygular' instead of 'üretilmiş duygular'."
         ),
         distortions=["PERSONALIZATION", "OVERGENERALIZATION", "BLAME"],
     ),
