@@ -470,6 +470,19 @@ CORE_CLINICAL_CARDS = [
             "Note the strict distinction: the general Cognitive Model links Thought-Emotion-Behavior; Beck's Cognitive Triad specifically denotes negative self-world-future schemas."
         ),
     },
+    {
+        "doc_id": "ocd-intrusive-thoughts-erp-metacognitive",
+        "source": "Salkovskis (1985/1999), Rachman (1997), Wegner (1987) & Foa (ERP) · OCD Intrusive Thoughts",
+        "technique": "Why Content Restructuring Backfires -> Mental Compulsion, TAF, Ironic Suppression & ERP",
+        "distortions": ["CLINICAL_EVIDENCE"],
+        "text": (
+            "In OCD, debating the content of ego-dystonic intrusive thoughts via logical evidence/reassurance often backfires because: "
+            "(1) arguing with or disproving the thought itself functions as a covert mental compulsion / neutralization ritual that negatively reinforces obsession frequency; "
+            "(2) Wegner's ironic process theory shows deliberate thought suppression/refutation increases rebound; "
+            "(3) Rachman's Thought-Action Fusion (TAF) and Salkovskis's inflated responsibility turn logical reassurance into an endless demand for 100% certainty. "
+            "First-line OCD treatment therefore prioritizes Exposure and Response Prevention (ERP) and Wells's metacognitive/detached mindfulness—targeting beliefs about thoughts and intolerance of uncertainty rather than debating thought content."
+        ),
+    },
 ]
 
 

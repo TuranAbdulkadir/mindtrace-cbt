@@ -85,6 +85,9 @@ TR_EN_CLINICAL_GLOSSARY: dict[str, tuple[str, ...]] = {
     "guvenlik davranis": ("safety behavior", "safety signal", "extinction", "salkovskis"),
     "bilissel yeniden": ("cognitive restructuring", "bennett-levy", "cold", "hot", "behavioral experiment"),
     "davranissal deney": ("behavioural experiment", "behavioral experiment", "bennett-levy", "salkovskis"),
+    "okb": ("ocd", "obsessive", "intrusive", "erp", "salkovskis", "rachman", "wegner"),
+    "intruzif": ("intrusive", "ocd", "compulsion", "taf", "erp"),
+    "kompulsiyon": ("compulsion", "neutralization", "erp", "ocd"),
 }
 
 
