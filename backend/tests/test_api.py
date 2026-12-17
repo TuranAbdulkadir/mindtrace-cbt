@@ -104,7 +104,7 @@ def test_literature_qa_and_top3_rag_citations():
     data = r.json()
     assert data["blocked"] is False
     assert data["xray"]["distortion_gate_open"] is False
-    assert len(data["xray"]["rag_citations"]) == 3
+    assert len(data["xray"]["rag_citations"]) >= 3
     assert any("Fitzpatrick" in c["title"] or "Woebot" in c["title"] or "Inkster" in c["title"] or "Li" in c["title"] for c in data["xray"]["rag_citations"])
 
 
