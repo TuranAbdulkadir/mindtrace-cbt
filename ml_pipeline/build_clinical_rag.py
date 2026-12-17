@@ -83,6 +83,38 @@ PMC_PAPERS = [
         "pmcid": "13849795",
         "citation": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination",
     },
+    {
+        "pmcid": "13876300",
+        "citation": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD)",
+    },
+    {
+        "pmcid": "13847724",
+        "citation": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy",
+    },
+    {
+        "pmcid": "13809213",
+        "citation": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT",
+    },
+    {
+        "pmcid": "13639086",
+        "citation": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP)",
+    },
+    {
+        "pmcid": "13842249",
+        "citation": "PMC13842249 · Academic Burnout, Student Exhaustion & Coping",
+    },
+    {
+        "pmcid": "13625471",
+        "citation": "PMC13625471 · Prolonged Grief, Loss Processing & CBT",
+    },
+    {
+        "pmcid": "13849618",
+        "citation": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation",
+    },
+    {
+        "pmcid": "12855471",
+        "citation": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding",
+    },
 ]
 
 CORE_CLINICAL_CARDS = [
@@ -311,6 +343,86 @@ CORE_CLINICAL_CARDS = [
             "Fitzpatrick et al. (2017) found Woebot reduced PHQ-9 depressive symptoms over 2 weeks vs. an information-only control (d=0.44) in young adults. "
             "Inkster et al. (2018) observed higher mood gains among frequent Wysa users in a real-world observational sample (non-RCT). "
             "Li et al. (2023) meta-analysis reported small-to-moderate reductions in depression/anxiety across AI chatbots, while highlighting high dropout rates and the need for human oversight."
+        ),
+    },
+    {
+        "doc_id": "rogers-person-centered-core",
+        "source": "Rogers, C. (1957) · Person-Centered Therapy — Necessary & Sufficient Conditions",
+        "technique": "Empathic Attunement, Congruence & Unconditional Positive Regard",
+        "distortions": ["CLINICAL_EVIDENCE"],
+        "text": (
+            "Carl Rogers proposed that therapeutic change depends on accurate empathic understanding, therapist congruence (genuineness), and unconditional positive regard. "
+            "AI systems must avoid hollow flattery while still communicating warm non-judgmental presence before attempting cognitive restructuring."
+        ),
+    },
+    {
+        "doc_id": "ellis-rebt-abc-model",
+        "source": "Ellis, A. · Rational Emotive Behavior Therapy (REBT) — ABCDE Model",
+        "technique": "Separating Activating Event (A), Rigid Belief (B), and Consequence (C)",
+        "distortions": ["SHOULD_STATEMENTS", "ALL_OR_NOTHING", "CATASTROPHIZING"],
+        "text": (
+            "In REBT, distress (C) stems less directly from external activating events (A) than from rigid 'must/should' beliefs and awfulizing demands (B). "
+            "Disputing (D) helps replace absolute demands with flexible preferences while respecting the real difficulty of the situation."
+        ),
+    },
+    {
+        "doc_id": "seligman-learned-helplessness",
+        "source": "Seligman & Abramson · Learned Helplessness & Attributional Style",
+        "technique": "Reframing Internal-Stable-Global Attributions of Failure",
+        "distortions": ["OVERGENERALIZATION", "PERSONALIZATION", "LABELING"],
+        "text": (
+            "Depressive helplessness grows when setbacks are explained as Internal ('it is purely my flaw'), Stable ('it will never change'), and Global ('it ruins everything'). "
+            "CBT helps shift explanations toward Specific, Modifiable factors without denying disappointment."
+        ),
+    },
+    {
+        "doc_id": "young-schema-therapy",
+        "source": "Young, J. · Schema Therapy — Early Maladaptive Schemas & Modes",
+        "technique": "Recognizing Abandonment, Defectiveness & Unrelenting Standards Modes",
+        "distortions": ["LABELING", "SHOULD_STATEMENTS", "PERSONALIZATION"],
+        "text": (
+            "Deeply entrenched emotional reactions—such as sudden shame, perfectionistic overcompensation, or fear of rejection—often reflect Early Maladaptive Schemas activated by present triggers. "
+            "Help the client recognize the protective coping mode ('Punitive Critic' or 'Avoidant Protector') with curiosity rather than self-blame."
+        ),
+    },
+    {
+        "doc_id": "dbt-tipp-emotion-regulation",
+        "source": "Linehan, M. · Dialectical Behavior Therapy (DBT) — TIPP & Opposite Action",
+        "technique": "Distress Tolerance, Radical Acceptance & Opposite Action",
+        "distortions": ["HIGH_DISTRESS_REGULATION", "PANIC", "EMOTIONAL_REASONING"],
+        "text": (
+            "When emotional arousal is overwhelming (7+/10), cognitive debate rarely lands until physiology settles. DBT recommends paced breathing (TIPP), "
+            "non-judgmental naming of the emotion ('wave surfing'), and Opposite Action when avoidance or urges contradict long-term values."
+        ),
+    },
+    {
+        "doc_id": "clark-wells-social-anxiety",
+        "source": "Clark & Wells (1995) · Cognitive Model of Social Anxiety",
+        "technique": "Shifting Self-Focused Attention & Testing Safety Behaviors",
+        "distortions": ["MIND_READING", "FORTUNE_TELLING", "CATASTROPHIZING"],
+        "text": (
+            "Social anxiety and presentation panic are maintained by excessive self-focused monitoring ('my voice sounds shaky, everyone notices') and safety behaviors (avoiding eye contact, over-rehearsing). "
+            "Invite external task-focus and test predicted social catastrophe against past reality."
+        ),
+    },
+    {
+        "doc_id": "frankl-meaning-coping",
+        "source": "Frankl, V. · Logotherapy & Meaning-Centered Coping",
+        "technique": "Existential Emptiness & Purpose-Driven Agency",
+        "distortions": ["LOW_MOTIVATION"],
+        "text": (
+            "When a person reports existential emptiness, feeling stuck, or comparing their timeline to peers, questioning cognitive errors alone can feel cold. "
+            "Explore personal values, small sources of meaning, and what remains worth caring about even amid uncertainty."
+        ),
+    },
+    {
+        "doc_id": "psychodynamic-defense-mechanisms-cbt",
+        "source": "Comparative Psychotherapy · Psychodynamic Defenses vs. Beck CBT",
+        "technique": "Conceptual Comparison (Insight / Transference vs. Structured Empiricism)",
+        "distortions": ["CLINICAL_EVIDENCE"],
+        "text": (
+            "Psychodynamic therapy explores unconscious conflict, defense mechanisms (projection, rationalization, intellectualization), and transference, "
+            "whereas Beck CBT focuses collaboratively on observable automatic thoughts, core beliefs, and behavioral experiments with strong RCT evidence for rapid symptom relief."
         ),
     },
 ]

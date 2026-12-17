@@ -86,10 +86,16 @@ class Phase2Predictions:
 class Phase2Runtime:
     """Loads ONNX embedder locally OR Cloud-Lite (<80MB RAM) artifacts on 512MB Render Free."""
 
-    def __init__(self, artifacts_root: Path, low_memory_mode: Optional[bool] = None) -> None:
+    def __init__(
+        self,
+        artifacts_root: Path,
+        low_memory_mode: Optional[bool] = None,
+        openai_api_key: Optional[str] = None,
+    ) -> None:
         self.ready = False
         self.cloud_lite = False
         self.artifacts_root = artifacts_root
+        self._openai_api_key = (openai_api_key or os.getenv("OPENAI_API_KEY", "")).strip()
         self._low_mem = (
             low_memory_mode
             if low_memory_mode is not None
@@ -177,7 +183,7 @@ class Phase2Runtime:
         return vec
 
     def _embed_openai_query(self, text: str) -> Optional[np.ndarray]:
-        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        api_key = self._openai_api_key or os.getenv("OPENAI_API_KEY", "").strip()
         if not api_key or self._kb_openai_vecs is None:
             return None
         try:

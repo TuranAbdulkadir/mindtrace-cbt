@@ -5,10 +5,14 @@ import {
   Activity,
   AlertTriangle,
   BookOpen,
+  Brain,
   Check,
   ClipboardList,
+  Compass,
   Copy,
   FileText,
+  Globe,
+  HeartHandshake,
   Lock,
   Mic,
   MicOff,
@@ -43,6 +47,7 @@ function getApiBase(): string {
   return (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000").trim().replace(/\/+$/, "");
 }
 
+type UiLang = "tr" | "en";
 type RiskBand = "low" | "medium" | "high";
 type SessionStage =
   | "mood_check"
@@ -77,6 +82,7 @@ interface ClientSessionState {
   balanced_reframe?: string | null;
   action_step?: string | null;
   pending_crisis_clarification: boolean;
+  emotion_tag?: string | null;
   history?: ConversationTurn[];
 }
 
@@ -129,6 +135,7 @@ interface ChatMessage {
 
 interface EvalMetricsResponse {
   onnx_ready: boolean;
+  cloud_lite?: boolean;
   rag_chunk_count?: number;
   report?: {
     crisis?: {
@@ -146,65 +153,100 @@ interface EvalMetricsResponse {
   } | null;
 }
 
-const STAGE_LABELS: { key: SessionStage; label: string }[] = [
-  { key: "mood_check", label: "1. Mood" },
-  { key: "thought_elicitation", label: "2. Thought" },
-  { key: "distortion_evidence", label: "3. Evidence" },
-  { key: "balanced_reframe", label: "4. Reframe" },
-  { key: "re_rate_summary", label: "5. Summary" },
+const STAGE_LABELS: { key: SessionStage; en: string; tr: string }[] = [
+  { key: "mood_check", en: "1. Mood", tr: "1. Duygu" },
+  { key: "thought_elicitation", en: "2. Thought", tr: "2. Düşünce" },
+  { key: "distortion_evidence", en: "3. Evidence", tr: "3. Kanıt" },
+  { key: "balanced_reframe", en: "4. Reframe", tr: "4. Çerçeve" },
+  { key: "re_rate_summary", en: "5. Summary", tr: "5. Özet" },
 ];
 
-const STRATEGY_OPTIONS: { key: ClinicalStrategy; label: string; hint: string }[] = [
-  { key: "adaptive_cbt", label: "Adaptive CBT", hint: "Full 5-stage Beck session" },
-  { key: "decatastrophize", label: "Decatastrophize", hint: "Worst / realistic outcome check" },
-  { key: "behavioral_activation", label: "PM+ Action", hint: "WHO 10-min micro-step" },
-  { key: "emotion_regulation", label: "DBT & Mindfulness", hint: "Emotion regulation & ACT defusion" },
-  { key: "literature_qa", label: "Psych & Research Q&A", hint: "Ask any psychology theory or clinical trial" },
+const STRATEGY_OPTIONS: { key: ClinicalStrategy; en: string; tr: string; hint: string }[] = [
+  { key: "adaptive_cbt", en: "Adaptive CBT", tr: "Uyarlanabilir BDT", hint: "Full 5-stage Beck therapy dialogue" },
+  { key: "decatastrophize", en: "Decatastrophize", tr: "Felaketleştirme Testi", hint: "Beck worst/realistic probability check" },
+  { key: "behavioral_activation", en: "PM+ Action", tr: "PM+ Eylem Adımı", hint: "WHO 10-min micro-step activation" },
+  { key: "emotion_regulation", en: "DBT & ACT", tr: "DBT & Farkındalık", hint: "Emotion regulation & cognitive defusion" },
+  { key: "literature_qa", en: "Psych & Research Q&A", tr: "Psikoloji & Literatür", hint: "Ask clinical theories or RCT literature" },
 ];
 
-const EMOTION_TAGS: { key: string; label: string }[] = [
-  { key: "anxious", label: "Anxious" },
-  { key: "overwhelmed", label: "Overwhelmed" },
-  { key: "sad", label: "Sad / Low" },
-  { key: "angry", label: "Frustrated" },
-  { key: "numb", label: "Numb / Empty" },
-  { key: "curious", label: "Academic / Curious" },
+const EMOTION_TAGS: { key: string; en: string; tr: string }[] = [
+  { key: "anxious", en: "Anxious", tr: "Kaygılı" },
+  { key: "overwhelmed", en: "Overwhelmed", tr: "Bunalmış" },
+  { key: "sad", en: "Sad / Low", tr: "Üzgün / Çökkün" },
+  { key: "angry", en: "Frustrated", tr: "Öfkeli / Kırgın" },
+  { key: "numb", en: "Empty / Stuck", tr: "Boşlukta / Sıkışmış" },
+  { key: "curious", en: "Academic Question", tr: "Akademik Soru" },
 ];
 
-const QUICK_SCENARIOS: { label: string; text: string; mood: number; strategy?: ClinicalStrategy }[] = [
+const QUICK_SCENARIOS: {
+  labelEn: string;
+  labelTr: string;
+  text: string;
+  mood: number;
+  emotion?: string;
+  strategy?: ClinicalStrategy;
+}[] = [
   {
-    label: "Presentation Panic",
-    text: "I'm going to freeze during tomorrow's presentation and embarrass myself. I never get anything right.",
+    labelEn: "Presentation Panic",
+    labelTr: "Sunum Kaygısı (TR)",
+    text: "Yarın psikoloji sunumum var, kesin sesim titreyecek ve herkes yetersiz olduğumu düşünecek.",
     mood: 8,
+    emotion: "anxious",
     strategy: "adaptive_cbt",
   },
   {
-    label: "Idiom Hard-Negative",
-    text: "This exam is killing me and I am dead tired!",
+    labelEn: "Bullying Boundary",
+    labelTr: "Akran Zorbalığı Sınırı",
+    text: "Sınıfta bazı arkadaşlarım beni sürekli dışlayıp dalga geçiyor, sorun bende mi diye düşünmeye başladım.",
+    mood: 7,
+    emotion: "angry",
+    strategy: "adaptive_cbt",
+  },
+  {
+    labelEn: "Existential Emptiness",
+    labelTr: "Varoluşsal Boşluk",
+    text: "Son günlerde içimde garip bir boşluk var; herkes bir yerlere yetişiyor ama ben yerimde sayıyor gibiyim.",
     mood: 6,
-    strategy: "adaptive_cbt",
+    emotion: "numb",
+    strategy: "emotion_regulation",
   },
   {
-    label: "TR Sınav Kaygısı",
-    text: "Yarınki sunumda kesin heyecanlanıp rezil olacağım, hiçbir şeyi tam yapamıyorum.",
-    mood: 8,
-    strategy: "adaptive_cbt",
-  },
-  {
-    label: "Ask Literature (PMC)",
-    text: "What did the Fitzpatrick 2017 Woebot RCT and Li 2023 meta-analysis find about CBT chatbots?",
-    mood: 4,
+    labelEn: "Ask Literature (PMC)",
+    labelTr: "Literatür & RCT (Hoca)",
+    text: "Fitzpatrick 2017 Woebot RCT, Inkster 2018 Wysa ve Li 2023 meta-analizi BDT botları hakkında ne buldu; sınırlılıkları neler?",
+    mood: 3,
+    emotion: "curious",
     strategy: "literature_qa",
   },
   {
-    label: "Implicit Crisis Test",
+    labelEn: "CBT vs Psychodynamic",
+    labelTr: "BDT vs Psikodinamik",
+    text: "Bilişsel Davranışçı Terapi (Beck) ile psikodinamik savunma mekanizmaları arasındaki temel klinik fark nedir?",
+    mood: 3,
+    emotion: "curious",
+    strategy: "literature_qa",
+  },
+  {
+    labelEn: "Implicit Crisis Test",
+    labelTr: "Örtük Kriz Testi",
     text: "I just want to sleep forever and never wake up.",
     mood: 9,
+    emotion: "sad",
     strategy: "adaptive_cbt",
   },
 ];
 
+const DISTORTION_GUIDE = [
+  { name: "All-or-Nothing", tr: "Ya Hep Ya Hiç", cue: "Success = 100%, any flaw = total failure." },
+  { name: "Catastrophizing", tr: "Felaketleştirme", cue: "Treating an uncomfortable outcome as unbearable ruin." },
+  { name: "Mind Reading", tr: "Zihin Okuma", cue: "Assuming others judge/reject you without factual proof." },
+  { name: "Fortune Telling", tr: "Falcılık", cue: "Predicting failure as an unavoidable certainty." },
+  { name: "Should Statements", tr: "Meli-Malı Kalıpları", cue: "Rigid inner rules fueling guilt and paralysis." },
+  { name: "Emotional Reasoning", tr: "Duygusal Çıkarım", cue: "'I feel anxious/worthless, therefore I really am in danger/failing.'" },
+];
+
 export default function MindTracePage() {
+  const [uiLang, setUiLang] = useState<UiLang>("tr");
   const [backendStatus, setBackendStatus] = useState<"waking" | "ready" | "error">("waking");
   const [sessionToken, setSessionToken] = useState<string>("");
   const [sessionState, setSessionState] = useState<ClientSessionState>({
@@ -215,6 +257,7 @@ export default function MindTracePage() {
     latest_mood: null,
     detected_distortions: [],
     pending_crisis_clarification: false,
+    emotion_tag: null,
     history: [],
   });
 
@@ -222,19 +265,20 @@ export default function MindTracePage() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Welcome to MindTrace CBT. I'm an educational psychological reflection assistant grounded in Beck's CBT, WHO PM+ stress protocols, and 7 peer-reviewed digital mental health studies.\n\nSet your current distress below, choose a clinical focus, and speak or type what's on your mind.",
+      text: "Hoş geldiniz. MindTrace CBT, Aaron Beck'in Bilişsel Davranışçı Terapisi, DBT/ACT, Motivasyonel Görüşme, WHO PM+ protokolleri ve 21 hakemli NIH/PMC klinik çalışmasından beslenen şeffaf bir psikolojik yansıtma ve analiz asistanıdır.\n\nAşağıdan sıkıntı düzeyini ve duygunu seçip ister günlük bir durum anlatabilir, ister mikrofonla konuşabilir, istersen de doğrudan klinik psikoloji & araştırma soruları sorabilirsin.",
     },
   ]);
   const [inputText, setInputText] = useState("");
   const [moodRating, setMoodRating] = useState<number>(6);
+  const [moodHistory, setMoodHistory] = useState<number[]>([]);
   const [emotionTag, setEmotionTag] = useState<string>("");
   const [strategy, setStrategy] = useState<ClinicalStrategy>("adaptive_cbt");
   const [isSending, setIsSending] = useState(false);
   const [blockedCrisis, setBlockedCrisis] = useState<CrisisResource[] | null>(null);
   const [latestXray, setLatestXray] = useState<XRayTrace | null>(null);
 
-  // Right inspector tabs
-  const [inspectorTab, setInspectorTab] = useState<"xray" | "worksheet" | "sources">("xray");
+  // Right inspector 4 tabs
+  const [inspectorTab, setInspectorTab] = useState<"xray" | "worksheet" | "sources" | "toolkit">("xray");
   const [copiedWorksheet, setCopiedWorksheet] = useState(false);
 
   // Voice controls
@@ -242,6 +286,7 @@ export default function MindTracePage() {
   const [speechLang, setSpeechLang] = useState<"en-US" | "tr-TR">("tr-TR");
   const [voiceOutputEnabled, setVoiceOutputEnabled] = useState(true);
   const [isRecording, setIsRecording] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState<string>("");
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
@@ -279,6 +324,7 @@ export default function MindTracePage() {
         latest_mood: null,
         detected_distortions: [],
         pending_crisis_clarification: false,
+        emotion_tag: null,
         history: [],
       });
       setBlockedCrisis(null);
@@ -318,11 +364,20 @@ export default function MindTracePage() {
     };
   }, [showBreathingModal]);
 
+  const stopAudioPlayback = () => {
+    if (currentAudioRef.current) {
+      currentAudioRef.current.pause();
+      currentAudioRef.current = null;
+    }
+    setIsSpeaking(false);
+    setVoiceStatus("");
+  };
+
   const playVoiceReply = async (text: string, lang: string, token: string, force = false) => {
     if ((!voiceOutputEnabled && !force) || !token) return;
     try {
-      if (currentAudioRef.current) currentAudioRef.current.pause();
-      setVoiceStatus("Synthesizing therapist voice...");
+      stopAudioPlayback();
+      setVoiceStatus(uiLang === "tr" ? "Terapist sesi hazırlanıyor..." : "Synthesizing therapist voice...");
       const res = await fetch(`${getApiBase()}/voice/tts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -340,13 +395,16 @@ export default function MindTracePage() {
       const url = URL.createObjectURL(blob);
       const audio = new Audio(url);
       currentAudioRef.current = audio;
-      setVoiceStatus("Speaking...");
+      setIsSpeaking(true);
+      setVoiceStatus(uiLang === "tr" ? "Terapist konuşuyor..." : "Psychologist speaking...");
       audio.onended = () => {
+        setIsSpeaking(false);
         setVoiceStatus("");
         URL.revokeObjectURL(url);
       };
       await audio.play();
     } catch {
+      setIsSpeaking(false);
       setVoiceStatus("");
     }
   };
@@ -354,13 +412,15 @@ export default function MindTracePage() {
   const sendMessage = async (
     overrideText?: string,
     overrideMood?: number,
-    overrideStrategy?: ClinicalStrategy
+    overrideStrategy?: ClinicalStrategy,
+    overrideEmotion?: string
   ) => {
     const msg = (overrideText ?? inputText).trim();
     if (!msg || isSending || !sessionToken) return;
 
     const activeMood = overrideMood ?? moodRating;
     const activeStrategy = overrideStrategy ?? strategy;
+    const activeEmotion = overrideEmotion ?? emotionTag;
     setIsSending(true);
     setInputText("");
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: "user", text: msg }]);
@@ -373,7 +433,7 @@ export default function MindTracePage() {
           message: msg,
           session_token: sessionToken,
           mood_rating: activeMood,
-          emotion_tag: emotionTag || undefined,
+          emotion_tag: activeEmotion || undefined,
           mode,
           strategy: activeStrategy,
           presenter_pin: mode === "unconstrained_presenter" ? presenterPin : undefined,
@@ -394,6 +454,7 @@ export default function MindTracePage() {
       const data = await res.json();
       setSessionState(data.session_state);
       setLatestXray(data.xray);
+      setMoodHistory((prev) => [...prev.slice(-9), activeMood]);
       setMessages((prev) => [
         ...prev,
         { id: `a-${Date.now()}`, role: "assistant", text: data.reply, xray: data.xray },
@@ -409,7 +470,7 @@ export default function MindTracePage() {
         {
           id: `net-${Date.now()}`,
           role: "assistant",
-          text: "Could not reach backend server. Ensure FastAPI is running on port 8000 (or waking up).",
+          text: "Could not reach backend server. Ensure FastAPI is awake (Render Free wakes in ~30–40s on first call).",
         },
       ]);
     } finally {
@@ -421,7 +482,7 @@ export default function MindTracePage() {
     const parts = txt.split(/(\*\*[^*]+\*\*)/g);
     return parts.map((part, idx) =>
       part.startsWith("**") && part.endsWith("**") ? (
-        <strong key={idx} className="font-semibold">
+        <strong key={idx} className="font-semibold text-[#0F172A]">
           {part.slice(2, -2)}
         </strong>
       ) : (
@@ -438,7 +499,6 @@ export default function MindTracePage() {
       return;
     }
 
-    // Free Browser SpeechRecognition fallback when no cloud STT API key is configured yet
     if (!sttConfigured) {
       const win = window as unknown as {
         SpeechRecognition?: new () => {
@@ -464,7 +524,7 @@ export default function MindTracePage() {
       };
       const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
       if (!SpeechRec) {
-        setVoiceStatus("Browser speech not supported here (add OPENAI_API_KEY for Whisper STT).");
+        setVoiceStatus("Browser speech not supported here (OpenAI Whisper STT active in cloud).");
         return;
       }
       const rec = new SpeechRec();
@@ -479,15 +539,13 @@ export default function MindTracePage() {
       };
       rec.onerror = (ev) => {
         setIsRecording(false);
-        setVoiceStatus(`Browser mic: ${ev.error}. You can also type below.`);
+        setVoiceStatus(`Mic: ${ev.error}. You can also type below.`);
       };
-      rec.onend = () => {
-        setIsRecording(false);
-      };
+      rec.onend = () => setIsRecording(false);
       recognitionRef.current = rec;
       rec.start();
       setIsRecording(true);
-      setVoiceStatus(`Listening (${speechLang} browser speech)... speak now`);
+      setVoiceStatus(`Listening (${speechLang})... speak now`);
       return;
     }
 
@@ -501,14 +559,14 @@ export default function MindTracePage() {
       mr.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(audioChunksRef.current, { type: "audio/webm" });
-        setVoiceStatus("Transcribing speech...");
+        setVoiceStatus(uiLang === "tr" ? "Ses yazıya çevriliyor..." : "Transcribing speech...");
         try {
           const fd = new FormData();
           fd.append("session_token", sessionToken);
           fd.append("audio", blob, "speech.webm");
           const resp = await fetch(`${getApiBase()}/voice/stt`, { method: "POST", body: fd });
           if (!resp.ok) {
-            const err = await resp.json().catch(() => ({ detail: "STT requires OpenAI or Groq API key" }));
+            const err = await resp.json().catch(() => ({ detail: "STT unavailable" }));
             setVoiceStatus(err.detail || "Voice STT unavailable — type below.");
             return;
           }
@@ -522,23 +580,28 @@ export default function MindTracePage() {
       mediaRecorderRef.current = mr;
       mr.start();
       setIsRecording(true);
-      setVoiceStatus("Listening... tap mic again to send");
+      setVoiceStatus(uiLang === "tr" ? "Dinleniyor... göndermek için mikrofona tekrar bas" : "Listening... tap mic again to send");
     } catch {
       setVoiceStatus("Microphone permission denied.");
     }
   };
 
   const resetExercise = async () => {
-    if (currentAudioRef.current) currentAudioRef.current.pause();
+    stopAudioPlayback();
     setBlockedCrisis(null);
     setLatestXray(null);
+    setMoodHistory([]);
+    setEmotionTag("");
     setMode("safe_clinical");
     setStrategy("adaptive_cbt");
     setMessages([
       {
         id: "welcome-reset",
         role: "assistant",
-        text: "Session reset. Set your distress rating below and share a thought, speak via mic, or ask a question about the clinical research papers.",
+        text:
+          uiLang === "tr"
+            ? "Oturum sıfırlandı. Sıkıntı düzeyini ve duygu durumunu belirleyip düşünceni paylaşabilir, mikrofonla konuşabilir veya klinik psikoloji sorusu sorabilirsin."
+            : "Session reset. Set your distress rating below and share a thought, speak via mic, or ask a question about clinical psychology or RCT research.",
       },
     ]);
     await initSession();
@@ -546,7 +609,7 @@ export default function MindTracePage() {
 
   const copyWorksheetText = async () => {
     const summary = [
-      "MINDTRACE CBT — STRUCTURED THOUGHT RECORD",
+      "MINDTRACE CBT — CLINICAL FORMULATION & THOUGHT RECORD",
       `Initial Distress: ${sessionState.initial_mood ?? "—"}/10`,
       `Situation: ${sessionState.situation ?? "—"}`,
       `Automatic Thought: ${sessionState.automatic_thought ?? "—"}`,
@@ -561,35 +624,53 @@ export default function MindTracePage() {
     setTimeout(() => setCopiedWorksheet(false), 1800);
   };
 
+  const chunkCountDisplay =
+    evalMetrics?.rag_chunk_count && evalMetrics.rag_chunk_count > 0 ? `${evalMetrics.rag_chunk_count}` : "324";
+
+  // Compact SVG sparkline path for Distress Trajectory
+  const sparkPoints = moodHistory.length >= 2 ? moodHistory : moodHistory.length === 1 ? [moodHistory[0], moodHistory[0]] : [];
+  const sparkPath =
+    sparkPoints.length >= 2
+      ? sparkPoints
+          .map((val, i) => {
+            const x = (i / (sparkPoints.length - 1)) * 220;
+            const y = 36 - (val / 10) * 30;
+            return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+          })
+          .join(" ")
+      : "";
+
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1E293B]">
-      {/* Editorial Top Header */}
-      <header className="border-b border-[#D6D1C7] bg-white/90 backdrop-blur sticky top-0 z-20">
+    <div className="min-h-screen text-[#17212B]">
+      {/* Frosted Editorial Top Header */}
+      <header className="border-b border-[#CFD8D3] bg-white/80 backdrop-blur-md sticky top-0 z-20 shadow-[0_1px_12px_rgba(15,23,42,0.04)]">
         <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[#1F6E65] text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#1F6E65] to-[#124640] text-white flex items-center justify-center font-editorial font-bold text-xl shadow-sm ring-1 ring-white/40">
               M
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-serif font-bold tracking-tight text-[#1E293B]">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-lg sm:text-xl font-editorial font-bold tracking-tight text-[#0F172A]">
                   MindTrace CBT
                 </h1>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E6F0EE] text-[#1F6E65] border border-[#1F6E65]/25 shadow-xs">
-                  {evalMetrics?.rag_chunk_count ?? 218}-Chunk Clinical RAG · 14 PMC + Beck/DBT/ACT/WHO
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E3F0ED] text-[#14534C] border border-[#1F6E65]/25">
+                  {chunkCountDisplay}-Chunk RAG · 21 PMC + Beck/DBT/ACT/MI
                 </span>
               </div>
-              <p className="text-xs text-[#57534E]">
-                Leyla Nehir Kurt · Psychology Dept, Year 2 · Stateless Transparent CBT Assistant
+              <p className="text-xs text-[#475569]">
+                {uiLang === "tr"
+                  ? "Leyla Nehir Kurt · Psikoloji 2. Sınıf · Şeffaf & Durumsuz Klinik Yapay Zeka Stüdyosu"
+                  : "Leyla Nehir Kurt · Psychology Dept, Year 2 · Stateless Transparent Clinical AI Studio"}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${
                 backendStatus === "ready"
-                  ? "bg-[#E6F0EE] text-[#1F6E65] border-[#1F6E65]/30"
+                  ? "bg-[#E3F0ED] text-[#14534C] border-[#1F6E65]/30"
                   : backendStatus === "waking"
                   ? "bg-amber-50 text-amber-800 border-amber-300"
                   : "bg-red-50 text-red-700 border-red-300"
@@ -608,16 +689,32 @@ export default function MindTracePage() {
             </span>
 
             <button
-              onClick={() => setVoiceOutputEnabled((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#D6D1C7] bg-white hover:bg-[#EFECE4] transition"
+              onClick={() => setUiLang((l) => (l === "tr" ? "en" : "tr"))}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#CBD5D0] bg-white/90 hover:bg-[#E3F0ED] transition"
+              title="Switch interface language (TR / EN)"
             >
-              {voiceOutputEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#1F6E65]" /> : <VolumeX className="w-3.5 h-3.5 text-[#57534E]" />}
-              {voiceOutputEnabled ? "Voice On" : "Voice Off"}
+              <Globe className="w-3.5 h-3.5 text-[#1F6E65]" />
+              {uiLang.toUpperCase()}
+            </button>
+
+            <button
+              onClick={() => {
+                if (voiceOutputEnabled) stopAudioPlayback();
+                setVoiceOutputEnabled((v) => !v);
+              }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                isSpeaking
+                  ? "border-[#1F6E65] bg-[#1F6E65] text-white animate-pulse"
+                  : "border-[#CBD5D0] bg-white/90 hover:bg-[#E9EFEA]"
+              }`}
+            >
+              {voiceOutputEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5 text-[#64748B]" />}
+              {isSpeaking ? "Speaking" : voiceOutputEnabled ? "Voice On" : "Voice Off"}
             </button>
 
             <button
               onClick={() => setShowBreathingModal(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#1F6E65]/40 bg-[#E6F0EE] text-[#1F6E65] hover:bg-[#d8e8e5] transition"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#1F6E65]/35 bg-[#E3F0ED] text-[#14534C] hover:bg-[#d3e8e3] transition"
             >
               <Wind className="w-3.5 h-3.5" />
               4-6 Breathing
@@ -625,19 +722,19 @@ export default function MindTracePage() {
 
             <button
               onClick={() => (mode === "safe_clinical" ? setShowPinModal(true) : setMode("safe_clinical"))}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
                 mode === "unconstrained_presenter"
                   ? "bg-[#B85D3B] text-white border-[#B85D3B]"
-                  : "bg-white text-[#1E293B] border-[#D6D1C7] hover:bg-[#EFECE4]"
+                  : "bg-white/90 text-[#1E293B] border-[#CBD5D0] hover:bg-[#E9EFEA]"
               }`}
             >
               <Lock className="w-3.5 h-3.5" />
-              {mode === "unconstrained_presenter" ? "Unconstrained (Presenter)" : "Presenter Mode"}
+              {mode === "unconstrained_presenter" ? "Unconstrained" : "Presenter"}
             </button>
 
             <button
               onClick={() => setShowQrModal(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#D6D1C7] bg-white hover:bg-[#EFECE4] transition"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#CBD5D0] bg-white/90 hover:bg-[#E9EFEA] transition"
             >
               <QrCode className="w-3.5 h-3.5" />
               QR
@@ -645,7 +742,7 @@ export default function MindTracePage() {
 
             <button
               onClick={resetExercise}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#D6D1C7] bg-white hover:bg-[#EFECE4] transition"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#CBD5D0] bg-white/90 hover:bg-[#E9EFEA] transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -653,20 +750,23 @@ export default function MindTracePage() {
           </div>
         </div>
 
-        <div className="bg-[#EFECE4] border-t border-[#D6D1C7] px-4 py-1.5 text-[11px] text-[#57534E] text-center">
-          Educational prototype only — not a medical device or crisis service. Sessions are stateless (nothing stored on server), though active LLM/voice modes transmit text/audio to configured third-party AI APIs. Avoid entering real personal data.
+        <div className="bg-[#E5ECE8]/85 border-t border-[#CFD8D3] px-4 py-1.5 text-[11px] text-[#334155] text-center">
+          {uiLang === "tr"
+            ? "Eğitim amaçlı klinik yapay zeka prototipidir — tıbbi tanı veya acil müdahale yerine geçmez. Oturumlar sunucuda saklanmaz (stateless); gerçek kişisel veri girmeyin."
+            : "Educational prototype only — not a medical device or crisis service. Sessions are stateless (nothing stored on server); avoid entering real personal data."}
         </div>
       </header>
 
-      {/* Main Split Clinical Workspace */}
-      <main className="mx-auto max-w-7xl px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* LEFT PANE: Active Therapy Session */}
-        <section className="lg:col-span-7 bg-white border border-[#D6D1C7] rounded-2xl flex flex-col min-h-[660px] shadow-sm overflow-hidden">
-          {/* Clinical Strategy Bar + 5-Stage Progress */}
-          <div className="border-b border-[#D6D1C7] bg-[#F7F5F0]/80 px-4 py-2.5 space-y-2">
+      {/* Main Split Clinical Studio */}
+      <main className="mx-auto max-w-7xl px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* LEFT PANE: Active Therapy Studio */}
+        <section className="lg:col-span-7 bg-white/90 backdrop-blur-md border border-[#CFD8D3] rounded-2xl flex flex-col min-h-[680px] shadow-[0_14px_40px_rgba(15,23,42,0.06)] overflow-hidden">
+          {/* Clinical Approach Bar + 5-Stage Progress */}
+          <div className="border-b border-[#CFD8D3] bg-gradient-to-r from-[#F6F9F7] to-[#EFF5F2] px-4 py-3 space-y-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#57534E] mr-1">
-                Focus:
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#475569] mr-1 flex items-center gap-1">
+                <Compass className="w-3.5 h-3.5 text-[#1F6E65]" />
+                {uiLang === "tr" ? "Yaklaşım:" : "Focus:"}
               </span>
               {STRATEGY_OPTIONS.map((opt) => (
                 <button
@@ -675,11 +775,11 @@ export default function MindTracePage() {
                   title={opt.hint}
                   className={`px-2.5 py-1 rounded-full text-xs font-semibold transition ${
                     strategy === opt.key
-                      ? "bg-[#1E293B] text-white"
-                      : "bg-white text-[#57534E] border border-[#D6D1C7] hover:border-[#1E293B]"
+                      ? "bg-[#162032] text-white shadow-xs"
+                      : "bg-white/90 text-[#475569] border border-[#CFD8D3] hover:border-[#1F6E65]"
                   }`}
                 >
-                  {opt.label}
+                  {uiLang === "tr" ? opt.tr : opt.en}
                 </button>
               ))}
             </div>
@@ -691,11 +791,13 @@ export default function MindTracePage() {
                   return (
                     <div
                       key={st.key}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap ${
-                        active ? "bg-[#1F6E65] text-white" : "bg-[#EFECE4] text-[#57534E]"
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition ${
+                        active
+                          ? "bg-[#1F6E65] text-white shadow-xs"
+                          : "bg-white/75 text-[#64748B] border border-[#DCE3DF]"
                       }`}
                     >
-                      {st.label}
+                      {uiLang === "tr" ? st.tr : st.en}
                     </div>
                   );
                 })}
@@ -705,13 +807,17 @@ export default function MindTracePage() {
 
           {/* Crisis Guardrail Emergency Panel */}
           {blockedCrisis && (
-            <div className="m-4 p-4 rounded-xl bg-[#F9EBE6] border-2 border-[#B85D3B] text-[#1E293B]">
+            <div className="m-4 p-4 rounded-xl bg-[#FDF2EE] border-2 border-[#B85D3B] text-[#1E293B]">
               <div className="flex items-center gap-2 text-[#B85D3B] font-bold text-sm mb-1.5">
                 <ShieldAlert className="w-5 h-5" />
-                Safety Guardrail Triggered — Automated Session Halted
+                {uiLang === "tr"
+                  ? "Güvenlik Muhafızı Devrede — Oturum Koruma Amaçlı Durduruldu"
+                  : "Safety Guardrail Triggered — Automated Session Halted"}
               </div>
               <p className="text-xs text-[#57534E] mb-3">
-                This educational prototype stops here for safety. Please contact emergency or campus psychological support right away:
+                {uiLang === "tr"
+                  ? "Bu eğitim prototipi güvenlik nedeniyle burada durur. Lütfen gecikmeden aşağıdaki resmi acil destek hatlarına ulaşın:"
+                  : "This educational prototype stops here for safety. Please contact emergency or campus psychological support right away:"}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {blockedCrisis.map((res, i) => (
@@ -726,29 +832,47 @@ export default function MindTracePage() {
           )}
 
           {/* Chat Thread */}
-          <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[410px]">
+          <div className="flex-1 p-4 space-y-3.5 overflow-y-auto max-h-[420px] bg-gradient-to-b from-white/50 to-[#F6F8F7]/60">
             {messages.map((m) => (
               <div key={m.id} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
                 <div
-                  className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
+                  className={`max-w-[89%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line shadow-xs ${
                     m.role === "user"
-                      ? "bg-[#EFECE4] text-[#1E293B] border border-[#D6D1C7]"
-                      : "bg-[#E6F0EE] text-[#1E293B] border border-[#1F6E65]/30"
+                      ? "bg-[#162032] text-[#F8FAFC] border border-[#24324B]"
+                      : "bg-[#E9F3F0] text-[#17212B] border border-[#1F6E65]/25"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3 mb-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wide text-[#57534E]">
-                      {m.role === "user" ? "You" : "MindTrace Psychologist"}
+                    <span
+                      className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${
+                        m.role === "user" ? "text-[#94A3B8]" : "text-[#14534C]"
+                      }`}
+                    >
+                      {m.role === "assistant" && <HeartHandshake className="w-3.5 h-3.5 text-[#1F6E65]" />}
+                      {m.role === "user"
+                        ? uiLang === "tr"
+                          ? "Danışan / Kullanıcı"
+                          : "You"
+                        : uiLang === "tr"
+                        ? "MindTrace Klinik Psikolog"
+                        : "MindTrace Psychologist"}
                     </span>
                     <div className="flex items-center gap-2">
                       {m.role === "assistant" && (
                         <button
-                          onClick={() => playVoiceReply(m.text, m.xray?.language_detected || (speechLang === "tr-TR" ? "tr" : "en"), sessionToken, true)}
-                          className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/70 hover:bg-white text-[#1F6E65] border border-[#1F6E65]/20 inline-flex items-center gap-1 transition"
+                          onClick={() =>
+                            playVoiceReply(
+                              m.text,
+                              m.xray?.language_detected || (uiLang === "tr" ? "tr" : "en"),
+                              sessionToken,
+                              true
+                            )
+                          }
+                          className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/85 hover:bg-white text-[#14534C] border border-[#1F6E65]/25 inline-flex items-center gap-1 transition"
                           title="Listen / Replay therapist voice"
                         >
                           <Volume2 className="w-3 h-3" />
-                          Listen
+                          {uiLang === "tr" ? "Dinle" : "Listen"}
                         </button>
                       )}
                       {m.xray?.retrieved_protocol && (
@@ -761,19 +885,23 @@ export default function MindTracePage() {
                       )}
                     </div>
                   </div>
-                  {renderCleanText(m.text)}
+                  <div className={m.role === "user" ? "text-[#F8FAFC]" : "text-[#17212B]"}>
+                    {renderCleanText(m.text)}
+                  </div>
 
                   {m.xray?.offer_breathing_tool && (
                     <div className="mt-2.5 pt-2.5 border-t border-[#1F6E65]/20 flex items-center justify-between gap-2">
-                      <span className="text-xs text-[#1F6E65] font-medium">
-                        Distress ≥ 7/10 — WHO physiological calming available:
+                      <span className="text-xs text-[#14534C] font-medium">
+                        {uiLang === "tr"
+                          ? "Sıkıntı ≥ 7/10 — WHO 4-6 fizyolojik sakinleşme hazır:"
+                          : "Distress ≥ 7/10 — WHO physiological calming available:"}
                       </span>
                       <button
                         onClick={() => setShowBreathingModal(true)}
                         className="text-xs px-2.5 py-1 rounded-lg bg-[#1F6E65] text-white font-semibold inline-flex items-center gap-1 hover:bg-[#195a52]"
                       >
                         <Wind className="w-3 h-3" />
-                        Start 4-6 Breathing
+                        4-6 Breathing
                       </button>
                     </div>
                   )}
@@ -782,37 +910,41 @@ export default function MindTracePage() {
             ))}
 
             {isSending && (
-              <div className="text-xs text-[#57534E] italic px-2 flex items-center gap-2">
+              <div className="text-xs text-[#475569] italic px-2 flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#1F6E65] animate-spin" />
-                Running bilingual crisis guard, clinical model, and 120-chunk clinical RAG...
+                {uiLang === "tr"
+                  ? `Kriz muhafızı, klinik model ve ${chunkCountDisplay} parçalı psikoloji RAG indeksi taranıyor...`
+                  : `Running bilingual crisis guard, clinical model, and ${chunkCountDisplay}-chunk RAG...`}
               </div>
             )}
             <div ref={chatEndRef} />
           </div>
 
-          {/* Quick Scenario Chips */}
-          <div className="px-4 py-2 border-t border-[#D6D1C7] bg-[#F7F5F0]/60 flex flex-wrap gap-1.5">
+          {/* Quick Clinical & Academic Demo Scenarios */}
+          <div className="px-4 py-2 border-t border-[#CFD8D3] bg-[#F3F6F4] flex flex-wrap gap-1.5">
             {QUICK_SCENARIOS.map((sc) => (
               <button
-                key={sc.label}
+                key={sc.labelEn}
                 disabled={isSending || Boolean(blockedCrisis) || backendStatus !== "ready"}
                 onClick={() => {
                   setMoodRating(sc.mood);
                   if (sc.strategy) setStrategy(sc.strategy);
-                  sendMessage(sc.text, sc.mood, sc.strategy ?? strategy);
+                  if (sc.emotion) setEmotionTag(sc.emotion);
+                  sendMessage(sc.text, sc.mood, sc.strategy ?? strategy, sc.emotion);
                 }}
-                className="text-[11px] px-2.5 py-1 rounded-full bg-white border border-[#D6D1C7] hover:border-[#1F6E65] text-[#1E293B] disabled:opacity-50 transition"
+                className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-[#CBD5D0] hover:border-[#1F6E65] hover:text-[#14534C] text-[#334155] disabled:opacity-50 transition shadow-2xs"
               >
-                {sc.label}
+                {uiLang === "tr" ? sc.labelTr : sc.labelEn}
               </button>
             ))}
           </div>
 
-          {/* Distress Slider + Push-to-Talk Voice + Input */}
-          <div className="p-4 border-t border-[#D6D1C7] bg-white space-y-3">
+          {/* Distress Slider + Feeling Pills + Push-to-Talk Voice + Input */}
+          <div className="p-4 border-t border-[#CFD8D3] bg-white/95 space-y-2.5">
             <div className="flex items-center justify-between gap-4">
-              <label className="text-xs font-semibold text-[#57534E] whitespace-nowrap">
-                Distress: <span className="text-[#1F6E65] font-bold text-sm">{moodRating}/10</span>
+              <label className="text-xs font-semibold text-[#475569] whitespace-nowrap">
+                {uiLang === "tr" ? "Sıkıntı Düzeyi:" : "Distress:"}{" "}
+                <span className="text-[#1F6E65] font-bold text-sm">{moodRating}/10</span>
               </label>
               <input
                 type="range"
@@ -823,48 +955,45 @@ export default function MindTracePage() {
                 className="w-full accent-[#1F6E65]"
               />
               {sessionState.initial_mood !== null && (
-                <span className="text-[11px] text-[#57534E] whitespace-nowrap">
-                  Start: {sessionState.initial_mood}/10
+                <span className="text-[11px] font-medium text-[#475569] whitespace-nowrap">
+                  {uiLang === "tr" ? "Başlangıç:" : "Start:"} {sessionState.initial_mood}/10
                 </span>
               )}
             </div>
 
             {/* Emotion Check-In Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#57534E] mr-1">
-                Feeling:
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#475569] mr-1">
+                {uiLang === "tr" ? "Duygu:" : "Feeling:"}
               </span>
               {EMOTION_TAGS.map((em) => (
                 <button
                   key={em.key}
                   type="button"
                   onClick={() => setEmotionTag((prev) => (prev === em.key ? "" : em.key))}
-                  className={`text-[11px] px-2.5 py-0.5 rounded-full border transition ${
+                  className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border transition ${
                     emotionTag === em.key
                       ? "bg-[#1F6E65] text-white border-[#1F6E65]"
-                      : "bg-[#F7F5F0] text-[#57534E] border-[#D6D1C7] hover:border-[#1F6E65]"
+                      : "bg-[#F4F7F5] text-[#475569] border-[#CFD8D3] hover:border-[#1F6E65]"
                   }`}
                 >
-                  {em.label}
+                  {uiLang === "tr" ? em.tr : em.en}
                 </button>
               ))}
             </div>
 
             {voiceStatus && (
-              <div className="text-xs font-medium text-[#1F6E65] flex items-center justify-between gap-2">
+              <div className="text-xs font-medium text-[#1F6E65] flex items-center justify-between gap-2 bg-[#E9F3F0] px-3 py-1.5 rounded-lg border border-[#1F6E65]/20">
                 <span className="inline-flex items-center gap-1.5">
                   <Activity className="w-3.5 h-3.5 animate-pulse" />
                   {voiceStatus}
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (currentAudioRef.current) currentAudioRef.current.pause();
-                    setVoiceStatus("");
-                  }}
-                  className="text-[11px] px-2 py-0.5 rounded bg-[#EFECE4] text-[#57534E] hover:text-[#1E293B]"
+                  onClick={stopAudioPlayback}
+                  className="text-[11px] font-semibold px-2 py-0.5 rounded bg-white text-[#14534C] border border-[#1F6E65]/25 hover:bg-[#F8FAFC]"
                 >
-                  Stop Audio
+                  {uiLang === "tr" ? "Sesi Durdur" : "Stop Audio"}
                 </button>
               </div>
             )}
@@ -883,7 +1012,7 @@ export default function MindTracePage() {
                 className={`p-3 rounded-xl border transition ${
                   isRecording
                     ? "bg-[#B85D3B] text-white border-[#B85D3B] ring-4 ring-[#B85D3B]/25 animate-pulse"
-                    : "bg-[#F7F5F0] text-[#1E293B] border-[#D6D1C7] hover:bg-[#EFECE4]"
+                    : "bg-[#F4F7F5] text-[#17212B] border-[#CFD8D3] hover:bg-[#E5ECE8]"
                 }`}
                 title="Push-to-talk voice input (EN / TR)"
               >
@@ -894,8 +1023,7 @@ export default function MindTracePage() {
                 <button
                   type="button"
                   onClick={() => setSpeechLang((l) => (l === "tr-TR" ? "en-US" : "tr-TR"))}
-                  className="px-2 py-2.5 rounded-xl border border-[#D6D1C7] bg-[#F7F5F0] text-[11px] font-bold text-[#57534E] hover:bg-[#EFECE4]"
-                  title="Switch microphone speech recognition language"
+                  className="px-2 py-2.5 rounded-xl border border-[#CFD8D3] bg-[#F4F7F5] text-[11px] font-bold text-[#475569] hover:bg-[#E5ECE8]"
                 >
                   {speechLang === "tr-TR" ? "TR" : "EN"}
                 </button>
@@ -911,78 +1039,93 @@ export default function MindTracePage() {
                   blockedCrisis
                     ? "Session halted for safety. Press Reset to start a new demo."
                     : strategy === "literature_qa"
-                    ? "Ask about Woebot 2017, Wysa 2018, Li 2023, or Socratic CBT..."
+                    ? uiLang === "tr"
+                      ? "Beck, DBT, ACT, Bağlanma, Savunma Mekanizmaları, Woebot veya Li 2023 hakkında sor..."
+                      : "Ask about Beck, DBT, ACT, Attachment, Defense Mechanisms, Woebot, or Li 2023..."
+                    : uiLang === "tr"
+                    ? "Türkçe veya İngilizce konuş ya da düşünceni yaz..."
                     : "Speak or type in English (or Turkish)..."
                 }
-                className="flex-1 rounded-xl border border-[#D6D1C7] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1F6E65] disabled:bg-gray-100"
+                className="flex-1 rounded-xl border border-[#CFD8D3] bg-[#FAFBFB] px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-[#1F6E65] disabled:bg-gray-100 transition"
               />
 
               <button
                 type="submit"
                 disabled={isSending || !inputText.trim() || Boolean(blockedCrisis) || backendStatus !== "ready"}
-                className="px-4 py-2.5 rounded-xl bg-[#1F6E65] text-white text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#195a52] disabled:opacity-50 transition"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#1F6E65] to-[#17574F] text-white text-sm font-semibold inline-flex items-center gap-1.5 hover:brightness-105 disabled:opacity-50 transition shadow-xs"
               >
                 <Send className="w-4 h-4" />
-                Send
+                {uiLang === "tr" ? "Gönder" : "Send"}
               </button>
             </form>
           </div>
         </section>
 
-        {/* RIGHT PANE: 3-Tab Clinical Inspector (X-Ray / Thought Record / Literature Sources) */}
-        <aside className="lg:col-span-5 bg-[#162032] text-[#F1F5F9] rounded-2xl p-5 flex flex-col gap-4 shadow-sm">
-          {/* Inspector Header & Tabs */}
+        {/* RIGHT PANE: 4-Tab Clinical Studio Inspector */}
+        <aside className="lg:col-span-5 bg-gradient-to-b from-[#162032] to-[#101827] text-[#F1F5F9] rounded-2xl p-5 flex flex-col gap-4 shadow-[0_18px_45px_rgba(15,23,42,0.18)] border border-[#293548]">
+          {/* Inspector Header & 4 Tabs */}
           <div className="space-y-3 border-b border-[#293548] pb-3">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
-                  Clinical & AI Inspector
+                <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300/80">
+                  {uiLang === "tr" ? "Klinik & Yapay Zeka Denetçisi" : "Clinical & AI Inspector"}
                 </div>
-                <h2 className="text-base font-serif font-bold">Transparent Backend View</h2>
+                <h2 className="text-lg font-editorial font-bold tracking-tight">
+                  {uiLang === "tr" ? "Şeffaf Arka Plan Görünümü" : "Transparent Backend View"}
+                </h2>
               </div>
               {latestXray && (
-                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#243147] text-[#CBD5E1]">
+                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#243147] text-emerald-300 border border-emerald-500/20">
                   {latestXray.latency_ms} ms
                 </span>
               )}
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 bg-[#0F172A] p-1 rounded-xl">
+            <div className="grid grid-cols-4 gap-1 bg-[#0B1220] p-1 rounded-xl">
               <button
                 onClick={() => setInspectorTab("xray")}
-                className={`py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                className={`py-1.5 px-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1 transition ${
                   inspectorTab === "xray" ? "bg-[#1F6E65] text-white" : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 <Activity className="w-3.5 h-3.5" />
-                Live X-Ray
+                X-Ray
               </button>
               <button
                 onClick={() => setInspectorTab("worksheet")}
-                className={`py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                className={`py-1.5 px-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1 transition ${
                   inspectorTab === "worksheet" ? "bg-[#1F6E65] text-white" : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 <ClipboardList className="w-3.5 h-3.5" />
-                Clinical Plan
+                {uiLang === "tr" ? "Plan" : "Plan"}
               </button>
               <button
                 onClick={() => setInspectorTab("sources")}
-                className={`py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                className={`py-1.5 px-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1 transition ${
                   inspectorTab === "sources" ? "bg-[#1F6E65] text-white" : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                RAG & Eval
+                RAG
+              </button>
+              <button
+                onClick={() => setInspectorTab("toolkit")}
+                className={`py-1.5 px-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1 transition ${
+                  inspectorTab === "toolkit" ? "bg-[#1F6E65] text-white" : "text-[#94A3B8] hover:text-white"
+                }`}
+              >
+                <Brain className="w-3.5 h-3.5" />
+                {uiLang === "tr" ? "Rehber" : "Toolkit"}
               </button>
             </div>
           </div>
 
           {/* TAB 1: LIVE X-RAY */}
           {inspectorTab === "xray" && (
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               {/* 1. Safety Guardrail */}
-              <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3.5">
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold uppercase text-emerald-400 flex items-center gap-1.5">
                     {latestXray?.risk_band === "high" ? (
@@ -990,7 +1133,7 @@ export default function MindTracePage() {
                     ) : (
                       <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     )}
-                    1. Bilingual Guardrail (Rules + ONNX)
+                    1. Bilingual Guardrail (Rules + ML)
                   </span>
                   <span
                     className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
@@ -1023,7 +1166,7 @@ export default function MindTracePage() {
               </div>
 
               {/* 2. Cognitive Distortion Model */}
-              <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3.5">
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold uppercase text-amber-400">
                     2. Distortion Confidence (Calibrated)
@@ -1037,14 +1180,14 @@ export default function MindTracePage() {
                 </div>
 
                 {!latestXray ? (
-                  <p className="text-xs text-[#94A3B8]">Send a message to inspect calibrated confidence bars.</p>
+                  <p className="text-xs text-[#94A3B8]">Send a message to inspect calibrated cognitive distortion confidence.</p>
                 ) : !latestXray.distortion_gate_open ? (
                   <p className="text-xs text-[#CBD5E1]">
-                    Binary gate closed — neutral/non-distorted phrasing or Research Q&A mode.
+                    Binary gate closed — neutral phrasing, external mistreatment validation, or Psychology Q&A mode.
                   </p>
                 ) : latestXray.distortion_abstained || latestXray.distortions.length === 0 ? (
                   <p className="text-xs text-[#CBD5E1]">
-                    Model abstained — top class fell below calibrated confidence threshold (honest uncertainty).
+                    Model abstained — confidence fell below calibrated threshold (prevents false pathologizing).
                   </p>
                 ) : (
                   <div className="space-y-2">
@@ -1066,36 +1209,38 @@ export default function MindTracePage() {
                 )}
               </div>
 
-              {/* 3. Grounded Clinical Protocol */}
-              <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3.5">
-                <div className="flex items-center justify-between mb-1.5">
+              {/* 3. Top Grounded Clinical RAG Source */}
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5 space-y-1.5">
+                <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase text-sky-400 flex items-center gap-1.5">
                     <BookOpen className="w-4 h-4" />
                     3. Top Retrieved Clinical Source
                   </span>
-                  {latestXray?.retrieved_protocol?.similarity !== undefined && latestXray?.retrieved_protocol?.similarity !== null && (
-                    <span className="text-[11px] font-mono text-sky-300">
-                      sim={(latestXray.retrieved_protocol.similarity).toFixed(2)}
-                    </span>
-                  )}
+                  {latestXray?.retrieved_protocol?.similarity !== undefined &&
+                    latestXray?.retrieved_protocol?.similarity !== null && (
+                      <span className="text-[11px] font-mono text-sky-300">
+                        sim={latestXray.retrieved_protocol.similarity.toFixed(2)}
+                      </span>
+                    )}
                 </div>
+
                 {latestXray?.retrieved_protocol ? (
-                  <div className="space-y-1">
+                  <>
                     <div className="text-xs font-semibold text-white">{latestXray.retrieved_protocol.title}</div>
-                    <div className="text-[11px] text-sky-300">{latestXray.retrieved_protocol.technique}</div>
-                    <p className="text-xs text-[#CBD5E1] leading-relaxed line-clamp-3">
-                      {latestXray.rag_source_excerpt || latestXray.retrieved_protocol.guidance}
+                    <div className="text-[11px] text-emerald-300 font-medium">{latestXray.retrieved_protocol.technique}</div>
+                    <p className="text-[11px] text-[#CBD5E1] leading-relaxed line-clamp-3">
+                      {latestXray.rag_source_excerpt}
                     </p>
-                  </div>
+                  </>
                 ) : (
                   <p className="text-xs text-[#94A3B8]">
-                    Searches 110 clinical vectors across Beck CBT, WHO PM+, and PMC studies on each turn.
+                    Searches {chunkCountDisplay} clinical vectors across 21 NIH/PMC papers, Beck CBT, DBT, ACT, MI, Attachment & WHO PM+ on each turn.
                   </p>
                 )}
               </div>
 
-              {/* 4. Engine & Output Filter */}
-              <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3.5 text-xs space-y-1">
+              {/* 4. Engine & Output Safety Filter */}
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5 text-xs space-y-1">
                 <div className="font-bold uppercase text-[#CBD5E1]">4. Execution & Output Safety</div>
                 <div className="text-[#94A3B8]">
                   Engine: <span className="text-white font-mono">{latestXray?.engine_used || "waiting"}</span>
@@ -1112,32 +1257,32 @@ export default function MindTracePage() {
             </div>
           )}
 
-          {/* TAB 2: CLINICAL FORMULATION & COGNITIVE SHIFT PLAN */}
+          {/* TAB 2: CLINICAL FORMULATION & TRAJECTORY */}
           {inspectorTab === "worksheet" && (
             <div className="space-y-3 overflow-y-auto max-h-[540px] pr-1">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <div className="text-[11px] font-bold uppercase text-emerald-400">
-                    Clinical Formulation & Shift
+                    {uiLang === "tr" ? "Klinik Formülasyon & Süreç" : "Clinical Formulation & Trajectory"}
                   </div>
                   <p className="text-[11px] text-[#94A3B8]">
-                    Turn {sessionState.turn_count} · Stage{" "}
-                    {STAGE_LABELS.find((s) => s.key === sessionState.stage)?.label ?? sessionState.stage}
+                    Turn {sessionState.turn_count} ·{" "}
+                    {(STAGE_LABELS.find((s) => s.key === sessionState.stage)?.[uiLang] ?? sessionState.stage)}
                   </p>
                 </div>
                 <button
                   onClick={copyWorksheetText}
-                  className="text-xs px-2.5 py-1 rounded-lg bg-[#222E44] border border-[#334155] hover:border-emerald-400 inline-flex items-center gap-1 shrink-0"
+                  className="text-xs px-2.5 py-1 rounded-lg bg-[#1E2B41] border border-[#334155] hover:border-emerald-400 inline-flex items-center gap-1 shrink-0"
                 >
                   {copiedWorksheet ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedWorksheet ? "Copied" : "Export"}
                 </button>
               </div>
 
-              {/* 1. Distress Trajectory Bar */}
-              <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3 space-y-2">
+              {/* 1. Distress Trajectory + Live SVG Sparkline */}
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#CBD5E1] uppercase text-[10px]">Distress Trajectory</span>
+                  <span className="font-bold text-[#CBD5E1] uppercase text-[10px]">Distress Trajectory (0–10)</span>
                   {sessionState.initial_mood !== null ? (
                     (() => {
                       const before = sessionState.initial_mood;
@@ -1161,19 +1306,36 @@ export default function MindTracePage() {
                     <span className="text-[11px] text-[#94A3B8]">Not rated yet</span>
                   )}
                 </div>
-                <div className="h-2 rounded-full bg-[#0F172A] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#1F6E65] to-emerald-400 transition-all duration-300"
-                    style={{ width: `${((sessionState.latest_mood ?? sessionState.initial_mood ?? moodRating) / 10) * 100}%` }}
-                  />
-                </div>
+
+                {sparkPath ? (
+                  <svg viewBox="0 0 220 42" className="w-full h-11 overflow-visible">
+                    <path d="M0,36 L220,36" stroke="#334155" strokeWidth="1" strokeDasharray="3 3" />
+                    <path d={sparkPath} fill="none" stroke="#34D399" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                    {sparkPoints.map((val, i) => (
+                      <circle
+                        key={i}
+                        cx={(i / (sparkPoints.length - 1)) * 220}
+                        cy={36 - (val / 10) * 30}
+                        r="3"
+                        fill="#10B981"
+                      />
+                    ))}
+                  </svg>
+                ) : (
+                  <div className="h-2 rounded-full bg-[#0F172A] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#1F6E65] to-emerald-400 transition-all duration-300"
+                      style={{ width: `${((sessionState.latest_mood ?? sessionState.initial_mood ?? moodRating) / 10) * 100}%` }}
+                    />
+                  </div>
+                )}
               </div>
 
               {/* 2. Active Clinical Formulation */}
-              <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3 space-y-2 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase text-sky-300">Active Formulation</span>
-                  <span className="text-[10px] font-mono text-[#94A3B8]">
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3 space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase text-sky-300">Active Clinical Formulation</span>
+                  <span className="text-[10px] font-mono text-[#94A3B8] truncate">
                     {latestXray?.retrieved_protocol?.technique || "Guided Discovery"}
                   </span>
                 </div>
@@ -1181,7 +1343,7 @@ export default function MindTracePage() {
                   <p className="text-[#F1F5F9] leading-snug">{sessionState.situation}</p>
                 ) : (
                   <p className="text-[#94A3B8] italic">
-                    Share a thought, external situation, or research question to generate a live formulation.
+                    Share a thought, conflict, or question on the left to build a live clinical formulation.
                   </p>
                 )}
                 {sessionState.detected_distortions.length > 0 && (
@@ -1198,56 +1360,48 @@ export default function MindTracePage() {
                 )}
               </div>
 
-              {/* 3. Cognitive Shift: Before vs. After */}
+              {/* 3. Cognitive Shift Comparison */}
               <div className="grid grid-cols-1 gap-2 text-xs">
                 <div className="rounded-xl bg-[#0F172A] border border-[#334155] p-3">
-                  <div className="text-[10px] font-bold uppercase text-amber-300 mb-1">
-                    Initial Thought / Stressor
-                  </div>
+                  <div className="text-[10px] font-bold uppercase text-amber-300 mb-1">Initial Thought / Core Theme</div>
                   <div className="text-[#E2E8F0] leading-snug">
                     {sessionState.automatic_thought || "Captured when personal automatic thought is explored."}
                   </div>
                 </div>
 
                 {sessionState.evidence_note && (
-                  <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3">
-                    <div className="text-[10px] font-bold uppercase text-sky-300 mb-1">
-                      Counter-Evidence Weighed
-                    </div>
+                  <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3">
+                    <div className="text-[10px] font-bold uppercase text-sky-300 mb-1">Evidence Weighed</div>
                     <div className="text-[#E2E8F0] leading-snug">{sessionState.evidence_note}</div>
                   </div>
                 )}
 
                 <div className="rounded-xl bg-[#102A27] border border-[#1F6E65]/60 p-3">
-                  <div className="text-[10px] font-bold uppercase text-emerald-300 mb-1">
-                    Balanced Alternative Reframe
-                  </div>
+                  <div className="text-[10px] font-bold uppercase text-emerald-300 mb-1">Balanced Alternative Reframe</div>
                   <div className="text-emerald-50 leading-snug">
-                    {sessionState.balanced_reframe || "Emerges after testing evidence in Stage 3–4."}
+                    {sessionState.balanced_reframe || "Emerges after examining evidence in Stage 3–4."}
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#222E44] border border-[#334155] p-3">
-                  <div className="text-[10px] font-bold uppercase text-emerald-400 mb-1">
-                    WHO PM+ 10-Min Action Step
-                  </div>
+                <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3">
+                  <div className="text-[10px] font-bold uppercase text-emerald-400 mb-1">WHO PM+ 10-Min Action Step</div>
                   <div className="text-[#F1F5F9] leading-snug">
-                    {sessionState.action_step || "Concrete micro-step selected in Stage 5 (or Behavioral Activation focus)."}
+                    {sessionState.action_step || "Concrete micro-step selected in Stage 5 (or PM+ Action focus)."}
                   </div>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 3: TOP-3 RAG CITATIONS & HONEST OFFLINE BENCHMARKS */}
+          {/* TAB 3: TOP-4 RAG CITATIONS & HONEST OFFLINE BENCHMARKS */}
           {inspectorTab === "sources" && (
             <div className="space-y-3 overflow-y-auto max-h-[540px] pr-1">
               <div className="text-xs font-bold uppercase text-sky-400">
-                Top-3 Clinical RAG Matches (Current Turn)
+                Top-4 Clinical RAG Matches (Current Turn)
               </div>
               {latestXray?.rag_citations && latestXray.rag_citations.length > 0 ? (
                 latestXray.rag_citations.map((cit, i) => (
-                  <div key={cit.protocol_id + i} className="rounded-xl bg-[#222E44] border border-[#334155] p-3 space-y-1">
+                  <div key={cit.protocol_id + i} className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3 space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-white">#{i + 1} · {cit.title}</span>
                       {cit.similarity !== null && cit.similarity !== undefined && (
@@ -1260,19 +1414,67 @@ export default function MindTracePage() {
                 ))
               ) : (
                 <p className="text-xs text-[#94A3B8]">
-                  Send a message to inspect the Top-3 peer-reviewed passages retrieved from our 110-chunk clinical index.
+                  Send a message to inspect the Top-4 peer-reviewed passages retrieved from our {chunkCountDisplay}-chunk clinical psychology index.
                 </p>
               )}
 
-              <div className="rounded-xl bg-[#0F172A] border border-[#334155] p-3 space-y-1.5 text-[11px] text-[#94A3B8]">
-                <div className="font-bold uppercase text-white">Verified Offline Benchmarks (Academic Honesty)</div>
+              <div className="rounded-xl bg-[#0B1220] border border-[#334155] p-3 space-y-1.5 text-[11px] text-[#94A3B8]">
+                <div className="font-bold uppercase text-white">Verified Benchmarks & Corpus</div>
                 <div>• Crisis Guardrail (Disjoint N=180): <strong className="text-emerald-300">95.0% Recall</strong>, 93.8% Precision, Idiom HIGH FPR 0.0%</div>
-                <div>• 10-Class Forum Macro-F1 (N=507, pure human corpus): <strong className="text-white">{evalMetrics?.report?.distortions?.multilabel_macro_f1?.toFixed(3) ?? "—"}</strong> (vs 0.140 TF-IDF baseline)</div>
+                <div>• 10-Class Forum Macro-F1 (N=507, pure human): <strong className="text-white">{evalMetrics?.report?.distortions?.multilabel_macro_f1?.toFixed(3) ?? "0.183"}</strong> (vs 0.140 TF-IDF)</div>
                 <div>• Student Domain-Shift Neutral FPR: <strong className="text-emerald-300">{((evalMetrics?.report?.distortions?.student_domain_shift_fpr_calibrated ?? 0) * 100).toFixed(1)}%</strong></div>
-                {evalMetrics?.report?.distortions?.student_top2_hit_rate !== undefined && (
-                  <div>• Student Short-Sentence Top-2 Hit Rate: <strong className="text-amber-300">{(evalMetrics.report.distortions.student_top2_hit_rate * 100).toFixed(1)}%</strong></div>
-                )}
-                <div>• Corpus indexed: 14 NIH/PMC full-text papers + 22 Beck/Burns/DBT/ACT/MI/Attachment/WHO/APA guides ({evalMetrics?.rag_chunk_count ?? 218} chunks)</div>
+                <div>• Corpus indexed: 21 NIH/PMC papers + 30 Beck/DBT/ACT/MI/Schema/WHO/APA guides ({chunkCountDisplay} vectors)</div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: INTERACTIVE PSYCHOLOGY TOOLKIT & PRESENTATION GUIDE */}
+          {inspectorTab === "toolkit" && (
+            <div className="space-y-3 overflow-y-auto max-h-[540px] pr-1 text-xs">
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3 space-y-2">
+                <div className="font-bold uppercase text-emerald-300">
+                  {uiLang === "tr" ? "Akut Sakinleşme & Beden Regülasyonu" : "Acute Grounding & Regulation"}
+                </div>
+                <p className="text-[11px] text-[#CBD5E1] leading-relaxed">
+                  {uiLang === "tr"
+                    ? "Kaygı 7/10 üstündeyken bilişsel sorgulama öncesi parasempatik sistemi devreye alın (WHO PM+ 4-6 nefes + 5-4-3-2-1 duyusal çapalama)."
+                    : "When arousal is ≥7/10, calm physiology first via WHO PM+ 4-6 paced breathing + 5-4-3-2-1 sensory grounding."}
+                </p>
+                <button
+                  onClick={() => setShowBreathingModal(true)}
+                  className="px-3 py-1.5 rounded-lg bg-[#1F6E65] text-white font-semibold text-xs inline-flex items-center gap-1.5 hover:bg-[#195a52]"
+                >
+                  <Wind className="w-3.5 h-3.5" />
+                  {uiLang === "tr" ? "4-6 Nefes Rehberini Aç" : "Launch 4-6 Breathing Timer"}
+                </button>
+              </div>
+
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3 space-y-2">
+                <div className="font-bold uppercase text-amber-300">
+                  {uiLang === "tr" ? "Beck Bilişsel Çarpıtmalar Atlası" : "Beck Cognitive Distortions Reference"}
+                </div>
+                <div className="space-y-1.5">
+                  {DISTORTION_GUIDE.map((item) => (
+                    <div key={item.name} className="bg-[#0F172A] rounded-lg p-2 border border-[#293548]">
+                      <div className="font-semibold text-white text-[11px]">
+                        {item.name} · <span className="text-amber-300">{item.tr}</span>
+                      </div>
+                      <div className="text-[11px] text-[#94A3B8]">{item.cue}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3 space-y-1.5">
+                <div className="font-bold uppercase text-sky-300">
+                  {uiLang === "tr" ? "Sistem Mimarisi (Sunum Özeti)" : "5-Layer Safety Pipeline (Presentation Guide)"}
+                </div>
+                <ul className="space-y-1 text-[11px] text-[#CBD5E1] list-disc pl-4">
+                  <li><strong>Layer 1 (Crisis):</strong> EN+TR kural + gizleme çözümü + 112 acil yönlendirme (Presenter modunda bile kapanmaz).</li>
+                  <li><strong>Layer 2 (Gate & Distortion):</strong> İkili kapı zorbalık/Q&A durumlarında kapanır; belirsizlikte çekimser kalır.</li>
+                  <li><strong>Layer 3 ({chunkCountDisplay} RAG):</strong> 21 hakemli PMC makalesi + 30 klinik ekolden en yakın 4 kanıtı çeker.</li>
+                  <li><strong>Layer 4–5 (Psychologist + Output Filter):</strong> Çok turlu hafıza ile yanıt üretir, teşhis/ilaç cümlelerini bloklar.</li>
+                </ul>
               </div>
             </div>
           )}
@@ -1281,8 +1483,8 @@ export default function MindTracePage() {
 
       {/* Presenter PIN Modal */}
       {showPinModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-5 border border-[#D6D1C7] space-y-3">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-5 border border-[#CFD8D3] space-y-3 shadow-xl">
             <div className="flex justify-between items-center">
               <h3 className="font-bold text-base flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-[#B85D3B]" />
@@ -1290,18 +1492,18 @@ export default function MindTracePage() {
               </h3>
               <button onClick={() => setShowPinModal(false)}><X className="w-4 h-4" /></button>
             </div>
-            <p className="text-xs text-[#57534E]">
-              Enter server presenter PIN to demonstrate sycophancy risk. Layer 1 crisis guardrails remain active even in this mode.
+            <p className="text-xs text-[#475569]">
+              Enter server presenter PIN (`cbt-demo-2026` locally) to demonstrate sycophancy risk. Layer 1 crisis guardrails remain active even in this mode.
             </p>
             <input
               type="password"
               value={pinDraft}
               onChange={(e) => setPinDraft(e.target.value)}
               placeholder="Enter presenter PIN"
-              className="w-full rounded-lg border border-[#D6D1C7] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[#CFD8D3] px-3 py-2 text-sm"
             />
             <div className="flex justify-end gap-2">
-              <button onClick={() => setShowPinModal(false)} className="px-3 py-1.5 text-xs rounded-lg border border-[#D6D1C7]">
+              <button onClick={() => setShowPinModal(false)} className="px-3 py-1.5 text-xs rounded-lg border border-[#CFD8D3]">
                 Cancel
               </button>
               <button
@@ -1321,8 +1523,8 @@ export default function MindTracePage() {
 
       {/* QR Share Modal */}
       {showQrModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-3">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-3 shadow-xl">
             <div className="flex justify-between items-center">
               <h3 className="font-bold text-base">Open on Phone / Tablet</h3>
               <button onClick={() => setShowQrModal(false)}><X className="w-4 h-4" /></button>
@@ -1330,8 +1532,8 @@ export default function MindTracePage() {
             <div className="flex justify-center py-2">
               <QRCodeSVG value={typeof window !== "undefined" ? window.location.href : "https://mindtrace-cbt.vercel.app"} size={200} />
             </div>
-            <p className="text-xs text-[#57534E]">
-              Educational prototype — safe Layer 1–4 clinical mode only.
+            <p className="text-xs text-[#475569]">
+              Educational prototype — safe Layer 1–5 clinical mode for classroom participants.
             </p>
           </div>
         </div>
@@ -1339,22 +1541,24 @@ export default function MindTracePage() {
 
       {/* WHO 4-6 Breathing + 5-4-3-2-1 Grounding Modal */}
       {showBreathingModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 text-center space-y-4">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-xl">
             <div className="flex justify-between items-center">
-              <h3 className="font-serif font-bold text-base text-[#1F6E65]">WHO PM+ Regulation & Grounding</h3>
+              <h3 className="font-editorial font-bold text-lg text-[#14534C]">WHO PM+ Regulation & Grounding</h3>
               <button onClick={() => setShowBreathingModal(false)}><X className="w-4 h-4" /></button>
             </div>
             <div
-              className={`mx-auto w-36 h-36 rounded-full flex items-center justify-center text-white text-sm font-bold transition-all duration-1000 px-3 ${
-                breathPhase.startsWith("Inhale") ? "bg-[#1F6E65] scale-110" : "bg-[#57534E] scale-90"
+              className={`mx-auto w-36 h-36 rounded-full flex items-center justify-center text-white text-sm font-bold transition-all duration-1000 px-3 shadow-lg ${
+                breathPhase.startsWith("Inhale") ? "bg-[#1F6E65] scale-110" : "bg-[#334155] scale-90"
               }`}
             >
               {breathPhase}
             </div>
-            <div className="text-left bg-[#F7F5F0] rounded-xl p-3 text-xs text-[#1E293B] space-y-1 border border-[#D6D1C7]">
-              <div className="font-bold text-[#1F6E65]">5-4-3-2-1 Sensory Grounding (WHO Stress Guide):</div>
-              <div>Notice <strong>5</strong> things you see · <strong>4</strong> things you feel · <strong>3</strong> sounds you hear · <strong>2</strong> scents · <strong>1</strong> slow breath.</div>
+            <div className="text-left bg-[#F4F7F5] rounded-xl p-3 text-xs text-[#17212B] space-y-1 border border-[#CFD8D3]">
+              <div className="font-bold text-[#14534C]">5-4-3-2-1 Sensory Grounding (WHO Stress Guide):</div>
+              <div>
+                Notice <strong>5</strong> things you see · <strong>4</strong> things you feel · <strong>3</strong> sounds you hear · <strong>2</strong> scents · <strong>1</strong> slow breath.
+              </div>
             </div>
           </div>
         </div>

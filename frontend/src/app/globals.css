@@ -2,8 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
 body {
-  background-color: #f7f5f0;
-  color: #1e293b;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #17212b;
+  font-family: var(--font-sans);
+  background-color: #eef2ef;
+  background-image:
+    radial-gradient(900px 520px at 8% -4%, rgba(31, 110, 101, 0.14), transparent 62%),
+    radial-gradient(760px 480px at 94% 6%, rgba(16, 42, 67, 0.10), transparent 60%),
+    radial-gradient(680px 520px at 52% 100%, rgba(180, 120, 74, 0.08), transparent 65%),
+    linear-gradient(to right, rgba(31, 110, 101, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 110, 101, 0.032) 1px, transparent 1px);
+  background-size: auto, auto, auto, 36px 36px, 36px 36px;
+  background-attachment: fixed;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
 }

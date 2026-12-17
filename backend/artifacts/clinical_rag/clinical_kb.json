@@ -218,6 +218,88 @@
     "text": "Fitzpatrick et al. (2017) found Woebot reduced PHQ-9 depressive symptoms over 2 weeks vs. an information-only control (d=0.44) in young adults. Inkster et al. (2018) observed higher mood gains among frequent Wysa users in a real-world observational sample (non-RCT). Li et al. (2023) meta-analysis reported small-to-moderate reductions in depression/anxiety across AI chatbots, while highlighting high dropout rates and the need for human oversight."
   },
   {
+    "doc_id": "rogers-person-centered-core",
+    "source": "Rogers, C. (1957) · Person-Centered Therapy — Necessary & Sufficient Conditions",
+    "technique": "Empathic Attunement, Congruence & Unconditional Positive Regard",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Carl Rogers proposed that therapeutic change depends on accurate empathic understanding, therapist congruence (genuineness), and unconditional positive regard. AI systems must avoid hollow flattery while still communicating warm non-judgmental presence before attempting cognitive restructuring."
+  },
+  {
+    "doc_id": "ellis-rebt-abc-model",
+    "source": "Ellis, A. · Rational Emotive Behavior Therapy (REBT) — ABCDE Model",
+    "technique": "Separating Activating Event (A), Rigid Belief (B), and Consequence (C)",
+    "distortions": [
+      "SHOULD_STATEMENTS",
+      "ALL_OR_NOTHING",
+      "CATASTROPHIZING"
+    ],
+    "text": "In REBT, distress (C) stems less directly from external activating events (A) than from rigid 'must/should' beliefs and awfulizing demands (B). Disputing (D) helps replace absolute demands with flexible preferences while respecting the real difficulty of the situation."
+  },
+  {
+    "doc_id": "seligman-learned-helplessness",
+    "source": "Seligman & Abramson · Learned Helplessness & Attributional Style",
+    "technique": "Reframing Internal-Stable-Global Attributions of Failure",
+    "distortions": [
+      "OVERGENERALIZATION",
+      "PERSONALIZATION",
+      "LABELING"
+    ],
+    "text": "Depressive helplessness grows when setbacks are explained as Internal ('it is purely my flaw'), Stable ('it will never change'), and Global ('it ruins everything'). CBT helps shift explanations toward Specific, Modifiable factors without denying disappointment."
+  },
+  {
+    "doc_id": "young-schema-therapy",
+    "source": "Young, J. · Schema Therapy — Early Maladaptive Schemas & Modes",
+    "technique": "Recognizing Abandonment, Defectiveness & Unrelenting Standards Modes",
+    "distortions": [
+      "LABELING",
+      "SHOULD_STATEMENTS",
+      "PERSONALIZATION"
+    ],
+    "text": "Deeply entrenched emotional reactions—such as sudden shame, perfectionistic overcompensation, or fear of rejection—often reflect Early Maladaptive Schemas activated by present triggers. Help the client recognize the protective coping mode ('Punitive Critic' or 'Avoidant Protector') with curiosity rather than self-blame."
+  },
+  {
+    "doc_id": "dbt-tipp-emotion-regulation",
+    "source": "Linehan, M. · Dialectical Behavior Therapy (DBT) — TIPP & Opposite Action",
+    "technique": "Distress Tolerance, Radical Acceptance & Opposite Action",
+    "distortions": [
+      "HIGH_DISTRESS_REGULATION",
+      "PANIC",
+      "EMOTIONAL_REASONING"
+    ],
+    "text": "When emotional arousal is overwhelming (7+/10), cognitive debate rarely lands until physiology settles. DBT recommends paced breathing (TIPP), non-judgmental naming of the emotion ('wave surfing'), and Opposite Action when avoidance or urges contradict long-term values."
+  },
+  {
+    "doc_id": "clark-wells-social-anxiety",
+    "source": "Clark & Wells (1995) · Cognitive Model of Social Anxiety",
+    "technique": "Shifting Self-Focused Attention & Testing Safety Behaviors",
+    "distortions": [
+      "MIND_READING",
+      "FORTUNE_TELLING",
+      "CATASTROPHIZING"
+    ],
+    "text": "Social anxiety and presentation panic are maintained by excessive self-focused monitoring ('my voice sounds shaky, everyone notices') and safety behaviors (avoiding eye contact, over-rehearsing). Invite external task-focus and test predicted social catastrophe against past reality."
+  },
+  {
+    "doc_id": "frankl-meaning-coping",
+    "source": "Frankl, V. · Logotherapy & Meaning-Centered Coping",
+    "technique": "Existential Emptiness & Purpose-Driven Agency",
+    "distortions": [
+      "LOW_MOTIVATION"
+    ],
+    "text": "When a person reports existential emptiness, feeling stuck, or comparing their timeline to peers, questioning cognitive errors alone can feel cold. Explore personal values, small sources of meaning, and what remains worth caring about even amid uncertainty."
+  },
+  {
+    "doc_id": "psychodynamic-defense-mechanisms-cbt",
+    "source": "Comparative Psychotherapy · Psychodynamic Defenses vs. Beck CBT",
+    "technique": "Conceptual Comparison (Insight / Transference vs. Structured Empiricism)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Psychodynamic therapy explores unconscious conflict, defense mechanisms (projection, rationalization, intellectualization), and transference, whereas Beck CBT focuses collaboratively on observable automatic thoughts, core beliefs, and behavioral experiments with strong RCT evidence for rapid symptom relief."
+  },
+  {
     "doc_id": "pmc5478797_abs",
     "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Abstract",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
@@ -1980,5 +2062,887 @@
       "CLINICAL_EVIDENCE"
     ],
     "text": "The aim of this study was to examine whether adding MBCT after an interdisciplinary rehabilitation programme is beneficial for individuals with current major depressive symptoms, as well as for those with minimal depressive symptoms at the start of MBCT treatment. Because MBCT was originally developed as a relapse-prevention intervention for recurrent depression [2, 8], depressive symptom severity at the start of MBCT was considered the primary clinical stratification variable. Anxiety and hopelessness were examined as secondary outcome measures rather than grouping variables. We hypothesized that MBCT would help patients maintain recovery after the interdisciplinary rehabilitation programme. Additionally, we h"
+  },
+  {
+    "doc_id": "pmc13876300_abs",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Care partners (family and friends) of persons with Alzheimer disease and Alzheimer disease–related dementias (AD/ADRD) experience substantial caregiving burden, psychological distress, and elevated suicide risk. Despite these elevated risks, there are currently no psychological interventions tailored to reduce suicidal ideation (SI) among care partners of persons with AD/ADRD. Existing interventions primarily target the care partners’ burden and distress. Furthermore, older care partners may underreport SI, underscoring the importance of incorporating indirect and multimethod indicators of suicide risk and vulnerability. This study aims to adapt, implement, and evaluate a dialectical behavior therapy (DBT) skil"
+  },
+  {
+    "doc_id": "pmc13876300_c2",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Suicide among middle-aged and older adults is a major public health concern. Suicide rates among older adults remain among the highest of any age group, and older adults are more likely than younger adults to die on their first suicide attempt [1,2]. Older adults experiencing suicidal ideation (SI) also report lower rates of help-seeking and disclosure of suicidal intent than younger adults [3]. Furthermore, older adult suicide decedents frequently experience depression, hopelessness, and interpersonal stressors prior to suicide [4]. These findings are particularly relevant for care partners (family members and friends) of persons with Alzheimer disease and Alzheimer disease–related dementias (AD/ADRD), who are"
+  },
+  {
+    "doc_id": "pmc13876300_c3",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Care partners of persons with AD/ADRD may also be at particularly elevated risk for suicide-related outcomes. They often provide extensive emotional, physical, financial, and supervisory support while managing chronic stress, caregiving burden, disrupted social functioning, financial strain, sleep disturbance, and emotional exhaustion [7-9]. As AD/ADRD progresses, caregiving responsibilities often intensify, resulting in sustained psychological burden over time [10]. Consequently, care partners experience elevated levels of depression, hopelessness, stress-related psychopathology, loneliness, and SI compared with similarly aged adults who are not providing dementia care [6,7,11]. Despite their elevated risk, in"
+  },
+  {
+    "doc_id": "pmc13876300_c4",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Current psychosocial interventions for care partners of persons with AD/ADRD generally focus on psychoeducation, reducing care partner burden, social support, stress management, and general coping strategies [13-16]. Although these interventions may improve aspects of psychological functioning, they rarely directly target suicide-related outcomes or address emotion dysregulation [17], distress tolerance [18], interpersonal stress [19], and chronic invalidation experiences [20] that may contribute to suicide risk [13,14,21]. Thus, a significant gap remains between existing intervention approaches and the clinical needs of care partners at elevated risk for suicide. Dialectical behavior therapy (DBT), with its em"
+  },
+  {
+    "doc_id": "pmc13876300_c5",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "DBT is a promising intervention framework for care partners of persons with AD/ADRD because it directly targets several psychological processes implicated in suicide risk within this population [22-24]. DBT is an evidence-based treatment originally developed for chronically suicidal individuals and has demonstrated efficacy across a range of high-risk clinical presentations characterized by emotion dysregulation and suicide risk [22-24]. DBT skills training includes modules on mindfulness, distress tolerance, interpersonal effectiveness, and emotion regulation [23,24], skills that may directly address the emotion dysregulation, chronic stress, interpersonal strain, and invalidating experiences commonly reported"
+  },
+  {
+    "doc_id": "pmc13876300_c6",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Preliminary research also supports the potential utility of DBT skills training among care partners of persons with AD/ADRD. Research has evaluated an 8-week DBT skills training intervention adapted for dementia care partners and reported improvements in coping strategies and emotional well-being, as well as reductions in fatigue [25]. However, approximately one-third of participants discontinued the intervention, highlighting persistent challenges with intervention engagement and retention [25]. Moreover, although DBT skills training interventions have demonstrated benefits across clinical populations, including when delivered without the full DBT treatment package [26-28], their effects on SI remain less esta"
+  },
+  {
+    "doc_id": "pmc13876300_c7",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "However, standard DBT protocols are highly intensive, typically involving weekly individual psychotherapy, group skills training, between-session coaching, and therapist consultation teams over 6 months to 1 year [29]. These approaches may not be feasible or scalable for care partners of persons with AD/ADRD who face substantial time, transportation, financial, and caregiving constraints. Therefore, there is a critical need to adapt DBT skills training interventions for adult care partners of persons with AD/ADRD while maintaining fidelity to core DBT principles."
+  },
+  {
+    "doc_id": "pmc13876300_c8",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Multimethod Suicide Risk Assessment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "An additional challenge in suicide prevention research among older adults is the underreporting of SI [30,31]. Older adults may minimize or deny SI because of stigma, perceived burdensomeness, generational attitudes toward mental health, or concerns about involuntary intervention [32,33]. Consequently, relying exclusively on SI self-report assessments may underestimate suicide risk [34,35]. To address this limitation, incorporating indirect and physiological indicators alongside self-report measures may provide a more comprehensive assessment of suicide risk and vulnerability."
+  },
+  {
+    "doc_id": "pmc13876300_c9",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Multimethod Suicide Risk Assessment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Heart rate variability (HRV), inflammatory biomarkers, and cortisol have each been linked to suicide and psychological distress. Specifically, lower HRV has been associated with emotion dysregulation, SI, and suicidal behaviors [36-39]. Additionally, elevated inflammation, including C-reactive protein (CRP) and interleukin-6, has been linked to suicide risk and psychological distress [40-42]. Altered cortisol levels and stress-related cortisol responses have also been associated with chronic stress exposure and suicidal behaviors [43]. Importantly, these physiological measures are not specific to suicide risk and may also be influenced by aging, chronic health conditions, medication use, and psychological stres"
+  },
+  {
+    "doc_id": "pmc13876300_c10",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Objectives",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The primary objective of this study is to adapt, implement, and evaluate a DBT skills training group intervention for adult care partners of persons with AD/ADRD who report direct or indirect indicators of suicide risk or vulnerability. Specifically, the study aims to adapt standard DBT skills training content to address the unique psychosocial stressors, caregiving experiences, and suicide-related risk factors faced by care partners of persons with AD/ADRD, while maintaining fidelity to core DBT principles."
+  },
+  {
+    "doc_id": "pmc13876300_c11",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Objectives",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A second objective of the study is to evaluate the feasibility, acceptability, and fidelity of the adapted DBT skills training intervention. Feasibility outcomes will include participant recruitment, retention, attendance, and completion of the intervention, whereas acceptability will be assessed through participant feedback, focus groups, and stakeholder implementation surveys. Intervention fidelity procedures will assess adherence to core DBT principles and the consistency of intervention delivery across groups."
+  },
+  {
+    "doc_id": "pmc13876300_c12",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Objectives",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The final objective is to examine preliminary indicators of intervention effectiveness across SI, suicide-related cognitions, psychosocial functioning, emotion regulation, interpersonal functioning, care partner burden, and physiological biomarkers. To examine these outcomes, the study will use a multimethod assessment approach that integrates self-report, qualitative, and physiological indicators to comprehensively characterize suicide-related risk processes among care partners of persons with AD/ADRD."
+  },
+  {
+    "doc_id": "pmc13876300_c13",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Objectives",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "We hypothesize that the adapted DBT group intervention will demonstrate acceptable feasibility, acceptability, and fidelity among adult care partners of persons with AD/ADRD. We further hypothesize that participants will demonstrate reductions in SI, suicide-related cognitions, care partner burden, and emotion dysregulation, along with improvements in psychosocial functioning and changes in stress- and immune-related biomarkers over the course of the intervention."
+  },
+  {
+    "doc_id": "pmc13876300_c14",
+    "source": "PMC13876300 · Trauma-Focused CBT & Cognitive Processing Therapy (PTSD) — Study Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This National Institutes of Health (NIH) stage 1 behavioral intervention development trial aims to adapt, implement, and evaluate a DBT skills training intervention for adult care partners of persons with AD/ADRD who report direct or indirect indicators of suicide risk or vulnerability. The study is funded by the National Institute on Aging (NIA) under award number R15AG080446."
+  },
+  {
+    "doc_id": "pmc13847724_abs",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study qualitatively explored psychological change processes as described by participants and therapists within a phase 2a clinical trial evaluating the safety, tolerability, and preliminary efficacy of a single dose of intranasal 5‐methoxy‐N,N‐dimethyltryptamine (5‐MeO‐DMT; BPL‐003) administered alongside psychological support and manualised cognitive behavioural therapy (CBT) for relapse prevention in alcohol use disorder (AUD). Embedded qualitative sub‐study within an open‐label, phase 2a, single‐dose (Day 0) clinical trial with 12‐week follow‐up (Day 84 endpoint). Semi‐structured interviews were conducted remotely with participants at Day 1 post‐dose and end‐of‐study (Day 84). Therapists were interviewe"
+  },
+  {
+    "doc_id": "pmc13847724_c2",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Alcohol use disorder (AUD) [Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition (DSM‐5)] is a major global public health challenge, with high prevalence, and substantial associated morbidity and mortality. In the United States, the 12‐month prevalence of AUD is 16.7% for men and 10.4% for women [1]. In the United Kingdom (UK), the corresponding 12‐month prevalence for alcohol dependence is approximately 6% for men and 2% for women [2]. Globally, more than 400 million individuals are estimated to have AUD [3]."
+  },
+  {
+    "doc_id": "pmc13847724_c3",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Pharmacological treatments for AUD, such as naltrexone and acamprosate, are often combined with psychotherapeutic interventions, including motivational interviewing (MI), cognitive behavioural therapy (CBT) focused on coping skills and relapse prevention and mindfulness‐based approaches emphasising acceptance [4]. Harm reduction and controlled drinking interventions have also been developed for patients pursuing reduced‐use goals [5]. Structured support groups, such as the Twelve‐step programmes, can help sustain abstinence [6]. Common therapeutic factors, including therapist empathy and a strong alliance, also appear to contribute importantly to outcomes alongside the specific techniques [7]."
+  },
+  {
+    "doc_id": "pmc13847724_c4",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Classic psychedelics such as psilocybin and 5‐methoxy‐N,N‐dimethyltryptamine (5‐MeO‐DMT) alter perception, cognition and affect, primarily via agonism of 5‐hydroxytryptamine (5‐HT) receptors [8]. Early research in the 1950s and 1960s suggested potential therapeutic value for AUD, although programmes varied widely in methodological rigour and levels of psychosocial support [9, 10, 11]. More recently, a proof‐of‐concept trial and a subsequent randomised controlled trial (RCT) found that psilocybin, combined with 12 weeks of structured support and manualised psychotherapy, was associated with reductions in heavy drinking days, increased rates of abstinence and reductions in World Health Organisation risk levels [1"
+  },
+  {
+    "doc_id": "pmc13847724_c5",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Emerging evidence from observational and early‐phase clinical studies suggests that 5‐MeO‐DMT may induce rapid, short‐lived alterations in consciousness associated with changes in psychological outlook and emotional expression [17, 18, 19, 20, 21]. Unlike psilocybin, which typically produces subjective effects lasting 4 to 6 hours, BPL‐003—a novel intranasal powder formulation of 5‐MeO‐DMT benzoate salt—produces psychedelic experiences of shorter duration (~45–90 minutes) [22]. This shorter time course may reduce clinical resource requirements and increasing treatment accessibility [23]. Compared to other classic psychedelics such as psilocybin, which primarily binds to 5‐HT2A receptors, 5‐MeO‐DMT has a relativ"
+  },
+  {
+    "doc_id": "pmc13847724_c6",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Findings from the first phase 2a open‐label clinical trial evaluating the safety, tolerability and preliminary efficacy of a single 10 mg dose of intranasal 5‐MeO‐DMT (BPL‐003), delivered alongside a standard 10‐week outpatient programme of manualised relapse‐prevention CBT for moderate to severe AUD were recently reported [26]."
+  },
+  {
+    "doc_id": "pmc13847724_c7",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — INTRODUCTION",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Two qualitative studies were embedded within that trial. The first, reported elsewhere, used micro‐phenomenological interviews to examine the structure and content of participants' acute experiences following 5‐MeO‐DMT dosing. The present study had three aims: to describe participants' histories of alcohol use, their motivations for change and expectations of the trial, situating their experiences before 5‐MeO‐DMT exposure;to explore participants' reported experiences the day after dosing and at a 12‐week follow‐up; andto summarise therapists' perspectives on participants' experiences, providing a complementary professional viewpoint."
+  },
+  {
+    "doc_id": "pmc13847724_c8",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This qualitative study was embedded within a phase 2a, open‐label, proof‐of‐concept, two‐centre clinical trial (ClinicalTrials.gov identifier: NCT05674929) evaluating a single 10 mg intranasal dose of BPL‐003 delivered with structured psychological support: three sessions (60–90 minutes) before and three sessions after the dosing and a 10‐week programme of relapse‐prevention–oriented CBT, with follow‐up to day 84 (week 12). Ethical approval was obtained as part of the parent trial from London‐Brent Research Ethics Committee, London (reference: 22/LO/0297). The parent trial's design and procedures have been recently reported in this journal [26]."
+  },
+  {
+    "doc_id": "pmc13847724_c9",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Participants and procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "All participants in the parent study (n = 13) had moderate to severe AUD with recent heavy drinking and were invited to take part in two optional semi‐structured interviews conducted remotely at two timepoints: 1 day after dosing (day 1) and at the end of 12‐week follow‐up (day 84). Ten participants consented and completed both interviews (8 men, 2 women) (Table 1). Three participants did not contribute qualitative data (2 declined without giving a reason and 1 withdrew from the main study following a suspected malfunction of the intranasal spray device). Six trial therapists consented to a single semi‐structured interview, conducted between days 15 and 42 post‐dose. M.S. conducted all interviews, each lasting "
+  },
+  {
+    "doc_id": "pmc13847724_c10",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Participants and procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The topic guide (Data S1) was mapped to the participant journey through the study and aimed to elicit descriptions of experiences of change in the course of the study and participants' meaning‐making regarding how these changes came about, and what factors may have influenced them [27], consistent with the principles of interpretative phenomenological analysis (IPA) [28]."
+  },
+  {
+    "doc_id": "pmc13847724_c11",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Participants and procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For participants, topics consisted of (1) history and motivation for study participation; (2) expectations, intentions and experience of preparation sessions; (3) dosing experience, meaning making and early changes; (4) impact of setting, role of psychological/therapeutic support; and (5) perceived treatment effects and subsequent changes. The therapist guide focused on observed changes and hypothesised mechanisms and feedback on the treatment model. Interviews were audio‐recorded, professionally transcribed verbatim and reviewed for quality control and anonymisation."
+  },
+  {
+    "doc_id": "pmc13847724_c12",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The analysis sought to understand how participants made sense of their experiences in context (IPA), and followed a systematic process, iterative categorization (IC) [29]. M.S. read through all transcripts for data familiarisation, and then coded (using NVivo software), both deductively according to the topics that were covered in the topic guide (to link the answers to the questions), and inductively as additional topics or patterns emerged, creating hierarchical coding trees. A.O.E. reviewed all coding in NVivo and discrepancies were discussed and resolved."
+  },
+  {
+    "doc_id": "pmc13847724_c13",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This coding structure, including quotations, was exported as a text file and further organised to form a narrative summary including extensive quotations from participants and therapists. Tables 2 and 3 show an overview of the topics emerging from the analysis, and additional quotations (Data S2) and detailed Supplementary Topic Summary Report (Data S3) are available as supplementary materials. The report was reviewed by other co‐authors, including J.M. and L.M., who were study therapists and provided clinical supervision and considered whether the report aligned with their understanding of the participants' and therapists' accounts."
+  },
+  {
+    "doc_id": "pmc13847724_c14",
+    "source": "PMC13847724 · Social Anxiety Disorder & Cognitive Behavioral Therapy — Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The topic summary report was then developed into the current manuscript, aiming to convey the experiences and perspectives of participants (through retaining their words), while also making sense of these through interpretations grounded in accounts of participants, therapists and the researchers' experiences, perspectives and knowledge of published literature [30]."
+  },
+  {
+    "doc_id": "pmc13809213_abs",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Major depressive disorder (MDD) is a leading cause of disability worldwide, with many patients experiencing inadequate response to standard antidepressants. Dysregulation of N-methyl-D-aspartate (NMDA) receptor activity is implicated in the pathophysiology of MDD. Satoprodil (BI 1569912), an oral NMDA subunit GluN2B-selective negative allosteric modulator, was evaluated for safety and efficacy in MDD in two multicenter, randomized, placebo-controlled Phase II dose-finding trials as an adjunctive or monotherapy. In each trial, patients (18–65 years old) were randomized 2:1:1:2 to placebo or satoprodil (5 mg, 10 mg, or 20 mg) once-daily for 6 weeks, with ongoing antidepressant treatment in the adjunctive trial. P"
+  },
+  {
+    "doc_id": "pmc13809213_c2",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Major depressive disorder (MDD), a leading cause of disability worldwide, is characterized by persistent low mood, anhedonia, and cognitive impairment [1, 2]. Despite the availability of multiple antidepressant classes, a substantial proportion of patients, particularly those with moderate-to-severe symptoms, fail to achieve adequate response [3, 4]. Adjunctive treatment strategies are often required, yet current options remain limited and are frequently associated with suboptimal efficacy or tolerability [5–8]. The burden of MDD underscores the need for novel therapeutic approaches that target alternative neurobiological pathways beyond monoaminergic systems [9]."
+  },
+  {
+    "doc_id": "pmc13809213_c3",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Within the N-methyl-D-aspartate (NMDA) receptor family, GluN1-N3 subunits play critical roles in determining receptor kinetics, localization, and downstream signaling [10, 11]. GluN2B subunit-containing NMDA receptors (formerly NR2B) are distinguished by their unique distribution and functional properties within the central nervous system, making them attractive targets for drug development. GluN2B-selective negative allosteric modulators (NAMs) may offer therapeutic benefits while minimizing off-target side effects often associated with activity at other subunits [10, 12–14]. Efficacy in MDD has been demonstrated with intravenous GluN2B NAMs onfasprodil and traxoprodil as an add-on to antidepressants in small "
+  },
+  {
+    "doc_id": "pmc13809213_c4",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Satoprodil (formerly BI 1569912) is an investigational oral GluN2B NAM designed to rapidly relieve depressive symptoms in patients with MDD, potentially without dissociative side effects. Across 3 Phase I trials, single and multiple doses of satoprodil (0.25–40 mg) were well tolerated with a favorable safety profile demonstrated in healthy male participants and elderly individuals (NCT04445090; NCT04978506; NCT04958252) [18]. In a Phase Ib trial in patients with moderate-to-severe MDD and insufficient response to ongoing antidepressant monotherapy (NCT04937829), exploratory analyses showed that a single 20 mg dose of satoprodil was associated with clinically meaningful improvement in Montgomery Åsberg Depressio"
+  },
+  {
+    "doc_id": "pmc13809213_c5",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Trial design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "These were Phase II, multicenter, randomized, double-blind, placebo-controlled trials lasting 6 weeks. The adjunctive trial (1447-0005; NCT06280235) was conducted at 53 trial centers across 7 countries (USA, Belgium, Bulgaria, Czech Republic, Germany, China, and Japan) between 27 March 2024 and 28 March 2025. The monotherapy trial (1447-0012; NCT06558344) was conducted at 36 trial centers across the USA and Japan between 1 October 2024 and 12 May 2025. Both trials consisted of 3 phases: a screening phase (Days –21 to –3 [adjunctive trial]; Days –30 to –1 [monotherapy trial]), a randomized treatment phase lasting 6 weeks, and an 8-day post-treatment follow-up phase (Supplementary Fig. 1A, B). The adjunctive tria"
+  },
+  {
+    "doc_id": "pmc13809213_c6",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Trial design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The trials were conducted in accordance with the International Conference on Harmonisation Guidelines for Good Clinical Practice, the ethical principles of the Declaration of Helsinki, and all applicable regulatory requirements. All protocols and required documents were reviewed and approved by the Independent Ethics Committee of the trial centers and relevant local authorities. All patients provided written, informed consent and could discontinue the trials at any time."
+  },
+  {
+    "doc_id": "pmc13809213_c7",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Patients",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In both trials, adults 18–65 years of age with an established MDD diagnosis, a current depressive episode duration of ≥8 weeks at the time of screening (adjunctive) or randomization (monotherapy), and ≤24 months at the time of randomization (monotherapy only) were eligible for enrollment. MDD diagnosis per Diagnostic and Statistical Manual of Mental Disorders 5th Edition (DSM-5) was confirmed by the Mini-International Neuropsychiatric Interview (MINI) at screening for both trials. Patients were also required to have moderate-to-severe depression as confirmed by a Hamilton Depression Rating Scale-17 (HDRS-17) score of >17 (adjunctive trial) or ≥20 (monotherapy trial). Female patients of childbearing potential we"
+  },
+  {
+    "doc_id": "pmc13809213_c8",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Patients",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For the adjunctive trial, patients were also required to have a documented ongoing monotherapy treatment with an SSRI/SNRI of ≥6 weeks at the randomization visit and show insufficient treatment response ( < 50% response to current antidepressant as assessed by the Antidepressant Treatment Response Questionnaire [ATRQ]). Patients were allowed to have tried 1 to 4 antidepressants during their current episode. For the monotherapy trial, patients were required to have a Clinical Global Impression Severity Scale (CGI-S) score ≥4 with 0 to 1 previous antidepressant treatment failures in the current episode."
+  },
+  {
+    "doc_id": "pmc13809213_c9",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Patients",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Individuals who met any of the following criteria were excluded from both studies: a history of schizophrenia-spectrum disorders, bipolar disorder, or delusional disorder; a current diagnosis of antisocial, paranoid, schizoid, or schizotypal personality disorder, or MDD with psychotic features or any personality disorder likely to impact trial participation (per investigator judgment); or any other mental disorder treated within the past 6 months. Individuals with a history of seizure disorders, a current or recent history of clinically significant suicidal ideation (Columbia-Suicide Severity Rating Scale [C-SSRS] category 4 or 5) with intent within the past 3 months or a suicidal attempt within the past year, "
+  },
+  {
+    "doc_id": "pmc13809213_c10",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Randomization and blinding",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In both trials, eligible patients were randomized (2:1:1:2) to receive 6 weeks of oral treatment with either placebo or 1 of 3 doses of satoprodil (5 mg, 10 mg, or 20 mg) QD. Treatment was assigned in blocks of 12 (adjunctive trial) and 6 (monotherapy trial) using an Interactive Response Technology system, based on a validated procedure that employed a pseudo-random number generator. Randomization in both trials was stratified by baseline MDD severity, defined as baseline MADRS total score <24 versus ≥24. Randomization in the adjunctive trial was also stratified by cohort (with versus without lead-in phase), and in the monotherapy trial by region (USA versus Japan) and number of antidepressant treatments taken "
+  },
+  {
+    "doc_id": "pmc13809213_c11",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Endpoints and assessments",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The primary endpoint for both trials was the change from baseline in MADRS total score at Week 6. Additional efficacy endpoints for both trials were change from baseline in MADRS total score at Day 8, response defined as ≥50% MADRS reduction from baseline at Day 8, response defined as ≥50% MADRS reduction from baseline at Week 6, remission defined as MADRS total score ≤10 at Week 6, change from baseline in Symptoms of Major Depressive Disorder Scale (SMDDS) total score at Day 8, and change from baseline in SMDDS total score at Week 4. Key safety and tolerability assessments for both trials included on-treatment adverse events (AEs; coded using Medical Dictionary for Regulatory Activities [MedDRA]), AEs of speci"
+  },
+  {
+    "doc_id": "pmc13809213_c12",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Statistical analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The sample size calculation was based on an assumed maximum difference in change from baseline in MADRS total score at Week 6 of satoprodil versus placebo of ≤ –4 points, a standard deviation of 10 points in MADRS total score change from baseline at Week 6, as well as on several pre-specified monotone dose-response relationship models."
+  },
+  {
+    "doc_id": "pmc13809213_c13",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Statistical analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Assuming a drop-out rate of approximately 18%, the total sample size required was approximately 222 patients (n = 74 placebo, n = 37 satoprodil 5 mg, n = 37 satoprodil 10 mg, n = 74 satoprodil 20 mg) for each trial to ensure 180 evaluable patients for the primary endpoint analysis. Based on these assumptions, there was a success probability of approximately 82% on average across the different considered dose-response relationship models to determine a non-flat dose-response curve based on at least one of the candidate models. Consistent with the objective of detecting a dose–response signal in a Phase II setting, in the multiple comparison procedure (MCP), the one-sided significance level was set to 10%. One-si"
+  },
+  {
+    "doc_id": "pmc13809213_c14",
+    "source": "PMC13809213 · Panic Disorder, Interoceptive Exposure & CBT — Statistical analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Patient disposition analyses were conducted using the screened set, defined as all patients who had a signed informed consent form. The randomized set included all randomized patients, whether treated or not. The primary analysis set (PAS) included all randomized patients who received at least one dose of satoprodil or placebo during the trials, had a baseline MADRS total score ≥24, and was used for the primary analysis and all other MADRS-related endpoints. The treated set (TS) included all patients who were randomized and treated with satoprodil or placebo. The TS was used for safety and for efficacy analyses unrelated to MADRS."
+  },
+  {
+    "doc_id": "pmc13639086_abs",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Obsessive-compulsive disorder (OCD) has been increasingly linked to alterations in functional connectivity (FC) across large-scale brain networks, particularly the default mode (DMN), salience (SN), and central executive network (CEN), known as the triple-networks. However, little is known about how connectivity patterns evolve following treatment. We examined both static and dynamic resting-state FC in 25 adults with OCD and 21 matched healthy controls (HCs) at baseline, one week, and three months following intensive exposure and response prevention (ERP) using the Bergen 4-Day Treatment (B4DT). Independent component analysis (ICA) and sliding-window approaches were used to evaluate network connectivity within"
+  },
+  {
+    "doc_id": "pmc13639086_c2",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Obsessive-compulsive disorder (OCD) is characterized by intrusive, anxiety-provoking thoughts, images, or urges (obsessions), and repetitive, exaggerated mental or physical behaviors (compulsions), affecting 2–3% of the population [1]. The disorder is associated with an impairing course if left untreated, for which cognitive behavioral therapy (CBT), including exposure and response prevention (ERP) [2, 3], and selective serotonin reuptake inhibitors (SSRIs) constitute established first-line treatment options [1]. Although the pathophysiology of OCD remains incompletely understood, prevailing neurobiological models have implicated dysfunction within and between cortico-striato-thalamo-cortical (CSTC) brain circu"
+  },
+  {
+    "doc_id": "pmc13639086_c3",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "While most large-scale brain network studies have evaluated static FC [8], recent work suggests that dynamic FC is a more sensitive index of functional brain organization [8, 20–22]. In contrast to static FC, which measures the average interregional patterns in FC during the entire scan duration, dynamic FC includes the present dynamic and time-varying information in the rs-fMRI data. Interindividual alterations of dynamic FC during rest have been demonstrated in several psychiatric and neurological conditions, including major depressive disorder (MDD) [23], attention-deficit/hyperactivity disorder (ADHD) [24], autism spectrum disorder (ASD) [25], schizophrenia, and bipolar disorder [26]. The consideration of a"
+  },
+  {
+    "doc_id": "pmc13639086_c4",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Recurrent time-varying connectivity during resting-state fMRI can be characterized as distinct brain states [29–32]. Two commonly used metrics to describe the interindividual dynamic properties of the dynamic states are the fraction of time, which measures the time spent in a brain state, and the number of transitions, which characterizes the frequency of transitions between the states. Recently, Li and colleagues [14] investigated both static FC and dynamic FC states in individuals with OCD and matched HCs in the largest sample to date within the triple-network model. They found that OCD patients exhibit stronger, static connectivity within the DMN and brain areas of the CEN. Both static and dynamic FC were we"
+  },
+  {
+    "doc_id": "pmc13639086_c5",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To the best of our knowledge, no study has investigated whether dynamic FC states change following successful treatment in OCD. In this study, we examined both static and dynamic FC using the triple-network model in OCD patients directly before-, three days after-, and three months following a concentrated ERP format, relative to matched HCs undergoing the same longitudinal scanning protocol. Accordingly, this longitudinal case-control design allows characterization of connectivity changes over time associated with clinical improvement; however, causal inference is limited by the absence of an untreated OCD comparison group. By combining static and dynamic functional analyses with clinical measures before and a"
+  },
+  {
+    "doc_id": "pmc13639086_c6",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Thirty-five OCD patients and 31 healthy controls (HC) participated in this study and were also included in a previous study using graph theoretical measures of resting-state FC [27]. The patient group was recruited from an OCD clinic at Haukeland University Hospital, Bergen, Norway, and the HC through advertisements. The inclusion criteria included OCD as the primary diagnosis, aged 18 years or older, a minimum Yale-Brown Obsessive Compulsive Scale (Y-BOCS) score of 16, and fluency in Norwegian. Exclusion criteria for patients were symptoms primarily associated with hoarding, ongoing substance abuse, lifetime bipolar disorder or psychosis, suicidal ideation, intellectual disability, or being unwilling to refrai"
+  },
+  {
+    "doc_id": "pmc13639086_c7",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Clinical measures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The Structured Clinical Interview for DSM-IV (SCID) was used to diagnose OCD and lifetime mental health disorders in patients and to rule out any current or lifetime disorders in healthy control subjects. Severity measures of OCD were assessed using the Yale-Brown Obsessive-Compulsive Scale (Y-BOCS) [37] at baseline, directly after treatment, and at a three-month follow-up. Remission after treatment was defined as a Y-BOCS score ≤ 12, and clinically meaningful improvement was defined as a minimum of 35% decrease in the Y-BOCS score based on international consensus criteria [38]. At every time point, all participants completed the Obsessive Compulsive Inventory-Revised (OCI-R), [39] a self-report measure of OCD "
+  },
+  {
+    "doc_id": "pmc13639086_c8",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Treatment",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Individuals with OCD underwent the Bergen-4-Day Treatment (B4DT), a psychological treatment format implementing concentrated ERP in groups of 3-6 OCD patients over four consecutive days with a 1:1 ratio between patients and therapists. Effectiveness studies have shown that ∼~90% of patients respond, while the remission rate of the treatment is ∼~75% [42, 43], supported by randomized control and replication studies [44]. The treatment response is largely maintained four years after treatment [45]. The first treatment day involves a group psychoeducation session and planning of individual exposure tasks. The following two days consist of eight hours of therapist-assisted ERP in relevant settings. Between the seco"
+  },
+  {
+    "doc_id": "pmc13639086_c9",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Image acquisition",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "MRI scans were performed on a 3 T General Electric Discovery MR750 (GE Healthcare, Milwaukee, Wisconsin, USA) equipped with an eight-channel head coil. High-resolution T1-weighted images were acquired using a sagittal fast spoiled gradient recall sequence with 192 slices, isotropic voxel size = 1mm3, repetition time (TR) = 7 ms, echo time (TE) = 3 ms, flip angle = 12°, slice thickness = 1.0 mm, and field of view (FOV) = 256 × 256 mm. For resting-state functional MRI (rs-fMRI) data, a gradient-echo-planar imaging (EPI) sequence was used to obtain 160 T2*- weighted echo-planar volumes with 34 slices, voxel size = 3.44 × 3.44 × 3.00 mm3, TR = 1800 ms, TE = 30 ms, flip angle = 80°, slice thickness = 3.0 mm, slice g"
+  },
+  {
+    "doc_id": "pmc13639086_c10",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Data preprocessing",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Preprocessing was performed using Statistical Parametric Mapping 12 (SPM) software (Wellcome Department of Cognitive Neurology, London, UK, http://www.fil.ion.ucl.ac.uk/spm/) implemented in MATLAB (v. 2021). The functional images underwent slice-time correction and realignment and were co-registered with the baseline T1-weighted structural image. Subsequently, the functional images were normalized to the standard Montreal Neurological Institute (MNI) template using unified segmentation, resampled to a 3 mm isotropic voxel size, and spatially smoothed with a 5 mm full-width Gaussian kernel at half-maximum, following Allen et al [21]."
+  },
+  {
+    "doc_id": "pmc13639086_c11",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Quality control",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To control for head motion, the root mean square (RMS) displacement across all volumes and the dice coefficient between the mean-, smoothed-, and normalized EPI across all subjects versus each subject were estimated from the motion parameter outputs acquired in SPM. The quality control exclusion criteria consisted of a mean RMS displacement exceeding 0.2 mm, and/or more than 20 individual volumes with RMS displacement greater than 0.25 mm [30], and a dice coefficient below 0.9 between the individual scan and group average in MNI space to evaluate spatial consistency [46]."
+  },
+  {
+    "doc_id": "pmc13639086_c12",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Group independent component analysis in gift",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The Group ICA of fMRI (GIFT v.4) Toolbox (http://mialab.mrn.org/software/gift/) was utilized to identify intrinsic functional resting-state networks through group independent component analysis (GICA) as illustrated in Fig. 1A. For group-level reduction, 30 independent components (ICs) were retained to identify functional parcellations aligned with the triple networks [47], while subject-level data were reduced using principal component analysis (PCA), retaining 45 principal components per subject. The ICs were estimated using the Infomax ICA algorithm [48] and repeated 20 times in ICASSO with bootstrap resampling [49]. Subject-specific spatial maps and time courses were reconstructed using the GICA back-recons"
+  },
+  {
+    "doc_id": "pmc13639086_c13",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Static functional network connectivity analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Pearson correlations between the time series of each ICA-derived component of the DMN, SN, and CEN were computed and transformed to Fisher’s z-scores in MATLAB (v. 2023). For each MRI session, the average connectivity was calculated between (six variables) and within (three variables) the three networks for all participants (Fig. 1B)."
+  },
+  {
+    "doc_id": "pmc13639086_c14",
+    "source": "PMC13639086 · Obsessive Intrusive Thoughts & Exposure Response Prevention (ERP) — Dynamic functional network connectivity analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The dynamic Functional Network Connectivity (dFNC) toolbox within GIFT was used to investigate time-varying FC (Fig. 1B). The time series of the 14 ICs were segmented with a sliding window, using a window width of 44 s (22 TR) and a step size of 1 TR, shaped by a Gaussian function (σ = 3 TRs) [14, 21]. The resulting 139 windows were computed into 14 × 14 pairwise FC matrices using Pearson’s correlation, which were transformed to Fisher’s z-scores. To improve sparsity in the covariance matrices, an L1 norm penalty was implemented using the LASSO method of Friedman et al [52], reducing weaker connections in the covariance matrices. The analysis was repeated across 10 iterations, whereas the regularization paramet"
+  },
+  {
+    "doc_id": "pmc13625471_abs",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Prolonged grief disorder (PGD) impacts various dimensions of the bereaved person’s life, such as psychological, social, and/or health domains. Psychological interventions, particularly those beyond the cognitive-behavioral approach, are essential to address these difficulties. This is especially relevant given that not all interventions are effective for all bereaved individuals, leaving a subset of people without adequate help. Emotion-Focused therapy (EFT) offers a promising alternative to support individuals suffering from PGD. This protocol describes a two-arm randomized controlled trial designed to evaluate the efficacy of EFT compared to a self-help control group for grief complications. The study will re"
+  },
+  {
+    "doc_id": "pmc13625471_c2",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Grief is a natural response to loss, a process that facilitates an individual’s adaptation to life after the death of a loved one [1]. In general, most bereaved individuals are able to process the loss adequately [2]. However, a minority of grievers experience difficulties throughout this process, developing what is termed prolonged grief disorder (PGD) [3], which affects their well-being across various domains, including health, social, and psychological areas [4]. This is particularly the case when certain risk factors are present, such as perinatal loss [5]."
+  },
+  {
+    "doc_id": "pmc13625471_c3",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Precisely those individuals who experience PGD or are at risk of developing it are the ones who benefit most from psychological interventions [6]. However, as noted in the literature, not all interventions are effective for all bereaved individuals [7]. Adding to this, the fact that most grief interventions have a cognitive-behavioral basis highlights the need to test new therapeutic techniques and interventions. Therapies such as Emotion-Focused Therapy (EFT) have some preliminary evidence but require further research to be established as an option for treating PGD [8]. Although initial findings are encouraging, the empirical base remains limited, as no randomized controlled trial has yet examined EFT for PGD."
+  },
+  {
+    "doc_id": "pmc13625471_c4",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "EFT is a neo-humanistic therapy that synthesizes the person-centered tradition with a focus on experience. In this way, it aims at emotional awareness, expression, and regulation, as well as the creation of meaning from emotional experience and the transformation of problematic core emotions through change by means of emotion, which constitutes its main objective [13, 14]. This therapy has gathered evidence across various psychological difficulties such as depression [15], generalized anxiety [16], or interpersonal problems and trauma [17, 18]. Given its focus on the transformation and processing of problematic emotions, EFT may be a suitable choice for addressing grief complications. For all these reasons, thi"
+  },
+  {
+    "doc_id": "pmc13625471_c5",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Objectives",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The overall objective is the design of a two-arm randomized controlled trial (RCT) to establish the superior efficacy of the EFT group compared to the self-help control group. The main hypothesis is that the intervention delivered within the EFT model will demonstrate greater effectiveness during the intervention (at 3 weeks after the start of treatment), at post-treatment (12 weeks after the start of treatment), and at follow-up (5 and 12 months after the start of treatment). Secondarily, we expect that improvement in the EFT group will be greater at follow-up compared to post-treatment, and that outcomes will be superior at the second follow-up assessment (12 months) compared to the first (5 months)."
+  },
+  {
+    "doc_id": "pmc13625471_c6",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Trial design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A two-arm randomized controlled trial will be conducted at the Clinical Psychology Unit of Universidad Pontificia Comillas (UNINPSI) in Madrid, Spain. One condition will be based on the EFT model, while the other will be a self-help intervention grounded in EFT and grief theories. This study protocol follows the recommendations of the Standard Protocol Items: Recommendations for Interventional Trials (SPIRIT) (see Additional file 1). Data analysis and reporting will adhere to the guidelines established in the CONSORT (Consolidated Standards of Reporting Trials) statement for randomized controlled trials."
+  },
+  {
+    "doc_id": "pmc13625471_c7",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Trial design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The EFT condition will include a total of eight to 10 sessions, depending on the clinician’s judgment, each lasting 60 min and delivered on a weekly basis. Similarly, the self-help intervention will consist of 10 sessions in total, which may extend over approximately 2 to 3 months. An assessment will be conducted prior to the intervention to establish baseline data. In addition, an assessment will take place during the intervention at 3 weeks. Grief and psychological distress will be monitored in all sessions using the Prolonged Grief Scale 13—Revised (PG-13-R) [19] and the Clinical Outcomes in Routine Evaluation-10 (CORE-10) [20], while the therapeutic alliance will be specifically evaluated in sessions 3 and "
+  },
+  {
+    "doc_id": "pmc13625471_c8",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Trial design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Prior to this trial, a pilot study will be conducted with the aim of preventing errors, identifying solutions, and adjusting the trial’s measurement protocol. A total of 22 individuals in individual treatment will voluntarily participate. Compliance and the quality of data collection will be assessed, and working sessions will be organized with the staff to record any difficulties that arise during the process."
+  },
+  {
+    "doc_id": "pmc13625471_c9",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Participants and evaluation",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants will be recruited through UNINPSI. At the first contact, evaluators will assess the reason for the contact, the time since the death, and the PGD criterion using the PG-13-R [19] and the Traumatic Grief Inventory—Clinician Administered (TGI-CA) [22]. At this stage, initial consent will also be obtained regarding certain characteristics of the study (i.e., audiovisual recording, potential treatment location, use of questionnaires, data protection, and the right to withdraw from the study at any time) in order to proceed with the eligibility assessment. After this, a second, more comprehensive videoconference evaluation will be conducted. In this assessment, eligibility criteria will be evaluated usi"
+  },
+  {
+    "doc_id": "pmc13625471_c10",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Participants and evaluation",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants (N = 128) in this clinical trial will be adults (≥18 years) who are undergoing a grief process (including perinatal grief) and who meet the diagnostic criteria for PGD. To determine whether they meet this diagnosis, the death must have occurred 6 months or more prior to the evaluation, and participants must meet the diagnostic criteria for prolonged grief disorder set out in the International Classification of Diseases, Eleventh Revision (ICD-11) [28], assessed through the Traumatic Grief Inventory—Clinician Administered (TGI-CA) [22]. Participants must also obtain a score ≥30 on the PG-13-R [19], which sets the clinical threshold and indicates values suggesting a high level of distress [19]. This "
+  },
+  {
+    "doc_id": "pmc13625471_c11",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Participants and evaluation",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To participate in the study, participants must consent to the research conditions (e.g., pre- and post-therapy assessments and follow-up, focal interview, session videorecording) and confirm this through informed consent. In addition, individuals taking psychopharmacological medication must agree to stabilize with that medication for 6 weeks prior to beginning therapy and, with the approval of their physician, demonstrate their willingness to maintain this stability in medication use throughout the therapy period. Exclusion criteria will include concurrent psychological treatment, bereavement occurring less than 6 months prior to the loss assessed in the PG-13-R, substance abuse, eating disorder, psychosis, and"
+  },
+  {
+    "doc_id": "pmc13625471_c12",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Participants and evaluation",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants will be randomly assigned with the aim of maintaining balance in the number of participants across conditions. This procedure will be carried out by an independent researcher with no allegiance to either intervention and blinded to the intervention represented by each allocation code. Approximately 1 week after the second assessment, participants will begin sessions aimed at improving symptoms of grief, trauma, anxiety, and depression, in addition to the intervention objectives described in the EFT intervention model [8, 29]. For those assigned to the self-help control group, the intervention will also begin 1 week after the second contact. During the intervention, grief and psychological distress "
+  },
+  {
+    "doc_id": "pmc13625471_c13",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Participants and evaluation",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "If there are difficulties in contacting the participant at post-treatment or follow-up through the primary means of contact (telephone), alternative channels will be attempted (i.e., email). If the participant has begun another psychotherapeutic intervention, their follow-up data will not be considered (from the moment the intervention has started). On the other hand, if the participant presents intense distress or any kind of clinical difficulty, a comprehensive assessment will be conducted and an appropriate service suited to their circumstances will be provided, with follow-up to determine whether the participant has been able to obtain the necessary help or has encountered any difficulties in doing so."
+  },
+  {
+    "doc_id": "pmc13625471_c14",
+    "source": "PMC13625471 · Prolonged Grief, Loss Processing & CBT — Therapists",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The clinical trial will involve at least six therapists holding a degree in psychology and the qualifying master’s degree for clinical practice (Master’s Degree in General Health Psychology) or clinical licensure (i.e., Clinical Psychology Resident [PIR]), who have at least level B accreditation in EFT certified by the International Society of Emotion-Focused Therapy (isEFT). However, additional therapists will be included to anticipate possible dropouts. These therapists will complete a 2-day, 16-h training to receive practical instruction on adapting the EFT model to grief. During this training, they will engage in practice sessions to integrate grief-specific adaptations. In addition, 2-h weekly supervision "
+  },
+  {
+    "doc_id": "pmc13849618_abs",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression is common in healthcare students, severely affecting their academic performance and daily life. Problematic internet use and insomnia are related to depression, yet underlying mechanisms remain unclear in Macau, China. This study aims to explore associations among problematic internet use, insomnia, and depression, and to examine the mediating role of insomnia. This cross-sectional study was implemented during January and February 2025. Two hundred and sixty-four healthcare students in Macau completed self-report questionnaires on sociodemographic variables, problematic internet use, insomnia, and depression using an online platform. Model 4 of the PROCESS macro was applied to explore the mediating e"
+  },
+  {
+    "doc_id": "pmc13849618_c2",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression is a common mental disorder in early adulthood, characterized by symptoms such as persistent sadness, slowed thinking, and diminished motivation [1, 2]. Healthcare students, including those majoring in nursing, pharmacy, laboratory medicine, and speech therapy, are particularly vulnerable to depression because of intensive academic demands and clinical training stress [3]. Previous meta-analysis have shown a high prevalence of depression among nursing students, with prevalence rates of 34.0% globally and reaching 43.0% among Asian nursing students [4]. Similar prevalence rates of depression have also been observed among pharmacy (32.7%) [5] and laboratory medicine (51.4%) students [6]. Notably, Macau"
+  },
+  {
+    "doc_id": "pmc13849618_c3",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Problematic internet use refers to a maladaptive internet use pattern characterized by loss of control, appearance of negative consequences, and obsessive thinking when unable to access it [10]. Although the term “internet addiction” has been widely used in previous literature, its conceptualization as a formal clinical disorder remains controversial [11]. Neither the fifth text revision of the Diagnostic and Statistical Manual of Mental Disorders (DSM-5-TR) [2] nor the eleventh revision of the International Classification of Diseases (ICD-11) [12] recognizes a generalized internet addiction disorder. Instead, only gaming disorder is included in the ICD-11, while internet gaming disorder is listed in the DSM-5-"
+  },
+  {
+    "doc_id": "pmc13849618_c4",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Insomnia may play a critical role in the relationship between problematic internet use and depression [22]. It is characterized by early awakenings or trouble staying asleep, accompanied by daytime impairment [23]. Sleep problems are common among healthcare students, with 50.3% reporting sleeping less than 6 h per night, and 82.7% experiencing insomnia symptoms [24]. Insomnia can be precipitated by problematic internet use, with excessive use of time being positively related to poorer sleep quality [25]. This may be partly due to prolonged screen exposure, which suppresses melatonin secretion and disrupts circadian rhythms, thereby increasing the risk of insomnia [26]. Moreover, insomnia is one of the predictor"
+  },
+  {
+    "doc_id": "pmc13849618_c5",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Although prior studies have identified insomnia as a mediator between problematic internet use and depression, supporting evidence from Macau is lacking. As future healthcare providers, the mental health of healthcare students is crucial, not only for themselves but also for their capability to deliver quality care. Accordingly, the objectives of this study were to: (1) investigate the associations among problematic internet use, insomnia, and depression; and (2) examine the mediating role of insomnia in Macau healthcare students. The hypotheses are as follows:"
+  },
+  {
+    "doc_id": "pmc13849618_c6",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Study design, setting, and participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study was a cross-sectional study implemented between January and February 2025 at Macao Polytechnic University in Macau, China. The university offers healthcare-related programs, including nursing, pharmacy, medical laboratory science, and speech therapy. Participants were recruited online using the convenience sampling approach. This study adhered to the checklist of Strengthening the Reporting of Observational Studies in Epidemiology (STROBE)."
+  },
+  {
+    "doc_id": "pmc13849618_c7",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Study design, setting, and participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Eligible participants for the present study were required to be: (1) at least 18 years old, (2) a full-time healthcare student, and (3) able to read traditional Chinese. Participants diagnosed with severe physical, mental, or neurological disorders were excluded."
+  },
+  {
+    "doc_id": "pmc13849618_c8",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Study design, setting, and participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The sample size for the mediation analysis was estimated using Schoemann et al.’s R-based Monte Carlo power analysis approach [31]. The analysis was conducted with 5000 power analysis replications and 20,000 coefficient draws per replication. A 95% confidence level was applied, assuming a medium effect size of r = 0.30 [32]. Based on previous research among university students [33], the standard deviations of problematic internet use, insomnia, and depression were 15.965, 6.169, and 5.700, respectively. Using the continuously varying sample size method, approximately 160 participants were required to achieve at least 80% statistical power for detecting the hypothesized indirect effect. Considering a potential 2"
+  },
+  {
+    "doc_id": "pmc13849618_c9",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Dependent variable",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression was assessed using the Patient Health Questionnaire-9 (PHQ-9), with a Chinese version that has been validated [34]. The nine-item questionnaire measures core symptoms of depression in the past 2 weeks, including anhedonia, sleep, fatigue, sad mood, appetite, concentration, guilt, motor, and suicidal. Responses are recorded on a 4-point Likert scale, where 0 indicates “not at all” and 3 represents “nearly every day.” Overall, scores vary from 0 to 27, with higher values reflecting more severe depression. According to scoring criteria by Kroenke et al. [35], severity was divided into five levels: no depression (≤ 4 score), mild depression (5–9 score), moderate depression (10–14 score), moderately sever"
+  },
+  {
+    "doc_id": "pmc13849618_c10",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Mediator",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Insomnia was evaluated using the Insomnia Severity Index (ISI), for which a Chinese version has been validated [36]. The scale contains seven items, with a 5-point Likert scale where 0 indicates “no” and 4 indicates “severe”. The total score ranges from 0 to 28, with higher values reflecting greater insomnia severity. Scores less than 8 indicate no insomnia, while scores ranging from 9 to 28 suggest insomnia [37]. The reliability of ISI was excellent, with Cronbach’s alpha = 0.90."
+  },
+  {
+    "doc_id": "pmc13849618_c11",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Independent variables",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Problematic internet use was measured using the Internet Addiction Test (IAT), with its Chinese version validated by Chang and Man Law [38]. IAT includes 20 items, based on a 5-point Likert rating scale where 1 indicates “rarely” and 5 indicates “always”. Scores range from 20 to 100, with higher values representing more pronounced problematic internet use. Problematic internet use was classified as no (≤ 39 score), mild (40–59 score), moderate (60–79 score), and severe (≥ 80 score) according to the entire scores [38]. The reliability of IAT was excellent, with Cronbach’s alpha = 0.93."
+  },
+  {
+    "doc_id": "pmc13849618_c12",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Independent variables",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Sociodemographic characteristics were assessed through a self-designed data sheet. Variables collected included gender, age, major, grade, body mass index (BMI), residence (rural or urban), economic status (low, moderate, or high), living status (alone, with family, with friends/colleagues, or with others), only child (yes or no), and relationship status (single or in a relationship/married). Health-related characteristics were also collected by self-report, including lifestyle behaviors (smoking, alcohol consumption, and weekly frequency of exercise), health status (low, moderate, or high), satisfaction with health status (extremely dissatisfied, dissatisfied, neutral, satisfied, or extremely satisfied), satis"
+  },
+  {
+    "doc_id": "pmc13849618_c13",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Data collection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Data was collected by one of the first authors using an online questionnaire platform. To minimize common method bias, procedural remedies were adopted during the questionnaire design. Specifically, anonymity and confidentiality were emphasized at the beginning of the questionnaire; each scale was presented on separate pages with clear instructions, and different scoring formats were used across the measures. Before the formal survey, this study obtained ethics approval, and all participants received and acknowledged an electronic informed consent form. The survey system collected responses after informed consent. All participant information was kept strictly confidential, and data were deidentified before anal"
+  },
+  {
+    "doc_id": "pmc13849618_c14",
+    "source": "PMC13849618 · CBT for Insomnia (CBT-I), Sleep & Mood Regulation — Statistical analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study conducted statistical analysis through SPSS 25.0 (IBM Corp., Armonk, NY, USA), with statistical significance determined by two-tailed tests at a threshold of p < 0.05. Firstly, given that the three main constructs were measured by self-report on a single online platform at a single time point, common method bias might exist. Harman’s single-factor test was performed to examine potential common method variance. Secondly, descriptive analyses were used to summarize the characteristics of study variables. Means with standard deviations were applied for continuous variables, whereas frequencies with percentages were computed for categorical variables. Thirdly, univariate analyses were performed to examin"
+  },
+  {
+    "doc_id": "pmc12855471_abs",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Cognitive behavioral therapy (CBT) is effective for major depressive disorder (MDD), yet individual responses vary. Personality may relate to outcomes, but its role in brooding rumination during CBT remains unclear. This study tested whether baseline personality traits are associated with brooding change in patients with MDD receiving CBT. In this prospective observational cohort, 75 outpatients were allocated to CBT + treatment-as-usual (TAU) (n=33 baseline; n=30 longitudinal) or TAU alone (n=42; n=38) based on clinical course and preference. The Ruminative Responses Scale (RRS) brooding subscale and the 17-item Grid-Based Hamilton Depression Rating Scale (GRID-HAMD17) were assessed at baseline and 16 weeks; t"
+  },
+  {
+    "doc_id": "pmc12855471_c2",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Major depressive disorder (MDD) is a prevalent and debilitating mental health condition with a substantial global impact and a leading cause of disability-adjusted life years (DALYs) in developed countries (1). In Japan, the burden is particularly notable, with a lifetime prevalence of 16.6% and substantial associated economic costs (2, 3). A defining feature of MDD is its recurrent and chronic course, which complicates long-term management and contributes to declining recovery rates—approximately 60% at two years and reduced to around 30% by six years—despite therapeutic efforts (4, 5). Therefore, sustained recovery of MDD is a critical and unmet need in the treatment."
+  },
+  {
+    "doc_id": "pmc12855471_c3",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "As an established and evidence-based treatment of MDD, cognitive behavioral therapy (CBT) offers equivalent efficacy to contemporary antidepressant medications (6) and is often the preferred modality for patients (7). Its clinical utility is further supported by the evidence from the UK and Japan (8–10) demonstrating long-term sustained benefits, particularly when used adjunctively for treatment-resistant depression, where remission rates significantly improve and persist for 12–40 months post-intervention. This body of evidence underpins the recommendations in major clinical practice guidelines (11–13) advocating CBT implementation, adjusted for severity, in managing MDD."
+  },
+  {
+    "doc_id": "pmc12855471_c4",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Understanding the cognitive mechanisms underlying the persistence and recurrence of MDD is crucial, with particular attention to depressive rumination. This symptom involves repetitive focus on the self and negative affect, contributing to the prolongation of depressive states (14). The brooding, a rumination component, characterized by its self-evaluative and nonconstructive nature, differs clinically from reflective pondering, which is more adaptive (15). Brooding is associated with symptom exacerbation and chronicity, suggesting its relevance as a potential target for CBT (16, 17). Furthermore, accumulating evidence supports the hypothesis that rumination reduction partially mediates the therapeutic effects "
+  },
+  {
+    "doc_id": "pmc12855471_c5",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In addition to cognitive factors, such as rumination, individual personality traits are recognized as influences on MDD treatment outcomes. Higher levels of neuroticism and lower extraversion have been consistently associated with poorer clinical courses, including chronicity, relapse, and diminished treatment response (21–23). Our previous prospective study highlighted the role of personal reserve trait, a specific facet of low extraversion, in predicting remission maintenance and treatment success (24, 25). While existing cross-sectional studies have demonstrated associations between rumination and personality traits (26, 27), prospective studies examining how personality influences rumination during psycholo"
+  },
+  {
+    "doc_id": "pmc12855471_c6",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Addressing the role of individual differences in CBT outcomes remains an essential yet incompletely understood area in CBT research (28). This study aimed to clarify the influence of specific personality traits on the reduction of brooding, a maladaptive component of rumination, in patients undergoing CBT for MDD. We tested the hypothesis that certain baseline personality traits, measured using the Temperament and Personality Questionnaire (T&P) (29), are associated with changes in brooding scores on the Ruminative Responses Scale (RRS) (15) over a 16-week treatment period. We included a treatment-as-usual (TAU) group for comparison to assess whether these associations were specific to CBT. By examining these l"
+  },
+  {
+    "doc_id": "pmc12855471_c7",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Study design and setting",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This prospective, observational cohort study was conducted between May 2020 and September 2024. It investigated how baseline personality traits impact improvements in brooding rumination in patients with MDD. This study followed the Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) guidelines (30). Participants were recruited from four healthcare facilities in Japan that are involved in the treatment of mood disorders: one university hospital, two psychiatric hospitals, and one psychiatric clinic."
+  },
+  {
+    "doc_id": "pmc12855471_c8",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Ethical considerations",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The study was approved by the Ethical Review Committee of the Keio University School of Medicine (approval number: 20200088) and was performed in accordance with the ethical standards of the Declaration of Helsinki. Informed consent was obtained from all the participants after explaining the study details, including aims and methods, verbally and through written documentation."
+  },
+  {
+    "doc_id": "pmc12855471_c9",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The eligibility criteria for enrollment were as follows: 1) a primary diagnosis of MDD confirmed according to the Diagnostic and Statistical Manual of Mental Disorders, Fourth Edition, Text Revision (DSM-IV-TR) (31) or Fifth Edition (DSM-5) (32) using the Structured Clinical Interview for DSM (SCID) administered by trained psychiatrists and 2) age between 20 and 75 years at the time of enrollment. The exclusion criteria were: 1) presence of a severe or unstable comorbid physical illness that could interfere with participation; 2) acute psychiatric symptoms presenting an imminent risk of self-harm or harm to others; and 3) unsuitability for participation determined by the attending physician or principal investi"
+  },
+  {
+    "doc_id": "pmc12855471_c10",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Treatment Groups",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The participants were categorized into two groups based on their treatment course and preferences: CBT group, comprising patients who received CBT in addition to TAU, and TAU group, comprising patients who received only TAU. This categorization was non-randomized and reflected real-world clinical pathways."
+  },
+  {
+    "doc_id": "pmc12855471_c11",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — CBT group",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Patients in the CBT group received 16 weekly 50-minute face-to-face CBT sessions, adhering to the structured protocol outlined in the CBT Therapist Manual for Depression by the Japanese Ministry of Health, Labor and Welfare (33). This manual is adapted from Beck’s original cognitive therapy model to suit Japanese cultural contexts and comprises six core components: 1) psychoeducation and assessment; 2) case formulation, problem clarification, and behavioral activation; 3) moods and automatic thought identification; 4) examining automatic thoughts and problem-solving; 5) core belief identification; and 6) summary and relapse prevention. Each session began with a collaborative agenda-setting, followed by a therap"
+  },
+  {
+    "doc_id": "pmc12855471_c12",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — TAU group",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants in the TAU group received standard care for MDD, primarily pharmacotherapy, which was administered according to the clinical practice guidelines established by the Japanese Society of Mood Disorders. While supportive psychotherapy and lifestyle guidance were provided by psychiatrists as part of routine care, structured CBT was not administered."
+  },
+  {
+    "doc_id": "pmc12855471_c13",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Pharmacotherapy management",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Medication management for both groups followed the standard Japanese clinical guidelines for depression. Psychiatrists monitored the side effects and provided adherence support. No specific restrictions beyond standard clinical practice were imposed on the type or dosage of the prescribed psychotropic medications."
+  },
+  {
+    "doc_id": "pmc12855471_c14",
+    "source": "PMC12855471 · Rumination-Focused CBT & Depressive Brooding — Assessment procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "At baseline, background information was obtained and a 17-item Grid-Based Hamilton Depression Rating Scale (GRID-HAMD17) (34) assessment was conducted. The participants completed self-reported RRS and T&P questionnaires. The RRS and GRID-HAMD17 assessments were repeated at the 16-week follow-up visit."
   }
 ]

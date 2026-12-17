@@ -45,11 +45,15 @@ presenter_guard = PresenterPinGuard(
     lockout_seconds=settings.presenter_lockout_seconds,
 )
 
-# Resolve runtime artifacts cleanly (prefer backend/artifacts, fallback to ../ml_pipeline/artifacts)
+# Resolve runtime artifacts cleanly (prefer backend/artifacts when clinical_rag exists, fallback to ../ml_pipeline/artifacts)
 _BACKEND_ARTIFACTS = Path(__file__).resolve().parent.parent / "artifacts"
 _PIPELINE_ARTIFACTS = Path(__file__).resolve().parent.parent.parent / "ml_pipeline" / "artifacts"
-ARTIFACTS_ROOT = _BACKEND_ARTIFACTS if (_BACKEND_ARTIFACTS / "onnx_embedder").exists() else _PIPELINE_ARTIFACTS
-ml_runtime = Phase2Runtime(ARTIFACTS_ROOT, low_memory_mode=settings.low_memory_mode)
+ARTIFACTS_ROOT = _BACKEND_ARTIFACTS if (_BACKEND_ARTIFACTS / "clinical_rag" / "clinical_kb.json").exists() else _PIPELINE_ARTIFACTS
+ml_runtime = Phase2Runtime(
+    ARTIFACTS_ROOT,
+    low_memory_mode=settings.low_memory_mode,
+    openai_api_key=settings.openai_api_key,
+)
 
 app = FastAPI(
     title=settings.app_name,
@@ -91,12 +95,11 @@ def health(cfg: Settings = Depends(get_settings)) -> HealthResponse:
 def model_metrics() -> dict:
     """Expose honest offline evaluation metrics (for presenter X-Ray transparency)."""
     report_path = ARTIFACTS_ROOT / "phase2_models" / "phase2_eval_report.json"
-    if not report_path.exists():
-        return {"onnx_ready": ml_runtime.ready, "rag_chunk_count": len(ml_runtime._kb), "report": None}
     return {
         "onnx_ready": ml_runtime.ready,
+        "cloud_lite": ml_runtime.cloud_lite,
         "rag_chunk_count": len(ml_runtime._kb),
-        "report": json.loads(report_path.read_text(encoding="utf-8")),
+        "report": json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else None,
     }
 
 
