@@ -372,13 +372,22 @@
     "text": "In Clark (1986), panic attacks escalate via catastrophic misinterpretation of normal bodily sensations (palpitations -> 'I am having a heart attack', dizziness -> 'I will faint/lose control'). Hypervigilance and safety behaviors (checking pulse, sitting near exits) block disconfirmation. Treatment uses interoceptive exposure (spinning, straw breathing, hyperventilation) paired with dropping safety props to extinguish conditioned fear of internal cues."
   },
   {
-    "doc_id": "foa-emotional-processing-vs-emdr",
-    "source": "Foa & Kozak (1986) Emotional Processing Theory vs. Prolonged Exposure (PE) & Shapiro EMDR",
-    "technique": "Fear Structure Activation, Habituation vs. Dual-Attention Memory Reconsolidation",
+    "doc_id": "foa-kozak-emotional-processing-pe",
+    "source": "Foa & Kozak (1986) · Emotional Processing Theory & Prolonged Exposure (PE)",
+    "technique": "Fear Structure Activation & Corrective Safety Integration",
     "distortions": [
       "CATASTROPHIZING"
     ],
-    "text": "Foa & Kozak (1986) propose pathological fear structures link stimulus, response, and threat meaning; Prolonged Exposure (PE) activates the structure via imaginal/in-vivo exposure to integrate corrective safety information. Shapiro's EMDR pairs trauma memory recall with bilateral stimulation (dual attention) to facilitate adaptive information processing and memory reconsolidation."
+    "text": "Foa & Kozak (1986) propose pathological fear structures link stimulus, response, and threat meaning; Prolonged Exposure (PE) activates the fear structure via imaginal and in-vivo exposure so corrective safety information can be integrated."
+  },
+  {
+    "doc_id": "shapiro-emdr-aip",
+    "source": "Shapiro, F. (2001) · Eye Movement Desensitization and Reprocessing (EMDR) & AIP Model",
+    "technique": "Adaptive Information Processing & Bilateral Dual-Attention Reconsolidation",
+    "distortions": [
+      "CATASTROPHIZING"
+    ],
+    "text": "Shapiro's Adaptive Information Processing (AIP) model holds that traumatic memories can remain maladaptively stored; EMDR pairs brief trauma memory activation with bilateral stimulation (dual attention) to facilitate adaptive memory reconsolidation."
   },
   {
     "doc_id": "linehan-dbt-biosocial-model",
@@ -412,14 +421,24 @@
     "text": "Young's Schema Therapy addresses chronic characterological patterns when standard CBT stalls. Early Maladaptive Schemas (EMS; e.g., Abandonment, Defectiveness/Shame, Unrelenting Standards) are maintained via 3 coping styles: Surrender, Avoidance, or Overcompensation. Mode work maps active states (Vulnerable Child, Punitive/Demanding Critic, Detached Protector, Healthy Adult) using limited reparenting, imagery rescripting, and chairwork."
   },
   {
-    "doc_id": "fonagy-mbt-vaillant-defenses",
-    "source": "Fonagy & Bateman (MBT) + Vaillant Defense Hierarchy · Psychodynamic & Mentalization",
-    "technique": "Reflective Functioning, Psychic Equivalence & Mature vs. Immature Defenses",
+    "doc_id": "fonagy-bateman-mbt",
+    "source": "Fonagy & Bateman · Mentalization-Based Treatment (MBT)",
+    "technique": "Reflective Functioning & Pre-Mentalizing Modes (Psychic Equivalence / Teleological)",
     "distortions": [
       "MIND_READING",
       "PERSONALIZATION"
     ],
-    "text": "Mentalization-Based Treatment (MBT) strengthens reflective functioning—the capacity to understand behavior in terms of underlying mental states—especially when attachment stress triggers pre-mentalizing modes (psychic equivalence, teleological, pretend mode). Vaillant's hierarchy distinguishes psychotic/immature defenses (splitting, projection, projective identification, acting out), neurotic defenses (repression, rationalization, intellectualization, reaction formation), and mature defenses (sublimation, humor, anticipation, suppression)."
+    "text": "Mentalization-Based Treatment (MBT, Fonagy & Bateman) strengthens reflective functioning—understanding behavior in terms of underlying mental states—especially when attachment stress triggers pre-mentalizing modes (psychic equivalence, teleological, pretend mode)."
+  },
+  {
+    "doc_id": "vaillant-defense-hierarchy",
+    "source": "Vaillant (1992) & Perry · Psychodynamic Defense Mechanisms Hierarchy",
+    "technique": "Immature (Splitting/Projection), Neurotic (Repression/Rationalization) & Mature Defenses",
+    "distortions": [
+      "MIND_READING",
+      "PERSONALIZATION"
+    ],
+    "text": "Vaillant's psychodynamic defense hierarchy distinguishes psychotic/immature defenses (splitting, projection, projective identification, acting out), neurotic defenses (repression, rationalization, intellectualization, reaction formation), and mature defenses (sublimation, humor, anticipation, suppression)."
   },
   {
     "doc_id": "wells-metacognitive-therapy-sref",
@@ -442,14 +461,23 @@
     "text": "Behavioral Activation views depressive inertia through functional context rather than purely internal deficits: a Trigger evokes depressed Response, leading to Avoidance Pattern (TRAP) that provides short-term relief but removes positive environmental reinforcement. BA breaks TRAP using TRAC (Trigger -> Response -> Alternative Coping) via scheduled value-aligned activity—acting from the outside-in without waiting for mood/motivation first."
   },
   {
-    "doc_id": "klerman-ipt-fairburn-cbte",
-    "source": "Klerman & Weissman (IPT) + Fairburn (CBT-E) · Interpersonal & Eating Disorder Models",
-    "technique": "4 IPT Problem Domains & Transdiagnostic Eating Disorder Maintenance Cycle",
+    "doc_id": "klerman-weissman-ipt",
+    "source": "Klerman & Weissman · Interpersonal Psychotherapy (IPT)",
+    "technique": "4 IPT Relational Domains (Grief, Role Disputes, Role Transitions, Interpersonal Deficits)",
+    "distortions": [
+      "ALL_OR_NOTHING"
+    ],
+    "text": "Interpersonal Psychotherapy (IPT, Klerman & Weissman) treats depression by resolving current relational stressors across 4 defined problem domains: Grief, Role Disputes, Role Transitions, and Interpersonal Deficits."
+  },
+  {
+    "doc_id": "fairburn-cbte-eating",
+    "source": "Fairburn (2008) · Transdiagnostic CBT-E for Eating Disorders",
+    "technique": "Over-Evaluation of Shape/Weight Control & Restraint-Binge Cycle",
     "distortions": [
       "ALL_OR_NOTHING",
       "SHOULD_STATEMENTS"
     ],
-    "text": "Interpersonal Psychotherapy (IPT) treats depression by resolving current relational triggers across 4 domains: Grief, Role Disputes, Role Transitions, and Interpersonal Deficits. Fairburn's CBT-E for eating disorders targets the core transdiagnostic maintaining mechanism: over-evaluation of shape, weight, and their control, which drives rigid dietary restraint and triggers rebound binge/compensatory cycles."
+    "text": "Fairburn's CBT-E for eating disorders targets the core transdiagnostic maintaining mechanism: over-evaluation of shape, weight, and their control, which drives rigid dietary restraint and triggers rebound binge/compensatory cycles."
   },
   {
     "doc_id": "neurobiology-amygdala-pfc-hpa",
@@ -679,15 +707,6 @@
   },
   {
     "doc_id": "pmc6286427_c11",
-    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Ethics",
-    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
-    "distortions": [
-      "CLINICAL_EVIDENCE"
-    ],
-    "text": "The study involved a remotely screened, anonymous nonclinical global population (ie, real-world in-the-wild data) and was, therefore, exempt from registration in a public trials registry. The users downloaded the app after having agreed to the Wysa app Terms of Service and Privacy Policy, which included consent to use anonymized data for research purposes. Minimal deidentified data required for the study were used. For details on app specific ethical practices, see Multimedia Appendix 2 ."
-  },
-  {
-    "doc_id": "pmc6286427_c12",
     "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Study Design",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -696,7 +715,7 @@
     "text": "The Wysa app was downloaded from the Google Play Store voluntarily by geographically dispersed users. The users were filtered for eligibility from a pool of anonymous Wysa app users based on the inclusion criteria (see Figure 1). For the study, we solely looked at user-provided data that were collected by the app during active use. Given the anonymity and nonavailability of user profiles, qualitative and quantitative data were collected concurrently during the study period on and between July 11, 2017, and Sept 5, 2017. These data consisted of user responses to the app’s inbuilt assessment questionnaire and responses to the app-designed text-based conversations and questions. No additional research-framed quest"
   },
   {
-    "doc_id": "pmc6286427_c13",
+    "doc_id": "pmc6286427_c12",
     "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Study Design",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -705,13 +724,22 @@
     "text": "On the basis of the extent of app usage on and between 2 consecutive PHQ-9 screenings, 2 comparison groups emerged (“high users” and “low users”). The users in both groups voluntarily reported 2 valid time point PHQ-9 scores: one at onboarding (first assessment, “Pre-PHQ-9”) and the other on or after 2 weeks (second assessment, “Post-PHQ-9”). The 2 screening time points were considered valid if during the study period only 2 surveys were responded to within a gap of 14 or more days. The “high users” consisted of users who engaged with the app on the 2 screening days as well as at least once between those days. The “low users” consisted of users who only engaged on the 2 screening days but never between those da"
   },
   {
-    "doc_id": "pmc6286427_c14",
+    "doc_id": "pmc6286427_c13",
     "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Study Design",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
       "CLINICAL_EVIDENCE"
     ],
     "text": "The authors decided to implement a quasi-experimental (simple pre-post) mixed-methods approach given our study objective and the nature of the data being collected. For details on the mixed-methods design and approach, see Multimedia Appendices 2 and 3 . See the study recruitment flow diagram in Multimedia Appendix 4."
+  },
+  {
+    "doc_id": "pmc6286427_c14",
+    "source": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study) — Quantitative Measurement and Screening",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The inbuilt app-administered assessment questionnaire (PHQ-9) required users to recollect problems over the last 2 weeks; notably, this form of data collection is neither momentary nor real-time capture. For details about PHQ-9, see Multimedia Appendix 2. The PHQ-2 score was generated from responses to the first 2 items of the PHQ-9 (ie, range: 0-6). The PHQ-2 is intended for use as an initial screening of depression symptoms, whereas the PHQ-9 score is then used for monitoring depression symptoms [37]. As the app engaged with anonymous users, there was no information available about clinical history and diagnosis. Remote digital screening for depressive symptoms in anonymous populations is very challenging in "
   },
   {
     "doc_id": "pmc10730549_abs",
@@ -2290,15 +2318,6 @@
   },
   {
     "doc_id": "pmc13855352_c8",
-    "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — Ethical Considerations",
-    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
-    "distortions": [
-      "CLINICAL_EVIDENCE"
-    ],
-    "text": "All study procedures were reviewed and approved by the Research Ethics and Integrity Committee at The University of Queensland (approval number: 2023/HE002312) and were conducted in accordance with the 2013 Seventh Revision of the Declaration of Helsinki. Explicit informed consent was obtained from all participants prior to primary data collection; the original informed consent protocol allowed for the secondary analysis of the data without requiring additional consent. To ensure participant privacy and confidentiality, all collected datasets were completely deidentified and are securely stored within The University of Queensland Research Data Manager (UQRDM) system. Participants recruited via the university re"
-  },
-  {
-    "doc_id": "pmc13855352_c9",
     "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — Inclusion and Exclusion",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -2307,7 +2326,7 @@
     "text": "This study is a secondary analysis using a single-arm design of a larger sequentially allocated controlled trial investigating VR self-compassion training [8]. Inclusion criteria for the parent trial required participants to be female undergraduate students recruited via the University of Queensland research participation pool. To isolate the specific effects of the immersive modality, the present secondary analysis exclusively evaluates data from the VR intervention arm. Consequently, participants belonging to the nonimmersive active control group (computer self-compassion; n=24) were excluded. To investigate the moderating role of baseline symptom severity, participants were stratified into outcome-specific b"
   },
   {
-    "doc_id": "pmc13855352_c10",
+    "doc_id": "pmc13855352_c9",
     "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — Participant Characteristics",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -2316,7 +2335,7 @@
     "text": "The pooled VR cohort (n=65) had a mean age of 20.23 (SD 6.07) years and an average of 13.55 (SD 1.56) years of education. Regarding racial and ethnic identification, the cohort self-identified predominantly as Asian (n=30, 46.2%) and Caucasian (n=29, 44.6%), alongside participants identifying as other (n=5, 7.7%) and African (n=1, 1.5%). As a proxy for socioeconomic status, the majority of the student sample reported working part-time (n=34, 52.3%) or being currently unemployed (n=26, 40%). Full demographic and baseline psychometric characteristics across all original trial arms, including the nonimmersive control group, are detailed in Multimedia Appendix 1."
   },
   {
-    "doc_id": "pmc13855352_c11",
+    "doc_id": "pmc13855352_c10",
     "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — Sampling Procedures",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -2325,7 +2344,7 @@
     "text": "Participants were recruited via convenience sampling from the University of Queensland research participation pool and were compensated with course credit. Recruitment and data collection took place at the university campus between March 2024 and August 2025."
   },
   {
-    "doc_id": "pmc13855352_c12",
+    "doc_id": "pmc13855352_c11",
     "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — Sample Size, Power, and Precision",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -2334,7 +2353,7 @@
     "text": "An a priori power analysis was not performed specifically for this secondary analysis, as the sample size (n=65) was predetermined by the maximum available pooled data from the active intervention arms of the parent sequentially allocated controlled trial. To account for precision, exact sample sizes for all stratified subgroups (n=21 and n=44 for depression; n=40 and n=25 for anxiety) are reported alongside 95% CIs for all omnibus effect sizes (ηp2) and transition percentages."
   },
   {
-    "doc_id": "pmc13855352_c13",
+    "doc_id": "pmc13855352_c12",
     "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — Design",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -2343,13 +2362,22 @@
     "text": "The VR intervention consisted of a structured, 3-stage embodied paradigm designed to facilitate the flow of compassion (Figure 1). In stage 1 (customization), participants created a personalized virtual avatar, adjusting physical features to maximize virtual body ownership. In stage 2 (delivering compassion), participants were placed in a virtual environment with a distressed avatar. Participants were prompted to deliver compassionate, soothing statements to the distressed character, and their verbal responses were audio-recorded in real time. In stage 3 (receiving compassion), participants were transferred into the virtual body of the distressed character. From this embodied, first-person perspective, particip"
   },
   {
-    "doc_id": "pmc13855352_c14",
+    "doc_id": "pmc13855352_c13",
     "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — Design",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
       "CLINICAL_EVIDENCE"
     ],
     "text": "To investigate the moderating role of baseline symptom severity, the pooled VR cohort (n=65) was stratified into 2 distinct groups based on the Depression and Anxiety subscales of the DASS-21 at baseline. Although the full DASS-21 was administered, this secondary analysis focused a priori on the Depression and Anxiety subscales to test specific theoretical mechanisms within the CFT framework. Specifically, depression closely aligns with the shame-based cognitions that trigger cognitive resistance, conceptualized in CFT as fears, blocks, and resistances (FBRs) to compassion [11], whereas anxiety maps directly onto the acute autonomic arousal of the threat system. Because the Stress subscale represents a more dif"
+  },
+  {
+    "doc_id": "pmc13855352_c14",
+    "source": "PMC13855352 · Self-Compassion Training for Depression & Anxiety — DASS-21",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The DASS-21 [18] is a 21-item self-report measure capturing mental health symptomology. Baseline scores on the depression and anxiety subscales served as the primary predictors (stratification variables), while scores across all 4 timepoints served as the primary outcome measures. We revised scale instructions to capture state measures of each subscale. Participants were asked to rate the extent to which they currently experience symptom statements such as “I cannot seem to experience any positive feeling at all.” (depression), “I am aware of dryness of my mouth” (anxiety), and “I am finding it hard to wind down” (stress) on a 4-point Likert scale ranging from 0 to 3. To ensure comparability with the full DASS-"
   },
   {
     "doc_id": "pmc13787119_abs",
@@ -2722,12 +2750,12 @@
   },
   {
     "doc_id": "pmc13441517_c14",
-    "source": "PMC13441517 · Attachment & Mindfulness RCT (Insomnia & Emotion Regulation) — Ethical statement",
+    "source": "PMC13441517 · Attachment & Mindfulness RCT (Insomnia & Emotion Regulation) — Participants",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
       "CLINICAL_EVIDENCE"
     ],
-    "text": "The authors assert that all procedures contributing to this work comply with the ethical standards of the relevant national and institutional committees on human experimentation and with the Helsinki Declaration of 1975, as revised in 2008. All procedures involving human subjects/patients were approved by the University of Lincoln's Research Ethics Committee (Project ID = 2934). This protocol was preregistered on the Open Science Framework database (DOI: DOI 10.17605/OSF.IO/VM9JC). Voluntary online informed consent was provided by all participants prior to data collection. The study flow chart of the randomized clinical trial is presented in Figure 1."
+    "text": "Undergraduate students were recruited for course credit or monetary remuneration using a university‐wide email distribution list. The screening procedure consisted of an online questionnaire. Eligibility was based on the following requirements: current enrolment in an undergraduate course and confirmation of at least one secure attachment figure. Screening was completed by N = 206 students, where n = 64 failed to identify a secure attachment figure and were subsequently excluded. This left N = 142 students who were invited to take part in the trial. The final sample included N = 122 students who competed full protocol at all 4 time points (93.4% British, 88.5% female, M age = 20.85, SD = 3.44, range = 18–45). B"
   },
   {
     "doc_id": "pmc13849795_abs",
@@ -3298,15 +3326,6 @@
   },
   {
     "doc_id": "pmc12855471_c8",
-    "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — Ethical considerations",
-    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
-    "distortions": [
-      "CLINICAL_EVIDENCE"
-    ],
-    "text": "The study was approved by the Ethical Review Committee of the Keio University School of Medicine (approval number: 20200088) and was performed in accordance with the ethical standards of the Declaration of Helsinki. Informed consent was obtained from all the participants after explaining the study details, including aims and methods, verbally and through written documentation."
-  },
-  {
-    "doc_id": "pmc12855471_c9",
     "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — Participants",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -3315,7 +3334,7 @@
     "text": "The eligibility criteria for enrollment were as follows: 1) a primary diagnosis of MDD confirmed according to the Diagnostic and Statistical Manual of Mental Disorders, Fourth Edition, Text Revision (DSM-IV-TR) (31) or Fifth Edition (DSM-5) (32) using the Structured Clinical Interview for DSM (SCID) administered by trained psychiatrists and 2) age between 20 and 75 years at the time of enrollment. The exclusion criteria were: 1) presence of a severe or unstable comorbid physical illness that could interfere with participation; 2) acute psychiatric symptoms presenting an imminent risk of self-harm or harm to others; and 3) unsuitability for participation determined by the attending physician or principal investi"
   },
   {
-    "doc_id": "pmc12855471_c10",
+    "doc_id": "pmc12855471_c9",
     "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — Treatment Groups",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -3324,7 +3343,7 @@
     "text": "The participants were categorized into two groups based on their treatment course and preferences: CBT group, comprising patients who received CBT in addition to TAU, and TAU group, comprising patients who received only TAU. This categorization was non-randomized and reflected real-world clinical pathways."
   },
   {
-    "doc_id": "pmc12855471_c11",
+    "doc_id": "pmc12855471_c10",
     "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — CBT group",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -3333,7 +3352,7 @@
     "text": "Patients in the CBT group received 16 weekly 50-minute face-to-face CBT sessions, adhering to the structured protocol outlined in the CBT Therapist Manual for Depression by the Japanese Ministry of Health, Labor and Welfare (33). This manual is adapted from Beck’s original cognitive therapy model to suit Japanese cultural contexts and comprises six core components: 1) psychoeducation and assessment; 2) case formulation, problem clarification, and behavioral activation; 3) moods and automatic thought identification; 4) examining automatic thoughts and problem-solving; 5) core belief identification; and 6) summary and relapse prevention. Each session began with a collaborative agenda-setting, followed by a therap"
   },
   {
-    "doc_id": "pmc12855471_c12",
+    "doc_id": "pmc12855471_c11",
     "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — TAU group",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -3342,7 +3361,7 @@
     "text": "Participants in the TAU group received standard care for MDD, primarily pharmacotherapy, which was administered according to the clinical practice guidelines established by the Japanese Society of Mood Disorders. While supportive psychotherapy and lifestyle guidance were provided by psychiatrists as part of routine care, structured CBT was not administered."
   },
   {
-    "doc_id": "pmc12855471_c13",
+    "doc_id": "pmc12855471_c12",
     "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — Pharmacotherapy management",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -3351,13 +3370,22 @@
     "text": "Medication management for both groups followed the standard Japanese clinical guidelines for depression. Psychiatrists monitored the side effects and provided adherence support. No specific restrictions beyond standard clinical practice were imposed on the type or dosage of the prescribed psychotropic medications."
   },
   {
-    "doc_id": "pmc12855471_c14",
+    "doc_id": "pmc12855471_c13",
     "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — Assessment procedures",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
       "CLINICAL_EVIDENCE"
     ],
     "text": "At baseline, background information was obtained and a 17-item Grid-Based Hamilton Depression Rating Scale (GRID-HAMD17) (34) assessment was conducted. The participants completed self-reported RRS and T&P questionnaires. The RRS and GRID-HAMD17 assessments were repeated at the 16-week follow-up visit."
+  },
+  {
+    "doc_id": "pmc12855471_c14",
+    "source": "PMC12855471 · Rumination Change Following CBT in Major Depression — Rumination (RRS)",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The brooding subscale of the Japanese version of the RRS was used to assess maladaptive rumination. This subscale consists of five items rated on a 4-point Likert scale (1 = almost none to 4 = almost always), assessing the tendency to compare one’s current situation with an unachieved standard. Higher scores indicate greater brooding rumination. It was chosen because it specifically captures the rumination component that is strongly linked to depressive symptoms and treatment outcomes (15). The Japanese RRS has established reliability and validity, with a Cronbach’s alpha of 0.77 for the brooding subscale (35)."
   },
   {
     "doc_id": "pmc13838702_abs",
@@ -3703,15 +3731,6 @@
   },
   {
     "doc_id": "pmc13614472_c11",
-    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Ethical Considerations",
-    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
-    "distortions": [
-      "CLINICAL_EVIDENCE"
-    ],
-    "text": "This study was approved by and followed guidelines from the Swedish Ethical Review Authority (Diary Number: 2024-03541-01). All participants gave written informed consent, participated voluntarily, and did not receive compensation. To protect privacy, data were pseudonymized, removed identifiers before publication, and stored securely by the research team in compliance with the General Data Protection Regulation (GDPR)."
-  },
-  {
-    "doc_id": "pmc13614472_c12",
     "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Participant Characteristics and Context Setting",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -3720,7 +3739,7 @@
     "text": "Seventeen psychologists were purposively recruited by emailing DBT teams in publicly funded psychiatric outpatient services in Västra Götaland and Skåne, 2 of Sweden’s largest health care regions, serving approximately 3.2 million inhabitants combined. Inclusion criteria were at least 1 year of experience working with DBT and being a licensed psychologist. In Sweden, psychologist licensure requires a 5-year MSc in Psychology and 1 year of supervised clinical practice. DBT training typically comprises about 10 days over 1 year, considered the minimum team-based standard for delivering DBT in Sweden. Fifteen of the seventeen participants worked in standard 4-mode DBT programs; the remaining 2 in programs without "
   },
   {
-    "doc_id": "pmc13614472_c13",
+    "doc_id": "pmc13614472_c12",
     "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Procedure",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
@@ -3729,13 +3748,22 @@
     "text": "The interview guide provided a common structure oriented toward DBT-specific implementation questions, including relational positioning, responsibility, treatment functions, and BPD-specific concerns (Multimedia Appendix 1); it was used flexibly, with follow-up probes pursuing clinically and analytically salient issues. Attention to anticipated AI-CA capacity to understand reinforcement contingencies developed early, after participant 3, and informed subsequent interviews. Participants were asked to consider a not-yet-implemented, DBT-integrated AI-CA whose autonomy and role were left open for them to position themselves."
   },
   {
-    "doc_id": "pmc13614472_c14",
+    "doc_id": "pmc13614472_c13",
     "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Procedure",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
     "distortions": [
       "CLINICAL_EVIDENCE"
     ],
     "text": "The mean interview length was 51 (SD 9.9; range 36-80) minutes. The participant group comprised 13 women and 4 men, with a mean age of 43 (SD 10.3, range 24-60) years and a mean of 6.4 (SD 5.6; range 1-18) years of DBT experience. No participant dropped out after agreeing to take part. One pilot interview was conducted to refine the interview guide and was included in the study. Three participants from the first author’s DBT team were included but interviewed by coauthor LA, who has no connection to the participants, and the rest by the first author. Interviews were conducted via secure video (12 of 17) or, when it was possible, in person from January 28 to June 3, 2025, at the workplaces of participants. Infor"
+  },
+  {
+    "doc_id": "pmc13614472_c14",
+    "source": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT) — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The analysis followed Braun and Clarke [35] 6-phase framework. The process was recursive, moving back and forth between phases as patterns of meaning were developed and refined. The first author conducted the primary analysis, with 2 team discussions to explore and challenge interpretations of codes and themes, and more frequent analytic consultations with supervisors (SS, LA, and SIL). Analytic discussions functioned as critical reflexive dialogue to challenge and deepen interpretations rather than to establish coding consensus. The initial focus on power, responsibility, and potential iatrogenic effects was gradually refined into a more nuanced concern with relational dynamics and the difficulty of determinin"
   },
   {
     "doc_id": "pmc13752607_abs",

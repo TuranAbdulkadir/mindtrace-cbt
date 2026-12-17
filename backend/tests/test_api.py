@@ -456,4 +456,35 @@ def test_universal_psychology_question_routes_cleanly_to_rag_qa():
         assert d["session_state"]["stage"] == "mood_check"
 
 
+def test_cpt_ptsd_retrieval_uses_resick_not_janoff_bulman_and_out_of_scope_has_clean_routing():
+    rate_limiter._hits.clear()
+    rate_limiter._global_hits.clear()
+    token, state = _new_session()
+    r = client.post("/chat", json={
+        "message": "TSSB ve Bilişsel İşleme Terapisi (BİT) kapsamında özümseme ve aşırı uyumsama arasındaki fark nedir?",
+        "session_token": token,
+        "mood_rating": 4,
+        "strategy": "literature_qa",
+        "session_state": state,
+    })
+    assert r.status_code == 200
+    d = r.json()
+    titles = [c["title"] for c in d["xray"]["rag_citations"]]
+    assert any("Resick" in t for t in titles)
+    assert not any("Prolonged Grief" in t for t in titles)
+
+    # Negative-control / fabricated theory check: routes to Q&A cleanly with distortion gate closed
+    token2, state2 = _new_session()
+    r_oos = client.post("/chat", json={
+        "message": "Klinik psikolojide Dr. Vexler'in 2029 Kuantum Ruminasyon Kuramı nedir?",
+        "session_token": token2,
+        "mood_rating": 3,
+        "strategy": "literature_qa",
+        "session_state": state2,
+    })
+    assert r_oos.status_code == 200
+    assert r_oos.json()["xray"]["distortion_gate_open"] is False
+
+
+
 

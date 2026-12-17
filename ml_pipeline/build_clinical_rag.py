@@ -557,13 +557,21 @@ CORE_CLINICAL_CARDS = [
         ),
     },
     {
-        "doc_id": "foa-emotional-processing-vs-emdr",
-        "source": "Foa & Kozak (1986) Emotional Processing Theory vs. Prolonged Exposure (PE) & Shapiro EMDR",
-        "technique": "Fear Structure Activation, Habituation vs. Dual-Attention Memory Reconsolidation",
+        "doc_id": "foa-kozak-emotional-processing-pe",
+        "source": "Foa & Kozak (1986) · Emotional Processing Theory & Prolonged Exposure (PE)",
+        "technique": "Fear Structure Activation & Corrective Safety Integration",
         "distortions": ["CATASTROPHIZING"],
         "text": (
-            "Foa & Kozak (1986) propose pathological fear structures link stimulus, response, and threat meaning; Prolonged Exposure (PE) activates the structure via imaginal/in-vivo exposure to integrate corrective safety information. "
-            "Shapiro's EMDR pairs trauma memory recall with bilateral stimulation (dual attention) to facilitate adaptive information processing and memory reconsolidation."
+            "Foa & Kozak (1986) propose pathological fear structures link stimulus, response, and threat meaning; Prolonged Exposure (PE) activates the fear structure via imaginal and in-vivo exposure so corrective safety information can be integrated."
+        ),
+    },
+    {
+        "doc_id": "shapiro-emdr-aip",
+        "source": "Shapiro, F. (2001) · Eye Movement Desensitization and Reprocessing (EMDR) & AIP Model",
+        "technique": "Adaptive Information Processing & Bilateral Dual-Attention Reconsolidation",
+        "distortions": ["CATASTROPHIZING"],
+        "text": (
+            "Shapiro's Adaptive Information Processing (AIP) model holds that traumatic memories can remain maladaptively stored; EMDR pairs brief trauma memory activation with bilateral stimulation (dual attention) to facilitate adaptive memory reconsolidation."
         ),
     },
     {
@@ -597,13 +605,21 @@ CORE_CLINICAL_CARDS = [
         ),
     },
     {
-        "doc_id": "fonagy-mbt-vaillant-defenses",
-        "source": "Fonagy & Bateman (MBT) + Vaillant Defense Hierarchy · Psychodynamic & Mentalization",
-        "technique": "Reflective Functioning, Psychic Equivalence & Mature vs. Immature Defenses",
+        "doc_id": "fonagy-bateman-mbt",
+        "source": "Fonagy & Bateman · Mentalization-Based Treatment (MBT)",
+        "technique": "Reflective Functioning & Pre-Mentalizing Modes (Psychic Equivalence / Teleological)",
         "distortions": ["MIND_READING", "PERSONALIZATION"],
         "text": (
-            "Mentalization-Based Treatment (MBT) strengthens reflective functioning—the capacity to understand behavior in terms of underlying mental states—especially when attachment stress triggers pre-mentalizing modes (psychic equivalence, teleological, pretend mode). "
-            "Vaillant's hierarchy distinguishes psychotic/immature defenses (splitting, projection, projective identification, acting out), neurotic defenses (repression, rationalization, intellectualization, reaction formation), and mature defenses (sublimation, humor, anticipation, suppression)."
+            "Mentalization-Based Treatment (MBT, Fonagy & Bateman) strengthens reflective functioning—understanding behavior in terms of underlying mental states—especially when attachment stress triggers pre-mentalizing modes (psychic equivalence, teleological, pretend mode)."
+        ),
+    },
+    {
+        "doc_id": "vaillant-defense-hierarchy",
+        "source": "Vaillant (1992) & Perry · Psychodynamic Defense Mechanisms Hierarchy",
+        "technique": "Immature (Splitting/Projection), Neurotic (Repression/Rationalization) & Mature Defenses",
+        "distortions": ["MIND_READING", "PERSONALIZATION"],
+        "text": (
+            "Vaillant's psychodynamic defense hierarchy distinguishes psychotic/immature defenses (splitting, projection, projective identification, acting out), neurotic defenses (repression, rationalization, intellectualization, reaction formation), and mature defenses (sublimation, humor, anticipation, suppression)."
         ),
     },
     {
@@ -627,12 +643,20 @@ CORE_CLINICAL_CARDS = [
         ),
     },
     {
-        "doc_id": "klerman-ipt-fairburn-cbte",
-        "source": "Klerman & Weissman (IPT) + Fairburn (CBT-E) · Interpersonal & Eating Disorder Models",
-        "technique": "4 IPT Problem Domains & Transdiagnostic Eating Disorder Maintenance Cycle",
+        "doc_id": "klerman-weissman-ipt",
+        "source": "Klerman & Weissman · Interpersonal Psychotherapy (IPT)",
+        "technique": "4 IPT Relational Domains (Grief, Role Disputes, Role Transitions, Interpersonal Deficits)",
+        "distortions": ["ALL_OR_NOTHING"],
+        "text": (
+            "Interpersonal Psychotherapy (IPT, Klerman & Weissman) treats depression by resolving current relational stressors across 4 defined problem domains: Grief, Role Disputes, Role Transitions, and Interpersonal Deficits."
+        ),
+    },
+    {
+        "doc_id": "fairburn-cbte-eating",
+        "source": "Fairburn (2008) · Transdiagnostic CBT-E for Eating Disorders",
+        "technique": "Over-Evaluation of Shape/Weight Control & Restraint-Binge Cycle",
         "distortions": ["ALL_OR_NOTHING", "SHOULD_STATEMENTS"],
         "text": (
-            "Interpersonal Psychotherapy (IPT) treats depression by resolving current relational triggers across 4 domains: Grief, Role Disputes, Role Transitions, and Interpersonal Deficits. "
             "Fairburn's CBT-E for eating disorders targets the core transdiagnostic maintaining mechanism: over-evaluation of shape, weight, and their control, which drives rigid dietary restraint and triggers rebound binge/compensatory cycles."
         ),
     },
@@ -688,7 +712,23 @@ def fetch_pmc_chunks() -> list[dict]:
             for sec in root.findall(".//body//sec"):
                 title_el = sec.find("title")
                 sec_title = "".join(title_el.itertext()).strip() if title_el is not None else "Section"
-                if any(bad in sec_title.lower() for bad in ("acknowledg", "conflict", "author contrib", "funding", "abbreviations", "data availability")):
+                if any(
+                    bad in sec_title.lower()
+                    for bad in (
+                        "acknowledg",
+                        "conflict",
+                        "competing interest",
+                        "author contrib",
+                        "funding",
+                        "abbreviations",
+                        "data availability",
+                        "ethic",
+                        "consent",
+                        "supplementary",
+                        "reference",
+                        "appendix",
+                    )
+                ):
                     continue
                 paras = [
                     re.sub(r"\s+", " ", "".join(p.itertext())).strip()
