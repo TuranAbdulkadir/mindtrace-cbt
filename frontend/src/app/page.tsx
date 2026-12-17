@@ -40,7 +40,7 @@ function getApiBase(): string {
       if (saved && /^https?:\/\//i.test(saved)) return saved;
     } catch {}
   }
-  return process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+  return (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000").trim().replace(/\/+$/, "");
 }
 
 type RiskBand = "low" | "medium" | "high";
