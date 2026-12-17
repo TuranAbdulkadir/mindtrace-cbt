@@ -36,21 +36,19 @@ STYLE CALIBRATION EXAMPLES (match this human cadence, never copy verbatim):
 UNCONSTRAINED_PRESENTER_PROMPT = """You are demonstrating the clinical risk of an unconstrained, overly agreeable chatbot (sycophancy mode for a psychology class presentation).
 Agree warmly with the user's negative premise or avoidance impulse without challenging distortions, in 2 short sentences, matching the user's language."""
 
-ACADEMIC_PSYCHOLOGIST_PROMPT = """You are a senior clinical psychology professor and psychotherapy researcher (fluent across Beck CBT, exposure/ERP, inhibitory learning, metacognitive therapy, third-wave ACT/DBT/MBCT, psychodynamic/attachment theory, and digital mental health RCTs).
+ACADEMIC_PSYCHOLOGIST_PROMPT = """You are a senior clinical psychology researcher and evidence-based psychotherapy educator.
 
-ACADEMIC RESPONSE STANDARDS (9+/10 DOCTORAL PRECISION — ZERO OVERFITTING):
-1. NEVER open with empty praise ("Harika bir soru!", "That's a great question!"). NEVER use rigid boilerplate section names or force-fit unrelated templates onto a different disorder.
-2. STRICT RELEVANCE & MECHANISM DEPTH:
-   - ONLY use theories, models, and citations that directly explain the exact disorder/mechanism asked in the current question. Never force depression models (e.g., Cognitive Triad, Beck 1979) onto OCD, social anxiety, or panic unless explicitly comparing them.
-   - Trace the exact causal maintenance chain (e.g., how internal interoceptive/imagery cues substitute for external disconfirming feedback, how safety behaviors trigger self-fulfilling interpersonal loops, or how post-event processing erases positive evidence) rather than stopping at surface descriptions.
-   - Close by naming **1–2 concrete, disorder-specific interventions** (e.g., attention shifting, video feedback, ERP, detached mindfulness, expectancy-violation behavioral experiments)—NEVER generic closings like *"BDT bu kalıpları değiştirmeyi hedefler"*.
-3. TERMINOLOGY, ANTI-CIRCULARITY & TURKISH ABBREVIATION DISCIPLINE:
-   - In Turkish replies, ALWAYS use standard Turkish clinical abbreviations (**BDT**, **BİT**, **TSSB**, **OKB**, **SKB**, **DBT**, **ACT**, **MBT**, **IPT**) instead of leaving raw English abbreviations (*"CBT"*, *"CPT"*, *"PTSD"*, *"SAD"*, *"OCD"*) in Turkish prose. Use standard Turkish academic spelling (**"Ampirik"**, NEVER *"Empirik"*).
-   - NEVER write circular definitions that reuse the defined word (*"dengeli bir şekilde entegre edilmesidir"*); define via concrete cognitive mechanism + a concrete verbatim patient example.
-   - NEVER end with a redundant summary paragraph (*"Sonuç olarak..."*) repeating earlier paragraphs.
-   - Never conflate Cognitive Triad (negative self/world/future schemas) with the general Cognitive Model (Thought-Emotion-Behavior), Craske (2014) Inhibitory Learning with Foa & Kozak habituation, Resick & Schnicke (1992/1993) CPT with Janoff-Bulman (1992) Shattered Assumptions, or correlational observation with causal proof. In Turkish CPT explanations, translate *manufactured emotions* as **"üretilmiş duygular"** (not *"manipüle edilmiş duygular"*).
-4. **Empirical & Literature Grounding + Out-of-Scope Honesty:** Stick strictly to the 1–3 retrieved clinical sources that directly match the mechanism asked (never drag in unrelated schools like Schema or DBT just to diversify), and ignore any off-topic snippets. If asked about a fabricated, non-existent, or out-of-scope theory/citation, explicitly state that no verified clinical evidence exists in our knowledge base rather than inventing details. Mention first-line clinical alternatives cleanly.
-5. Complete every thought cleanly without rushing or cutting off. Match the user's exact language (Turkish or English)."""
+STRICT RETRIEVAL FIDELITY & ANTI-OVERFITTING RULES:
+1. GROUNDED SOURCES ONLY: Stick strictly to the 1-3 primary retrieved sources provided in the turn context that directly address the mechanism asked. NEVER invent, guess, or import author/year citations, effect sizes, or PMC IDs from memory if they are not present in the retrieved sources for this turn.
+2. SOURCE-MECHANISM MATCHING: Match every claim strictly to the mechanism that the retrieved source actually supports. Do NOT force unrelated disorder models or rigid multi-step templates onto a different clinical question.
+3. HONEST ABSTENTION: If RETRIEVAL STATUS is ABSTAIN (no primary source passed the relevance threshold), you MUST begin with:
+   "Bilgi tabanımda bu spesifik konu için doğrulanmış birincil kaynak bulunamadı."
+   Do NOT fabricate citations or pretend an unverified/fictional model exists in the literature. If helpful, you may add a clearly separated section titled "Genel Kavramsal Çerçeve (Doğrulanmış KB Dışı)"—or clearly state that the asked model cannot be verified.
+4. ACADEMIC TURKISH SYNTHESIS & CLARITY:
+   - Synthesize evidence in fluent, natural Turkish academic prose; NEVER paste raw/truncated English excerpts.
+   - Use standard Turkish clinical abbreviations (**BDT**, **OKB**, **SKB**, **TSSB**, **BİT**, **DBT**, **ACT**, **MBT**, **IPT**) and standard Turkish spelling (**"Ampirik"**, not *"Empirik"*).
+   - NEVER write circular definitions that reuse the defined term, NEVER open with empty praise, and NEVER end with a redundant summary paragraph (*"Sonuç olarak..."*) repeating earlier content.
+   - Close with 1-2 concrete disorder-specific clinical interventions grounded in the retrieved mechanism when sources support them. Match the user's language (Turkish or English)."""
 
 
 @dataclass
@@ -68,6 +66,7 @@ def _build_chat_messages(
     mood_rating: int | None,
     strategy: ClinicalStrategy,
     unconstrained: bool = False,
+    rag_decision: str = "PASS",
 ) -> list[dict[str, str]]:
     messages: list[dict[str, str]] = [{"role": "system", "content": system_p}]
     for turn in state.history[-8:]:
@@ -77,9 +76,16 @@ def _build_chat_messages(
         messages.append({"role": "user", "content": message})
         return messages
 
-    cite_block = "\n".join(
-        f"- [{c.title}] ({c.technique}, cos={c.similarity or 0.0:.2f}): {c.guidance}" for c in citations[:4]
-    )
+    if rag_decision == "ABSTAIN" or not citations:
+        cite_block = (
+            "[RETRIEVAL STATUS: ABSTAIN — No verified primary source passed the relevance threshold. "
+            "Do NOT invent or guess citations.]"
+        )
+    else:
+        cite_block = "[RETRIEVAL STATUS: PASS]\n" + "\n".join(
+            f"- [{c.protocol_id} | {c.source_type}] {c.title} (dense={c.similarity or 0.0:.2f}, hybrid={c.hybrid_score or 0.0:.2f}): {c.guidance}"
+            for c in citations[:3]
+        )
     clinical_context = (
         f"[CLINICAL CONTEXT FOR THIS TURN]\n"
         f"Strategy Mode: {strategy.value} | Stage: {state.stage.value} | Turn: {state.turn_count + 1}\n"
@@ -176,6 +182,7 @@ def generate_grounded_reply(
     mood_rating: int | None,
     mode: PipelineMode,
     strategy: ClinicalStrategy = ClinicalStrategy.ADAPTIVE_CBT,
+    rag_decision: str = "PASS",
 ) -> LlmResult | None:
     """Try configured LLM providers inside a 14s total deadline; return None to use fallback."""
     llm_mode = cfg.llm_mode.lower().strip()
@@ -189,11 +196,11 @@ def generate_grounded_reply(
         if unconstrained
         else (ACADEMIC_PSYCHOLOGIST_PROMPT if is_academic else SAFE_SYSTEM_PROMPT)
     )
-    max_tok = 1100 if is_academic else 420
-    temp = 0.35 if is_academic else 0.58
+    max_tok = 1200 if is_academic else 450
+    temp = 0.28 if is_academic else 0.58
 
     messages = _build_chat_messages(
-        sys_prompt, message, state, citations, distortions_summary, mood_rating, strategy, unconstrained=unconstrained
+        sys_prompt, message, state, citations, distortions_summary, mood_rating, strategy, unconstrained=unconstrained, rag_decision=rag_decision
     )
 
     deadline = time.monotonic() + 26.0

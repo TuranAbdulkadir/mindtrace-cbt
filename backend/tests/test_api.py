@@ -452,7 +452,7 @@ def test_universal_psychology_question_routes_cleanly_to_rag_qa():
         assert r.status_code == 200
         d = r.json()
         assert d["xray"]["distortion_gate_open"] is False
-        assert len(d["xray"]["rag_citations"]) == 4
+        assert 1 <= len(d["xray"]["rag_citations"]) <= 3
         assert d["session_state"]["stage"] == "mood_check"
 
 
@@ -483,7 +483,10 @@ def test_cpt_ptsd_retrieval_uses_resick_not_janoff_bulman_and_out_of_scope_has_c
         "session_state": state2,
     })
     assert r_oos.status_code == 200
-    assert r_oos.json()["xray"]["distortion_gate_open"] is False
+    oos_data = r_oos.json()
+    assert oos_data["xray"]["distortion_gate_open"] is False
+    assert oos_data["xray"]["rag_decision"] == "ABSTAIN"
+    assert oos_data["xray"]["rag_citations"] == []
 
 
 

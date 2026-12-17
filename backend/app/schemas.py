@@ -112,6 +112,8 @@ class ProtocolCard(BaseModel):
     technique: str
     guidance: str
     similarity: Optional[float] = None
+    source_type: str = "card"
+    hybrid_score: Optional[float] = None
 
 
 class XRayTrace(BaseModel):
@@ -128,6 +130,8 @@ class XRayTrace(BaseModel):
     retrieved_protocol: Optional[ProtocolCard] = None
     rag_citations: list[ProtocolCard] = Field(default_factory=list)
     rag_source_excerpt: str = ""
+    rag_decision: str = "PASS"
+    expanded_query: str = ""
     offer_breathing_tool: bool = False
     engine_used: str = "deterministic_fallback"
     output_filter_triggered: bool = False

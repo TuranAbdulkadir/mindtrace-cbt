@@ -1,755 +1,1022 @@
-"""Build rich, grounded clinical RAG index from 7 peer-reviewed NIH/PubMed Central papers + Beck/WHO protocols.
-
-Fetches full-text XML directly via NCBI E-Utilities for:
-1. PMC5478797 — Fitzpatrick, Darcy & Vierhile (2017), JMIR Mental Health (Woebot RCT)
-2. PMC6277001 — Inkster, Sarda & Subramanian (2018), JMIR mHealth uHealth (Wysa Study)
-3. PMC10730549 — Li et al. (2023), npj Digital Medicine (AI Chatbot Meta-Analysis)
-4. PMC4449800 — Braun et al. (2015), Behav Res Ther (Socratic Questioning & Depression Change)
-5. PMC13376847 — JMIR Mental Health (2026) (Digital Therapeutic Alliance)
-6. PMC13080544 — JAMA Network Open (2026) (Conversational AI Efficacy & Alliance)
-7. PMC13094897 — J Educ Health Promot (2026) (Cognitive Distortions & Automatic Negative Thoughts)
-Plus 12 structured Beck CBT, David Burns & WHO (PM+ / Doing What Matters) intervention cards.
 """
+Builds the MindTrace Clinical RAG knowledge base (`clinical_kb.json` + `clinical_kb_vectors.npy`).
+
+Step 1 & 2 Audit Architecture:
+- Audited & cleaned Open-Access PMC papers (systematic reviews, meta-analyses, and core mechanism studies;
+  errata, add-on neuro-device protocols, and off-topic studies removed).
+- Strict section filtering: keeps ONLY Abstract, Background/Introduction/Mechanism, Results, and
+  Discussion/Limitations; strips <table-wrap>, <fig>, References, Funding, Conflicts, Acknowledgments,
+  IRB/Ethics, and Methods/Participants boilerplate.
+- Fixed-schema structured clinical theory cards (`source_type="card"`) with strict single-school
+  separation, bilingual `keywords_tr`/`keywords_en`, `distinct_from`, `common_misconceptions`, and
+  explicit `unverified` markers where exact edition years or effect sizes are not locally verified.
+"""
+
+from __future__ import annotations
 
 import json
 import re
+import time
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import httpx
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
-BASE_DIR = Path(__file__).resolve().parent
-RAW_DOCS_DIR = BASE_DIR / "data" / "clinical_pmc"
-ONNX_DIR = BASE_DIR / "artifacts" / "onnx_embedder"
-RAG_OUT_DIR = BASE_DIR / "artifacts" / "clinical_rag"
+ROOT = Path(__file__).resolve().parent
+ONNX_DIR = ROOT.parent / "backend" / "artifacts" / "onnx_embedder"
+RAG_OUT_DIR = ROOT.parent / "backend" / "artifacts" / "clinical_rag"
+PMC_CACHE_DIR = ROOT / "data" / "clinical_pmc"
 
+# Audited Open-Access PMC corpus (32 verified papers: systematic reviews, meta-analyses & mechanism studies)
 PMC_PAPERS = [
-    {
-        "pmcid": "5478797",
-        "citation": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT)",
-    },
-    {
-        "pmcid": "6286427",
-        "citation": "Inkster, Sarda & Subramanian (2018) · JMIR mHealth uHealth (Wysa Study)",
-    },
+    # --- Systematic Reviews & Meta-Analyses (Prioritized) ---
     {
         "pmcid": "10730549",
-        "citation": "Li et al. (2023) · npj Digital Medicine (AI Chatbot Meta-Analysis)",
-    },
-    {
-        "pmcid": "4449800",
-        "citation": "Braun et al. (2015) · Behaviour Research & Therapy (Socratic Questioning)",
-    },
-    {
-        "pmcid": "13376847",
-        "citation": "JMIR Mental Health (2026) · Digital Therapeutic Relationships",
-    },
-    {
-        "pmcid": "13080544",
-        "citation": "JAMA Network Open (2026) · Conversational AI & Therapeutic Alliance",
-    },
-    {
-        "pmcid": "13094897",
-        "citation": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts",
-    },
-    {
-        "pmcid": "8793233",
-        "citation": "PMC8793233 · Exposure Mechanisms: Habituation vs Expectancy Violation",
-    },
-    {
-        "pmcid": "4163982",
-        "citation": "PMC4163982 · Extinction, Avoidance & Safety Signals Attenuating Learning",
-    },
-    {
-        "pmcid": "4508344",
-        "citation": "Craske Lab (PMC4508344) · Exposure Extinction & Reinstatement Fear",
-    },
-    {
-        "pmcid": "13746994",
-        "citation": "PMC13746994 · Learning Mechanisms During Exposure Therapy RCT",
-    },
-    {
-        "pmcid": "13166126",
-        "citation": "PMC13166126 · Safety Behaviors & Post-Event Processing in Social Anxiety",
-    },
-    {
-        "pmcid": "13785570",
-        "citation": "PMC13785570 · Exposure Therapy Meta-Analysis for Social Anxiety",
-    },
-    {
-        "pmcid": "12863314",
-        "citation": "PMC12863314 · Emotion Regulation Therapy & Coping",
-    },
-    {
-        "pmcid": "13855352",
-        "citation": "PMC13855352 · Self-Compassion Training for Depression & Anxiety",
+        "source_type": "pmc_review",
+        "citation": "PMC10730549 · Systematic Review & Meta-Analysis of AI Conversational Agents for Mental Health",
     },
     {
         "pmcid": "13787119",
-        "citation": "PMC13787119 · CBT Chatbots Efficacy Meta-Analysis",
+        "source_type": "pmc_review",
+        "citation": "PMC13787119 · Meta-Analysis: Effectiveness of AI-Based CBT Chatbots for Anxiety & Depression",
     },
     {
-        "pmcid": "13522732",
-        "citation": "PMC13522732 · Attachment & Autonomic Stress Regulation",
+        "pmcid": "12227033",
+        "source_type": "pmc_review",
+        "citation": "PMC12227033 · Systematic Review & Meta-Analysis of Behavioral Activation for Depression & Anxiety",
     },
     {
-        "pmcid": "13441517",
-        "citation": "PMC13441517 · Attachment & Mindfulness RCT (Insomnia & Emotion Regulation)",
+        "pmcid": "13785570",
+        "source_type": "pmc_review",
+        "citation": "PMC13785570 · Systematic Review & Meta-Analysis of Exposure Therapy for Social Anxiety",
     },
     {
-        "pmcid": "13849795",
-        "citation": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT)",
+        "pmcid": "13384990",
+        "source_type": "pmc_review",
+        "citation": "PMC13384990 · Systematic Review & Meta-Analysis: Interpersonal Psychotherapy (IPT) vs Antidepressants",
     },
     {
-        "pmcid": "13639086",
-        "citation": "PMC13639086 · Exposure & Response Prevention (ERP) in OCD",
+        "pmcid": "10899460",
+        "source_type": "pmc_review",
+        "citation": "PMC10899460 · Narrative Review: Context & Obsessions in Obsessive-Compulsive Disorder (OCD)",
     },
     {
-        "pmcid": "13625471",
-        "citation": "PMC13625471 · Emotion-Focused Therapy in Prolonged Grief",
+        "pmcid": "13376847",
+        "source_type": "pmc_review",
+        "citation": "PMC13376847 · Conceptual Review: Digital Therapeutic Alliance & Relational Mechanisms",
+    },
+    # --- Core Mechanism Studies & Clinical Trials ---
+    {
+        "pmcid": "13293588",
+        "source_type": "pmc_study",
+        "citation": "PMC13293588 · From Expectation to Learning: Mediational Model of Exposure Therapy in Anxiety",
     },
     {
-        "pmcid": "13849618",
-        "citation": "PMC13849618 · Insomnia, Problematic Digital Use & Depression",
+        "pmcid": "12034757",
+        "source_type": "pmc_review",
+        "citation": "PMC12034757 · Computational Models of Learning to Advance Cognitive Behavioral Therapy",
+    },
+    {
+        "pmcid": "13746994",
+        "source_type": "pmc_study",
+        "citation": "PMC13746994 · Inhibitory Retrieval Model & Expectancy Violation During Exposure Therapy",
+    },
+    {
+        "pmcid": "4163982",
+        "source_type": "pmc_study",
+        "citation": "PMC4163982 · Safety Signals & Extinction of Human Avoidance Behavior",
+    },
+    {
+        "pmcid": "4508344",
+        "source_type": "pmc_study",
+        "citation": "PMC4508344 · Extinction Learning & Reinstatement of Fear in Exposure Therapy",
+    },
+    {
+        "pmcid": "13788198",
+        "source_type": "pmc_study",
+        "citation": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder",
+    },
+    {
+        "pmcid": "8793233",
+        "source_type": "pmc_study",
+        "citation": "PMC8793233 · Mechanisms of ERP in OCD: Habituation vs Expectancy Violation",
+    },
+    {
+        "pmcid": "12294069",
+        "source_type": "pmc_study",
+        "citation": "PMC12294069 · Misinterpretations & Neutralizing Responses to Unwanted Intrusive Thoughts in OCD",
+    },
+    {
+        "pmcid": "13670996",
+        "source_type": "pmc_study",
+        "citation": "PMC13670996 · Metacognitive Therapy & Beliefs in OCD (Multisite RCT)",
+    },
+    {
+        "pmcid": "7909699",
+        "source_type": "pmc_study",
+        "citation": "PMC7909699 · Self-Focused Attention & Safety Behaviors Maintaining Social Anxiety",
+    },
+    {
+        "pmcid": "13166126",
+        "source_type": "pmc_study",
+        "citation": "PMC13166126 · Safety Behavior Use & Post-Event Processing in Social Anxiety",
+    },
+    {
+        "pmcid": "12055020",
+        "source_type": "pmc_study",
+        "citation": "PMC12055020 · Cognitive Processing Therapy (CPT) vs DBT-PTSD Randomized Controlled Trial",
+    },
+    {
+        "pmcid": "4449800",
+        "source_type": "pmc_study",
+        "citation": "PMC4449800 · Therapist Socratic Questioning Predicts Session-to-Session Change in Cognitive Therapy",
+    },
+    {
+        "pmcid": "7613932",
+        "source_type": "pmc_review",
+        "citation": "PMC7613932 · Using Surveys & Behavioral Experiments in Cognitive Behavioral Therapy",
+    },
+    {
+        "pmcid": "13094897",
+        "source_type": "pmc_study",
+        "citation": "PMC13094897 · Cognitive Distortions & Automatic Negative Thoughts in University Students",
     },
     {
         "pmcid": "12855471",
-        "citation": "PMC12855471 · Rumination Change Following CBT in Major Depression",
+        "source_type": "pmc_study",
+        "citation": "PMC12855471 · Rumination Improvement Following CBT in Major Depression",
     },
     {
-        "pmcid": "13838702",
-        "citation": "PMC13838702 · Cognitive Processing Therapy (CPT / BİT) for PTSD",
+        "pmcid": "13849795",
+        "source_type": "pmc_study",
+        "citation": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) Effects on Depression & Hopelessness",
     },
     {
-        "pmcid": "13675997",
-        "citation": "PMC13675997 · Amygdala Neurofeedback & DBT for Borderline Personality Disorder",
+        "pmcid": "13441517",
+        "source_type": "pmc_study",
+        "citation": "PMC13441517 · Mindfulness & Emotion Regulation in University Students (RCT)",
+    },
+    {
+        "pmcid": "13855352",
+        "source_type": "pmc_study",
+        "citation": "PMC13855352 · Self-Compassion Training for Elevated Depression & Anxiety Symptoms",
     },
     {
         "pmcid": "13614472",
+        "source_type": "pmc_study",
         "citation": "PMC13614472 · Conversational AI Agents in Dialectical Behavior Therapy (DBT)",
     },
     {
-        "pmcid": "13752607",
-        "citation": "PMC13752607 · ACT Psychological Flexibility & Academic Stress Trajectories",
-    },
-    {
         "pmcid": "13837983",
+        "source_type": "pmc_study",
         "citation": "PMC13837983 · Effective Elements of Schema Therapy for Personality Disorders",
     },
     {
         "pmcid": "13690714",
+        "source_type": "pmc_study",
         "citation": "PMC13690714 · Mentalization-Based Treatment (MBT) & Reflective Functioning",
     },
     {
-        "pmcid": "13384990",
-        "citation": "PMC13384990 · Interpersonal Psychotherapy (IPT) vs Antidepressants Meta-Analysis",
+        "pmcid": "5478797",
+        "source_type": "pmc_study",
+        "citation": "PMC5478797 · Fitzpatrick et al. (2017) Woebot Automated CBT Conversational Agent RCT",
     },
     {
-        "pmcid": "13788198",
-        "citation": "PMC13788198 · Interoceptive Perturbation & Defensive Reactivity in Panic Disorder",
+        "pmcid": "6286427",
+        "source_type": "pmc_study",
+        "citation": "PMC6286427 · Inkster et al. (2018) Wysa Empathy-Driven AI Agent Mixed-Methods Study",
     },
     {
-        "pmcid": "13446235",
-        "citation": "PMC13446235 · Online vs In-Person CBT for Eating Disorders (CBT-E)",
-    },
-    {
-        "pmcid": "12227033",
-        "citation": "PMC12227033 · Digital Behavioral Activation (BA) Meta-Analysis",
-    },
-    {
-        "pmcid": "13670996",
-        "citation": "PMC13670996 · Metacognitive Therapy (MCT) for OCD Multisite RCT",
-    },
-    {
-        "pmcid": "13452815",
-        "citation": "PMC13452815 · Neuroimaging Predictors of CBT Outcome in OCD",
+        "pmcid": "13080544",
+        "source_type": "pmc_study",
+        "citation": "PMC13080544 · Conversational AI Agent Efficacy & Digital Therapeutic Alliance RCT",
     },
 ]
 
+
+def _make_card(
+    card_id: str,
+    theory_name: str,
+    primary_authors_year: str,
+    target_disorders: list[str],
+    first_line_protocol: str,
+    keywords_tr: list[str],
+    keywords_en: list[str],
+    core_mechanisms: str,
+    distinct_from: str,
+    common_misconceptions: str,
+    distortions: list[str],
+) -> dict:
+    """Build a structured fixed-schema clinical theory card with legacy search compatibility."""
+    synthesized_text = (
+        f"Theory: {theory_name} ({primary_authors_year}). "
+        f"Target: {', '.join(target_disorders)}. First-line: {first_line_protocol}. "
+        f"Mechanisms: {core_mechanisms} "
+        f"Distinct from: {distinct_from} "
+        f"Common misconceptions: {common_misconceptions}"
+    )
+    return {
+        "id": card_id,
+        "doc_id": card_id,
+        "source_type": "card",
+        "theory_name": theory_name,
+        "primary_authors_year": primary_authors_year,
+        "target_disorders": target_disorders,
+        "first_line_protocol": first_line_protocol,
+        "keywords_tr": keywords_tr,
+        "keywords_en": keywords_en,
+        "core_mechanisms": core_mechanisms,
+        "distinct_from": distinct_from,
+        "common_misconceptions": common_misconceptions,
+        "source": f"{primary_authors_year} · {theory_name}",
+        "technique": f"{theory_name} ({first_line_protocol})",
+        "distortions": distortions,
+        "text": synthesized_text,
+    }
+
+
 CORE_CLINICAL_CARDS = [
-    {
-        "doc_id": "beck-decatastrophize",
-        "source": "Beck, A. T. (1979) · Cognitive Therapy of Depression — Decatastrophizing",
-        "technique": "Decatastrophizing & Realistic Probability Check",
-        "distortions": ["CATASTROPHIZING", "FORTUNE_TELLING"],
-        "text": (
-            "When anxious predictions spiral into catastrophe, guide the person through three grounded questions: "
-            "(1) What is the realistic worst-case scenario, not the cinematic fear? (2) What is the best-case outcome? "
-            "(3) Most importantly, what is the most realistic outcome, and if things do go imperfectly, what concrete coping steps can they take?"
+    _make_card(
+        card_id="beck-1979-cognitive-triad-depression",
+        theory_name="Beck Cognitive Model of Depression & Cognitive Triad",
+        primary_authors_year="Beck, Rush, Shaw & Emery (1979)",
+        target_disorders=["Major Depressive Disorder", "Depressive Rumination"],
+        first_line_protocol="Cognitive Therapy / Bilişsel Terapi (Düşünce Kaydı & Sokratik Sorgulama)",
+        keywords_tr=["bilişsel üçlü", "kognitif üçlü", "depresyon", "şema", "otomatik düşünce", "benlik dünya gelecek"],
+        keywords_en=["cognitive triad", "depression", "negative schemas", "self world future", "automatic thoughts"],
+        core_mechanisms=(
+            "Depressive vulnerability is organized around negative schemas across three specific domains—self ('I am defective'), "
+            "world ('others reject me'), and future ('nothing will improve')—activated by loss-related stressors and expressed via systematic cognitive biases."
         ),
-    },
-    {
-        "doc_id": "beck-evidence-testing",
-        "source": "Beck CBT Clinical Protocol · Dysfunctional Thought Record (Evidence Testing)",
-        "technique": "Socratic Evidence Examination",
-        "distortions": ["MIND_READING", "EMOTIONAL_REASONING", "PERSONALIZATION"],
-        "text": (
-            "Help the user separate observable facts from stressed interpretations or mind-reading guesses. "
-            "Ask what objective evidence actually supports the automatic thought, what evidence points against it, "
-            "and whether feeling anxious is being mistaken for proof that danger or rejection is true (emotional reasoning)."
+        distinct_from=(
+            "Do NOT equate Beck's Cognitive Triad (negative self-world-future schemas specifically) with the general Cognitive Model "
+            "(the causal link between Situation -> Automatic Thought -> Emotion -> Behavior). Also distinct from Beck & Emery (1985) anxiety formulation and OCD cognitive models."
         ),
-    },
-    {
-        "doc_id": "beck-cognitive-continuum",
-        "source": "Beck & Burns CBT Protocol · Cognitive Continuum & Double Standard",
-        "technique": "Cognitive Continuum (0–100%) & Self-Compassion Check",
-        "distortions": ["ALL_OR_NOTHING", "LABELING", "SHOULD_STATEMENTS"],
-        "text": (
-            "Counter binary all-or-nothing labels ('total failure', 'stupid', 'should never struggle') by placing the event on a 0 to 100 percent continuum. "
-            "Use the double-standard question: if a close friend made the exact same mistake or felt this tired, would you judge them this harshly—or how would you speak to them?"
+        common_misconceptions=(
+            "Misapplying Beck (1979) depression schemas or the Cognitive Triad to OCD intrusive thoughts or general Thought-Emotion-Behavior explanations."
         ),
-    },
-    {
-        "doc_id": "beck-counter-example",
-        "source": "Beck CBT Protocol · Breaking Overgeneralization & Mental Filter",
-        "technique": "Counter-Evidence & Broader Context Search",
-        "distortions": ["OVERGENERALIZATION", "MENTAL_FILTER"],
-        "text": (
-            "Challenge sweeping absolute qualifiers ('always', 'never', 'nothing works') and selective mental filtering by asking for one specific counter-example "
-            "where the outcome was manageable or neutral. Highlight what positive or neutral details are currently being filtered out."
+        distortions=["ALL_OR_NOTHING", "OVERGENERALIZATION", "LABELING", "MENTAL_FILTER"],
+    ),
+    _make_card(
+        card_id="beck-emery-1985-anxiety",
+        theory_name="Cognitive Formulation of Anxiety Disorders",
+        primary_authors_year="Beck & Emery (1985)",
+        target_disorders=["Anxiety Disorders", "Phobias", "Generalized Anxiety"],
+        first_line_protocol="Cognitive Restructuring + Graded Exposure",
+        keywords_tr=["anksiyete", "kaygı", "tehlike abartma", "başa çıkma", "beck emery"],
+        keywords_en=["anxiety", "threat overestimation", "coping underestimation", "danger appraisal"],
+        core_mechanisms=(
+            "Anxiety is driven by hyper-activation of threat schemas that simultaneously overestimate the probability and severity of physical or social danger "
+            "while systematically underestimating personal coping resources and rescue factors."
         ),
-    },
-    {
-        "doc_id": "beck-reattribution",
-        "source": "Beck CBT Clinical Protocol · Reattribution (Responsibility Pie)",
-        "technique": "Reattribution & Alternative Factor Mapping",
-        "distortions": ["PERSONALIZATION", "BLAME"],
-        "text": (
-            "When a person blames themselves entirely for an outcome outside their sole control (personalization), guide them to list all contributing factors "
-            "(external circumstances, other people's choices, timing, fatigue) and assign realistic percentages instead of taking 100% of the blame."
+        distinct_from=(
+            "Distinct from Beck et al. (1979), which centers on loss and the depressive Cognitive Triad rather than imminent threat appraisal."
         ),
-    },
-    {
-        "doc_id": "burns-should-flexibility",
-        "source": "Burns, D. (1980) · Feeling Good CBT Protocol — Modifying 'Should' Statements",
-        "technique": "Preference Reframing (Replacing Rigid Rules)",
-        "distortions": ["SHOULD_STATEMENTS"],
-        "text": (
-            "Rigid internal rules ('I must never feel anxious', 'I should always perform at 100%') generate unnecessary shame and paralysis. "
-            "Invite the person to replace 'I must / I should' with a flexible preference ('I would prefer to feel calm, though feeling nervous before a presentation is human and workable')."
+        common_misconceptions=(
+            "Citing Beck (1979) as the sole source for anxiety threat-appraisal mechanisms instead of Beck & Emery (1985)."
         ),
-    },
-    {
-        "doc_id": "beck-behavioral-experiment",
-        "source": "Beck CBT Protocol · Testing Predictions with a Mini Behavioral Experiment",
-        "technique": "Behavioral Experiment Design",
-        "distortions": ["FORTUNE_TELLING", "CATASTROPHIZING"],
-        "text": (
-            "Instead of arguing with a scary prediction purely in the abstract, turn it into a small testable hypothesis: "
-            "ask what tiny low-stakes step the user can try today to gather real-world data on whether their feared outcome actually happens."
+        distortions=["CATASTROPHIZING", "FORTUNE_TELLING", "PANIC"],
+    ),
+    _make_card(
+        card_id="beck-socratic-restructuring",
+        theory_name="Cognitive Restructuring & Socratic Questioning (Verbal Evidence Evaluation)",
+        primary_authors_year="Beck, Rush, Shaw & Emery (1979) / Clark & Beck (unverified exact manual year)",
+        target_disorders=["Depression", "Anxiety", "Maladaptive Automatic Thoughts"],
+        first_line_protocol="Socratic Questioning & Thought Record (Bilişsel Yeniden Yapılandırma)",
+        keywords_tr=["bilişsel yeniden yapılandırma", "sokratik sorgulama", "kanıt inceleme", "soğuk biliş", "düşünce kaydı"],
+        keywords_en=["cognitive restructuring", "socratic questioning", "verbal evidence testing", "cold cognition", "thought record"],
+        core_mechanisms=(
+            "Uses collaborative verbal-logical inquiry (examining evidence for/against, alternative explanations, decatastrophizing) to shift declarative appraisals; "
+            "primarily updates 'cold' (intellectual/propositional) cognition rather than directly generating sensory prediction errors."
         ),
-    },
-    {
-        "doc_id": "who-grounding-stress",
-        "source": "WHO (2020) · Doing What Matters in Times of Stress — Grounding & Unhooking",
-        "technique": "Sensory Grounding (5-4-3-2-1) & Slow Breathing",
-        "distortions": ["HIGH_DISTRESS_REGULATION"],
-        "text": (
-            "When distress is acute (7/10 or higher), pause analytical questioning briefly and help the body settle first. "
-            "WHO's Grounding technique invites the person to slow down breathing (inhale gently for 4 seconds, exhale slowly for 6 seconds), "
-            "press both feet firmly onto the floor, and notice five things they can see and three sounds they can hear right now."
+        distinct_from=(
+            "Distinct from Behavioral Experiments (Bennett-Levy et al., 2004), which collect experiential real-world data to update 'hot' emotional schemas and resolve "
+            "the 'I know it logically, yet I still feel terrified' dissociation."
         ),
-    },
-    {
-        "doc_id": "who-unhooking-thoughts",
-        "source": "WHO (2020) · Doing What Matters in Times of Stress — Unhooking from Difficult Thoughts",
-        "technique": "Cognitive Defusion ('I Notice I'm Having the Thought...')",
-        "distortions": ["LABELING", "EMOTIONAL_REASONING"],
-        "text": (
-            "WHO's Unhooking method helps create gentle distance from painful self-labels: instead of fusing with 'I am a failure', "
-            "notice and name the mental event: 'I notice my mind is telling me the story that I am a failure right now.'"
+        common_misconceptions=(
+            "Treating cognitive restructuring as debating/arguing the client out of feelings, or using content-focused logical disputation on OCD obsessional doubts where it becomes mental compulsion."
         ),
-    },
-    {
-        "doc_id": "who-pm-plus-ba",
-        "source": "WHO (2016) · Problem Management Plus (PM+) — Behavioral Activation ('Get Going, Keep Doing')",
-        "technique": "Micro-Step Behavioral Activation",
-        "distortions": ["LOW_MOTIVATION", "BEHAVIORAL_ACTIVATION"],
-        "text": (
-            "When low mood or overwhelm causes avoidance and paralysis, WHO PM+ recommends breaking the cycle of inactivity with one small, achievable 10-minute step today. "
-            "Focus only on controllable parts of the problem rather than trying to fix the entire month at once, and reconnect with one supportive person."
+        distortions=["CATASTROPHIZING", "MIND_READING", "FORTUNE_TELLING", "ALL_OR_NOTHING"],
+    ),
+    _make_card(
+        card_id="bennett-levy-2004-behavioral-experiments",
+        theory_name="Behavioral Experiments & Hot vs. Cold Cognition Updating",
+        primary_authors_year="Bennett-Levy et al. (2004)",
+        target_disorders=["Anxiety Disorders", "Depression", "Social Anxiety", "Panic Disorder"],
+        first_line_protocol="Hypothesis-Testing Behavioral Experiment (Davranışsal Deney)",
+        keywords_tr=["davranışsal deney", "sıcak biliş", "soğuk biliş", "tahmin testi", "inanç güncelleme", "güvenlik davranışı"],
+        keywords_en=["behavioral experiment", "behavioural experiment", "hot cognition", "cold cognition", "prediction error", "hypothesis testing"],
+        core_mechanisms=(
+            "Operationalizes a catastrophic cognition as an explicit, falsifiable prediction with a pre-test belief rating (0-100%), removes safety behaviors, "
+            "collects direct experiential evidence, and re-rates belief (0-100%) to update 'hot' (emotional/implicational) schemas alongside 'cold' intellectual beliefs."
         ),
-    },
-    {
-        "doc_id": "who-pm-plus-problemsolving",
-        "source": "WHO (2016) · Problem Management Plus (PM+) — Strategy 2: Managing Problems",
-        "technique": "Structured Problem Solving (Controllable vs. Uncontrollable)",
-        "distortions": ["PANIC", "OVERGENERALIZATION"],
-        "text": (
-            "WHO PM+ Strategy 2 distinguishes practical solvable problems from unchangeable worries. Choose one concrete problem, brainstorm 3 realistic small actions without judging them, "
-            "pick the easiest doable action for the next 24 hours, and review what happened."
+        distinct_from=(
+            "Distinct from plain Exposure/Habituation (testing an explicit cognitive prediction rather than waiting passively for anxiety to drop) "
+            "and from verbal Cognitive Restructuring (experiential data collection vs verbal-logical debate)."
         ),
-    },
-    {
-        "doc_id": "who-pm-plus-breathing",
-        "source": "WHO (2016) · Problem Management Plus (PM+) — Strategy 1: Slow Breathing",
-        "technique": "Diaphragmatic Slow Breathing Protocol",
-        "distortions": ["HIGH_DISTRESS_REGULATION", "PANIC"],
-        "text": (
-            "In WHO PM+ Strategy 1, physical tension and panic are eased by slowing the respiratory cycle: "
-            "place one hand on the abdomen, breathe in gently through the nose for 4 seconds, pause briefly, and exhale slowly for 6 seconds "
-            "for 6–8 cycles before attempting cognitive problem-solving."
+        common_misconceptions=(
+            "Describing a generic exposure task ('just go to a social event') as a behavioral experiment without specifying a testable prediction, safety-behavior removal, and belief re-rating."
         ),
-    },
-    {
-        "doc_id": "who-interpersonal-safety-boundaries",
-        "source": "WHO PM+ Problem Solving & Clinical CBT Boundary Protocol — External Mistreatment / Bullying",
-        "technique": "Reality Validation, Boundary Setting & Safe Support Mobilization",
-        "distortions": ["EXTERNAL_MISTREATMENT"],
-        "text": (
-            "Objective peer bullying, verbal abuse, threats, or social exclusion are real external stressors—NOT cognitive distortions. "
-            "Do not ask the victim to challenge whether the mistreatment is real. First validate that mistreatment is unacceptable and not their fault; "
-            "then focus on practical safety boundaries, documenting incidents, distancing from unsafe dynamics, and reaching out to trusted allies, family, or campus counseling."
+        distortions=["FORTUNE_TELLING", "CATASTROPHIZING", "EMOTIONAL_REASONING"],
+    ),
+    _make_card(
+        card_id="craske-2014-inhibitory-learning",
+        theory_name="Inhibitory Learning Model of Exposure Therapy",
+        primary_authors_year="Craske, Treanor, Conway, Zbozinek & Vervliet (2014)",
+        target_disorders=["Panic Disorder", "Phobias", "Social Anxiety", "OCD", "PTSD"],
+        first_line_protocol="Expectancy-Violation Exposure Without Safety Signals",
+        keywords_tr=["inhibitör öğrenme", "beklenti ihlali", "güvenlik davranışları", "panik", "maruz bırakma", "habituasyon"],
+        keywords_en=["inhibitory learning", "expectancy violation", "safety behaviors", "panic", "exposure therapy", "CS-noUS"],
+        core_mechanisms=(
+            "Exposure does not erase the original CS-US threat association; instead, it consolidates a competing CS-noUS inhibitory memory trace. "
+            "The critical driver of durable learning is maximizing Expectancy Violation (mismatch between predicted catastrophe and actual non-occurrence), NOT within-session fear reduction (habituation). "
+            "Safety behaviors (carrying water, keeping a phone ready, checking exits) impair inhibitory learning because non-catastrophe is misattributed to the safety prop ('I survived only because I had my water'), blocking CS-noUS consolidation."
         ),
-    },
-    {
-        "doc_id": "judith-beck-downward-arrow",
-        "source": "Beck, J. S. (2020) · Cognitive Behavior Therapy: Basics and Beyond — Core Beliefs",
-        "technique": "Downward Arrow & Core Belief Formulation (Helplessness / Unlovability / Worthlessness)",
-        "distortions": ["LABELING", "OVERGENERALIZATION", "PERSONALIZATION"],
-        "text": (
-            "Beneath surface automatic thoughts often sit rigid core beliefs around helplessness ('I am incompetent'), unlovability ('I will always be rejected'), or worthlessness. "
-            "Use the Downward Arrow gently ('If that thought were true, what would it say about you?') to uncover the underlying theme without shaming the client."
+        distinct_from=(
+            "Distinct from Foa & Kozak (1986) Emotional Processing / Habituation emphasis (where within-session SUD reduction was viewed as a primary indicator of learning)."
         ),
-    },
-    {
-        "doc_id": "beck-cognitive-triad",
-        "source": "Beck, A. T. (1979) · Cognitive Triad of Depression",
-        "technique": "Triad Mapping (Self, World/Others, Future)",
-        "distortions": ["FORTUNE_TELLING", "ALL_OR_NOTHING", "MENTAL_FILTER"],
-        "text": (
-            "Depressive schemas distort three domains simultaneously: negative view of the self ('I am defective'), the world/others ('people are unfair or rejecting'), "
-            "and the future ('nothing will ever improve'). Gently separate which of the three domains is most active right now and test it against one grounded observation."
+        common_misconceptions=(
+            "Claiming Craske (2014) proves exposure works because anxiety drops during the session (habituation), or misattributing Craske (2014) to generic behavioral activation."
         ),
-    },
-    {
-        "doc_id": "mi-oars-ambivalence",
-        "source": "Miller & Rollnick · Motivational Interviewing (OARS Clinical Alliance)",
-        "technique": "Reflective Listening & Exploring Ambivalence Without Lecturing",
-        "distortions": ["LOW_MOTIVATION"],
-        "text": (
-            "When a person feels stuck, conflicted, or pressured by family/expectations, avoid giving unsolicited advice checklists. "
-            "Use complex reflections to name the unspoken emotion or two-sided ambivalence ('Part of you wants approval, yet another part feels exhausted'), "
-            "supporting autonomy and collaborative pacing."
+        distortions=["PANIC", "CATASTROPHIZING", "FORTUNE_TELLING"],
+    ),
+    _make_card(
+        card_id="salkovskis-1991-safety-behaviors",
+        theory_name="Safety-Seeking Behaviors & Threat Misattribution",
+        primary_authors_year="Salkovskis (1991)",
+        target_disorders=["Panic Disorder", "Social Anxiety", "OCD", "Health Anxiety"],
+        first_line_protocol="Safety Behavior Elimination During Exposure / Behavioral Experiments",
+        keywords_tr=["güvenlik davranışları", "güvenlik sinyalleri", "tehdit inancı", "kaçınma", "salkovskis"],
+        keywords_en=["safety behaviors", "safety signals", "threat disconfirmation", "misattribution of safety"],
+        core_mechanisms=(
+            "Subtle in-situation safety behaviors (holding onto walls, carrying water/medication, rehearsing sentences) prevent disconfirmation of catastrophic beliefs "
+            "because the patient attributes survival to the safety behavior rather than learning the feared outcome would not happen anyway."
         ),
-    },
-    {
-        "doc_id": "attachment-relational-patterns",
-        "source": "Bowlby & Ainsworth · Attachment Theory & Relational Triggers",
-        "technique": "Relational Pattern & Emotional Need Attunement",
-        "distortions": ["MIND_READING", "PERSONALIZATION"],
-        "text": (
-            "In romantic, friendship, or family conflicts, intense fear of abandonment or feeling unheard often activates early attachment strategies (protesting, withdrawing, or self-silencing). "
-            "Help the client identify the core relational need underneath the argument—such as wanting reassurance, respect, or emotional safety—rather than debating surface details."
+        distinct_from=(
+            "Distinct from overt avoidance (never entering the situation); safety behaviors occur inside the feared situation and covertly block cognitive updating."
         ),
-    },
-    {
-        "doc_id": "act-cognitive-defusion",
-        "source": "Hayes et al. · Acceptance & Commitment Therapy (ACT) — Cognitive Defusion",
-        "technique": "Defusion & Values-Anchored Next Step",
-        "distortions": ["CATASTROPHIZING", "EMOTIONAL_REASONING"],
-        "text": (
-            "When arguing with a sticky thought fails, help the person step back from literal belief ('I notice I am having the thought that...') "
-            "and reconnect with personal values: what kind of person or student do they want to be in this moment even while anxiety is present?"
+        common_misconceptions=(
+            "Encouraging 'coping props' during exposure to reduce acute distress, which inadvertently preserves long-term threat beliefs."
         ),
-    },
-    {
-        "doc_id": "neff-self-compassion",
-        "source": "Neff, K. (2003) · Self-Compassion vs. Harsh Self-Criticism",
-        "technique": "Common Humanity & Compassionate Reframing",
-        "distortions": ["SHOULD_STATEMENTS", "LABELING"],
-        "text": (
-            "Perfectionistic 'should' rules amplify shame and freeze action. Invite the client to notice that struggle and imperfection are part of shared human experience, "
-            "and ask how they would speak to a close friend carrying this exact exhaustion."
+        distortions=["PANIC", "CATASTROPHIZING"],
+    ),
+    _make_card(
+        card_id="clark-1986-panic-cognitive-model",
+        theory_name="Cognitive Model of Panic Disorder (Catastrophic Misinterpretation)",
+        primary_authors_year="Clark (1986)",
+        target_disorders=["Panic Disorder", "Agoraphobia"],
+        first_line_protocol="Interoceptive Exposure + Cognitive Restructuring of Bodily Sensations",
+        keywords_tr=["panik bozukluk", "felaketleştirici yanlış yorumlama", "bedensel duyumlar", "interoseptif"],
+        keywords_en=["panic disorder", "catastrophic misinterpretation", "bodily sensations", "interoceptive"],
+        core_mechanisms=(
+            "Panic attacks arise from a positive feedback loop in which benign autonomic sensations (palpitations, dizziness, breathlessness) are catastrophically misinterpreted "
+            "as signs of imminent catastrophe (heart attack, suffocation, losing control), escalating arousal and intensifying those same sensations."
         ),
-    },
-    {
-        "doc_id": "cbti-sleep-stress-anchoring",
-        "source": "CBT-I & WHO Stress Management · Sleep & Physiological Anchoring",
-        "technique": "Stimulus Control & Evening De-escalation",
-        "distortions": ["HIGH_DISTRESS_REGULATION", "PANIC"],
-        "text": (
-            "Acute stress and rumination often peak late at night. Recommend separating the bed from anxious problem-solving (20-minute rule), "
-            "anchoring wake-up time, and writing a brief 'worry parking' note before sleep instead of forcing immediate solutions."
+        distinct_from=(
+            "Distinct from generalized anxiety (worry over future life events) and from pure physiological conditioning models lacking cognitive appraisal."
         ),
-    },
-    {
-        "doc_id": "apa-ethics-ai-therapy-limits",
-        "source": "APA Ethical Principles & Digital Mental Health Safety Guidelines",
-        "technique": "Clinical Transparency, Non-Diagnosis & Pseudo-Empathy Boundaries",
-        "distortions": ["CLINICAL_EVIDENCE"],
-        "text": (
-            "AI conversational agents are adjunctive educational/self-reflection tools—not licensed therapists. Key clinical risks include sycophancy (agreeing with harmful avoidance), "
-            "pseudo-empathy, hallucinated clinical claims, and missed suicidality. Safe systems enforce deterministic crisis escalation, abstention under uncertainty, and post-LLM output filtering."
+        common_misconceptions=(
+            "Treating panic symptoms purely with relaxation/breathing as a safety prop instead of testing the catastrophic misinterpretation."
         ),
-    },
-    {
-        "doc_id": "rct-meta-synthesis-woebot-wysa-li",
-        "source": "Clinical Evidence Synthesis · Fitzpatrick 2017, Inkster 2018 & Li et al. 2023",
-        "technique": "Evidence-Based Effect Sizes, Dropout & Alliance Caveats",
-        "distortions": ["CLINICAL_EVIDENCE"],
-        "text": (
-            "Fitzpatrick et al. (2017) found Woebot reduced PHQ-9 depressive symptoms over 2 weeks vs. an information-only control (d=0.44) in young adults. "
-            "Inkster et al. (2018) observed higher mood gains among frequent Wysa users in a real-world observational sample (non-RCT). "
-            "Li et al. (2023) meta-analysis reported small-to-moderate reductions in depression/anxiety across AI chatbots, while highlighting high dropout rates and the need for human oversight."
+        distortions=["PANIC", "CATASTROPHIZING"],
+    ),
+    _make_card(
+        card_id="salkovskis-rachman-wegner-ocd-intrusive",
+        theory_name="Cognitive-Behavioral & Metacognitive Mechanisms of OCD Intrusive Thoughts",
+        primary_authors_year="Salkovskis (1985), Rachman (1993), Wegner (1987) / Foa & Kozak (1986) ERP",
+        target_disorders=["Obsessive-Compulsive Disorder (OKB / OCD)"],
+        first_line_protocol="Exposure and Response Prevention (ERP / Maruz Bırakma ve Tepki Önleme)",
+        keywords_tr=[
+            "okb", "obsesif kompulsif", "intruzif düşünce", "içerik odaklı", "geri tepme",
+            "zihinsel kompulsiyon", "nötralizasyon", "güvence arayışı", "düşünce eylem kaynaşması",
+            "abartılmış sorumluluk", "düşünce bastırma", "ironik süreç", "erp"
+        ],
+        keywords_en=[
+            "ocd", "intrusive thoughts", "content-focused restructuring", "backfire", "mental compulsion",
+            "neutralizing", "reassurance seeking", "thought-action fusion", "inflated responsibility",
+            "thought suppression", "ironic process", "erp", "exposure and response prevention"
+        ],
+        core_mechanisms=(
+            "Unwanted intrusive thoughts occur in nearly everyone, but in OCD they are misappraised via Inflated Responsibility (Salkovskis) and Thought-Action Fusion / TAF (Rachman: thinking an act is morally equivalent to or increases the likelihood of doing it). "
+            "Applying classic content-focused restructuring ('proving with logic that the thought is false') backfires because: (1) logical debate/evidence-checking itself becomes a covert mental compulsion / neutralizing ritual or reassurance-seeking that negatively reinforces obsessional doubt; "
+            "(2) trying to suppress or disprove the thought triggers Wegner's ironic monitoring process, increasing intrusion frequency; and (3) obsessions resist certainty, so demanding logical proof fuels intolerance of uncertainty. "
+            "First-line ERP targets appraisals about having thoughts and tolerating uncertainty without neutralizing."
         ),
-    },
-    {
-        "doc_id": "rogers-person-centered-core",
-        "source": "Rogers, C. (1957) · Person-Centered Therapy — Necessary & Sufficient Conditions",
-        "technique": "Empathic Attunement, Congruence & Unconditional Positive Regard",
-        "distortions": ["CLINICAL_EVIDENCE"],
-        "text": (
-            "Carl Rogers proposed that therapeutic change depends on accurate empathic understanding, therapist congruence (genuineness), and unconditional positive regard. "
-            "AI systems must avoid hollow flattery while still communicating warm non-judgmental presence before attempting cognitive restructuring."
+        distinct_from=(
+            "Distinct from depressive rumination / Beck (1979) Cognitive Triad ('I am a failure'): OCD intrusions are ego-dystonic and maintained by neutralizing, reassurance, and TAF—NOT depressive self-world-future schemas."
         ),
-    },
-    {
-        "doc_id": "ellis-rebt-abc-model",
-        "source": "Ellis, A. · Rational Emotive Behavior Therapy (REBT) — ABCDE Model",
-        "technique": "Separating Activating Event (A), Rigid Belief (B), and Consequence (C)",
-        "distortions": ["SHOULD_STATEMENTS", "ALL_OR_NOTHING", "CATASTROPHIZING"],
-        "text": (
-            "In REBT, distress (C) stems less directly from external activating events (A) than from rigid 'must/should' beliefs and awfulizing demands (B). "
-            "Disputing (D) helps replace absolute demands with flexible preferences while respecting the real difficulty of the situation."
+        common_misconceptions=(
+            "Using Beck (1979) depression schemas or content-focused 'evidence for/against' thought records on ego-dystonic OCD intrusions instead of ERP and process/metacognitive reframing."
         ),
-    },
-    {
-        "doc_id": "seligman-learned-helplessness",
-        "source": "Seligman & Abramson · Learned Helplessness & Attributional Style",
-        "technique": "Reframing Internal-Stable-Global Attributions of Failure",
-        "distortions": ["OVERGENERALIZATION", "PERSONALIZATION", "LABELING"],
-        "text": (
-            "Depressive helplessness grows when setbacks are explained as Internal ('it is purely my flaw'), Stable ('it will never change'), and Global ('it ruins everything'). "
-            "CBT helps shift explanations toward Specific, Modifiable factors without denying disappointment."
+        distortions=["CATASTROPHIZING", "EMOTIONAL_REASONING"],
+    ),
+    _make_card(
+        card_id="foa-kozak-1986-emotional-processing-pe",
+        theory_name="Emotional Processing Theory (Prolonged Exposure / ERP)",
+        primary_authors_year="Foa & Kozak (1986)",
+        target_disorders=["PTSD", "OCD", "Phobias"],
+        first_line_protocol="Prolonged Exposure (PE) / Exposure and Response Prevention (ERP)",
+        keywords_tr=["duygusal işleme kuramı", "uzun süreli maruz bırakma", "korku yapısı", "foa kozak", "pe"],
+        keywords_en=["emotional processing theory", "prolonged exposure", "fear structure", "habituation", "erp"],
+        core_mechanisms=(
+            "Pathological fear structures link harmless stimuli, responses, and excessive threat meaning. Effective exposure requires activating the fear structure "
+            "and incorporating incompatible corrective information so threat associations weaken."
         ),
-    },
-    {
-        "doc_id": "young-schema-therapy",
-        "source": "Young, J. · Schema Therapy — Early Maladaptive Schemas & Modes",
-        "technique": "Recognizing Abandonment, Defectiveness & Unrelenting Standards Modes",
-        "distortions": ["LABELING", "SHOULD_STATEMENTS", "PERSONALIZATION"],
-        "text": (
-            "Deeply entrenched emotional reactions—such as sudden shame, perfectionistic overcompensation, or fear of rejection—often reflect Early Maladaptive Schemas activated by present triggers. "
-            "Help the client recognize the protective coping mode ('Punitive Critic' or 'Avoidant Protector') with curiosity rather than self-blame."
+        distinct_from=(
+            "Strictly separate from Francine Shapiro's EMDR / Adaptive Information Processing (AIP) model, and distinct from Craske (2014) Inhibitory Learning's shift away from habituation as an index of learning."
         ),
-    },
-    {
-        "doc_id": "dbt-tipp-emotion-regulation",
-        "source": "Linehan, M. · Dialectical Behavior Therapy (DBT) — TIPP & Opposite Action",
-        "technique": "Distress Tolerance, Radical Acceptance & Opposite Action",
-        "distortions": ["HIGH_DISTRESS_REGULATION", "PANIC", "EMOTIONAL_REASONING"],
-        "text": (
-            "When emotional arousal is overwhelming (7+/10), cognitive debate rarely lands until physiology settles. DBT recommends paced breathing (TIPP), "
-            "non-judgmental naming of the emotion ('wave surfing'), and Opposite Action when avoidance or urges contradict long-term values."
+        common_misconceptions=(
+            "Conflating Edna Foa's Prolonged Exposure (PE) with Francine Shapiro's EMDR."
         ),
-    },
-    {
-        "doc_id": "clark-wells-social-anxiety",
-        "source": "Clark & Wells (1995) & Wells et al. (1998) · Cognitive Model of Social Anxiety (SKB)",
-        "technique": "Self-Focused Attention, Observer Perspective, Safety Behaviors, Post-Event Processing & Video Feedback",
-        "distortions": ["MIND_READING", "FORTUNE_TELLING", "CATASTROPHIZING"],
-        "text": (
-            "In Clark & Wells (1995), self-focused attention redirects processing inward so internal somatic cues (blushing, trembling) are treated as proof of how one looks to others ('processing of the self as a social object'), blocking external disconfirming feedback. "
-            "Wells et al. (1998) showed socially anxious individuals predominantly view anxious social images from an external observer perspective, which—combined with stored negative memories—reinforces distorted self-images. "
-            "Safety behaviors consume attention and can elicit colder partner responses, while post-event processing replays the distorted image after the interaction and erases positive evidence. "
-            "Targeted SKB interventions include external attention shifting and video feedback to confront the distorted mental image with objective camera footage."
+        distortions=["CATASTROPHIZING", "PANIC"],
+    ),
+    _make_card(
+        card_id="shapiro-emdr-aip",
+        theory_name="EMDR & Adaptive Information Processing (AIP) Model",
+        primary_authors_year="Shapiro, F. (1989; AIP model — exact textbook edition year unverified)",
+        target_disorders=["PTSD", "Trauma Memories"],
+        first_line_protocol="Eye Movement Desensitization and Reprocessing (EMDR)",
+        keywords_tr=["emdr", "adaptif bilgi işleme", "travma", "shapiro"],
+        keywords_en=["emdr", "adaptive information processing", "bilateral stimulation", "trauma"],
+        core_mechanisms=(
+            "Traumatic memories stored in state-specific, unprocessed neural networks drive present distress; dual-attention bilateral stimulation during recall "
+            "facilitates associative integration with adaptive memory networks."
         ),
-    },
-    {
-        "doc_id": "frankl-meaning-coping",
-        "source": "Frankl, V. · Logotherapy & Meaning-Centered Coping",
-        "technique": "Existential Emptiness & Purpose-Driven Agency",
-        "distortions": ["LOW_MOTIVATION"],
-        "text": (
-            "When a person reports existential emptiness, feeling stuck, or comparing their timeline to peers, questioning cognitive errors alone can feel cold. "
-            "Explore personal values, small sources of meaning, and what remains worth caring about even amid uncertainty."
+        distinct_from=(
+            "Strictly separate from Edna Foa's Prolonged Exposure (PE) and from Resick & Schnicke's Cognitive Processing Therapy (CPT / BİT)."
         ),
-    },
-    {
-        "doc_id": "psychodynamic-defense-mechanisms-cbt",
-        "source": "Comparative Psychotherapy · Psychodynamic Defenses vs. Beck CBT",
-        "technique": "Conceptual Comparison (Insight / Transference vs. Structured Empiricism)",
-        "distortions": ["CLINICAL_EVIDENCE"],
-        "text": (
-            "Psychodynamic therapy explores unconscious conflict, defense mechanisms (projection, rationalization, intellectualization), and transference, "
-            "whereas Beck CBT focuses collaboratively on observable automatic thoughts, core beliefs, and behavioral experiments with strong RCT evidence for rapid symptom relief."
+        common_misconceptions=(
+            "Merging EMDR into Prolonged Exposure or attributing EMDR to Edna Foa."
         ),
-    },
-    {
-        "doc_id": "craske-inhibitory-learning-exposure",
-        "source": "Craske, Treanor, Conway, Zbozinek & Vervliet (2014) · Maximizing Exposure Therapy: Inhibitory Learning Model",
-        "technique": "Expectancy Violation, Safety Signal Removal & Non-Threat CS-NoUS Consolidation",
-        "distortions": ["CATASTROPHIZING", "PANIC"],
-        "text": (
-            "Unlike Foa & Kozak's classical Emotional Processing Model (which focuses on within-session fear reduction/habituation), Craske's Inhibitory Learning Model holds that original threat associations (CS-US) are not erased—new non-threat inhibitory memory traces (CS-noUS) compete with them. "
-            "Safety behaviors (carrying water, checking exit, keeping a phone ready) prevent maximum expectancy violation because survival is misattributed to the safety prop ('I survived only because I had my water bottle'), impairing long-term inhibitory consolidation and increasing fear renewal."
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="clark-wells-1995-social-anxiety",
+        theory_name="Cognitive Model of Social Anxiety Disorder (SKB)",
+        primary_authors_year="Clark & Wells (1995) & Wells et al. (1998)",
+        target_disorders=["Social Anxiety Disorder (SKB / SAD)"],
+        first_line_protocol="Attention Shifting, Safety-Behavior Dropping & Video Feedback",
+        keywords_tr=[
+            "sosyal kaygı", "skb", "kendine odaklı dikkat", "gözlemci perspektifi",
+            "benlik imgesi", "sosyal nesne", "güvenlik davranışları", "olay sonrası işlemleme",
+            "video geri bildirim"
+        ],
+        keywords_en=[
+            "social anxiety", "sad", "self-focused attention", "observer perspective",
+            "processing self as social object", "safety behaviors", "post-event processing",
+            "video feedback", "attention shifting"
+        ],
+        core_mechanisms=(
+            "Upon entering a feared social situation, attention shifts inward (self-focused attention), reducing processing of external social cues. "
+            "Internal interoceptive cues (blushing, sweating, trembling) are used as misleading evidence for how one appears to others ('processing of the self as a social object'). "
+            "Wells et al. (1998) demonstrated that socially anxious individuals predominantly view anxious social images from an external observer perspective, which integrates stored negative memories and somatic cues into a distorted self-image. "
+            "Safety behaviors consume attentional capacity and can elicit cooler partner reactions, while post-event processing (ruminative replay) reinforces negative impressions and erases disconfirming evidence. "
+            "SKB-specific CBT uses external attention shifting and video feedback to confront the distorted mental image against objective footage."
         ),
-    },
-    {
-        "doc_id": "salkovskis-safety-behaviors-experiments",
-        "source": "Salkovskis (1991) & Bennett-Levy · Safety-Seeking Behaviors & Behavioral Experiments",
-        "technique": "Dropping Safety Props to Test Catastrophic Predictions Directly",
-        "distortions": ["CATASTROPHIZING", "FORTUNE_TELLING", "PANIC"],
-        "text": (
-            "Safety behaviors preserve threat beliefs by blocking disconfirmation: a patient predicts fainting/loss of control unless they sit near an exit or sip water, and credits the behavior rather than discovering the feared catastrophe never occurs. "
-            "A well-designed behavioral experiment pre-specifies the feared prediction (0-100%), eliminates the safety prop across varied contexts, and compares anticipated vs. actual outcome to consolidate expectancy violation."
+        distinct_from=(
+            "Distinct from general CBT thought records alone, which fail to correct somatic-cue inference and observer-perspective mental imagery without attention shifting and video feedback."
         ),
-    },
-    {
-        "doc_id": "bennett-levy-2004-behavioral-experiments",
-        "source": "Bennett-Levy et al. (2004) · Oxford Guide to Behavioural Experiments in Cognitive Therapy",
-        "technique": "Cold Verbal Cognition vs. Hot Experiential Belief Updating",
-        "distortions": ["CATASTROPHIZING", "FORTUNE_TELLING", "EMOTIONAL_REASONING"],
-        "text": (
-            "Cognitive restructuring operates primarily through verbal-logical Socratic evidence testing, often shifting 'cold' intellectual endorsement ('I know logically I won't die') while leaving 'hot' emotional fear intact. "
-            "Behavioral experiments follow an explicit 4-step empirical protocol: (1) Operationalize a falsifiable catastrophic prediction with 0-100% belief rating, (2) Design a test that drops safety behaviors, (3) Record objective observed outcome, and (4) Re-rate belief (0-100%) to update hot experiential schemas."
+        common_misconceptions=(
+            "Claiming Wells et al. (1998) proved observer perspective creates negative images out of nothing, rather than showing anxious social imagery defaults to an observer perspective informed by internal cues and past memories."
         ),
-    },
-    {
-        "doc_id": "beck-emery-1985-anxiety",
-        "source": "Beck & Emery (1985) · Anxiety Disorders and Phobias: A Cognitive Perspective",
-        "technique": "Threat Overestimation vs. Coping Underestimation (vs. Beck 1979 Depression)",
-        "distortions": ["CATASTROPHIZING", "PANIC"],
-        "text": (
-            "Whereas Beck et al. (1979) formulated depression around loss and the Cognitive Triad (negative schemas of self, world, and future), "
-            "Beck & Emery (1985) formulated anxiety around perceived physical/social danger and systematic underestimation of coping resources. "
-            "Note the strict distinction: the general Cognitive Model links Thought-Emotion-Behavior; Beck's Cognitive Triad specifically denotes negative self-world-future schemas."
+        distortions=["MIND_READING", "FORTUNE_TELLING", "CATASTROPHIZING"],
+    ),
+    _make_card(
+        card_id="resick-schnicke-1992-cpt-ptsd",
+        theory_name="Cognitive Processing Therapy (CPT / BİT): Assimilation, Over-Accommodation & Emotions",
+        primary_authors_year="Resick & Schnicke (1992, 1993)",
+        target_disorders=["Posttraumatic Stress Disorder (TSSB / PTSD)"],
+        first_line_protocol="Cognitive Processing Therapy (CPT / Bilişsel İşleme Terapisi — BİT)",
+        keywords_tr=[
+            "tssb", "bit", "bilişsel işleme terapisi", "özümseme", "aşırı uyumsama",
+            "dengeli uyumsama", "üretilmiş duygular", "doğal duygular", "saplanılan noktalar",
+            "resick", "travma"
+        ],
+        keywords_en=[
+            "ptsd", "cpt", "cognitive processing therapy", "assimilation", "over-accommodation",
+            "accommodation", "manufactured emotions", "natural emotions", "stuck points", "resick schnicke"
+        ],
+        core_mechanisms=(
+            "Adapting Piaget's schema concepts, Resick & Schnicke (1992, 1993) distinguish three ways trauma alters beliefs ('stuck points'): "
+            "(1) Assimilation: altering the meaning of the trauma to fit prior just-world/control beliefs ('It was my fault; if I had acted differently I could have prevented it'), preserving an illusion of control rather than minimizing the event; "
+            "(2) Over-Accommodation: altering schemas excessively into extreme, overgeneralized rules across safety, trust, power/control, esteem, and intimacy ('Nowhere is safe; nobody can ever be trusted'); "
+            "(3) Balanced Accommodation: modifying beliefs realistically to integrate the trauma ('Bad things can happen even when I cannot control them, though not every person or place is dangerous'). "
+            "CPT targets Assimilation beliefs FIRST because assimilated self-blame generates 'manufactured' (secondary) emotions—such as unwarranted guilt and shame—that block access to 'natural' (primary) trauma emotions (grief/sadness, peri-traumatic fear, justified anger) which need to be felt so they can naturally extinguish, clearing the path to work on over-accommodation."
         ),
-    },
-    {
-        "doc_id": "ocd-intrusive-thoughts-erp-metacognitive",
-        "source": "Salkovskis (1985/1999), Rachman (1997), Wegner (1987) & Foa (ERP) · OCD Intrusive Thoughts",
-        "technique": "Why Content Restructuring Backfires -> Mental Compulsion, TAF, Ironic Suppression & ERP",
-        "distortions": ["CLINICAL_EVIDENCE"],
-        "text": (
-            "In OCD, debating the content of ego-dystonic intrusive thoughts via logical evidence/reassurance often backfires because: "
-            "(1) arguing with or disproving the thought itself functions as a covert mental compulsion / neutralization ritual that negatively reinforces obsession frequency; "
-            "(2) Wegner's ironic process theory shows deliberate thought suppression/refutation increases rebound; "
-            "(3) Rachman's Thought-Action Fusion (TAF) and Salkovskis's inflated responsibility turn logical reassurance into an endless demand for 100% certainty. "
-            "First-line OCD treatment therefore prioritizes Exposure and Response Prevention (ERP) and Wells's metacognitive/detached mindfulness—targeting beliefs about thoughts and intolerance of uncertainty rather than debating thought content."
+        distinct_from=(
+            "Strictly distinct from Ronnie Janoff-Bulman (1992) Shattered Assumptions Theory (benevolence, meaningfulness, self-worth), which addresses shattered worldviews broadly rather than CPT's Assimilation vs. Over-Accommodation vs. Accommodation triad and Manufactured vs. Natural emotion processing."
         ),
-    },
-    {
-        "doc_id": "resick-schnicke-cpt-ptsd",
-        "source": "Resick & Schnicke (1992, 1993) · Cognitive Processing Therapy (CPT / BİT) for PTSD",
-        "technique": "Assimilation vs. Over-Accommodation vs. Accommodation; Manufactured vs. Natural Emotions",
-        "distortions": ["PERSONALIZATION", "OVERGENERALIZATION", "ALL_OR_NOTHING"],
-        "text": (
-            "Resick & Schnicke (1992, 1993) (adapting Piaget to PTSD, distinct from Janoff-Bulman 1992 Shattered Assumptions) define three trauma-belief pathways (stuck points): "
-            "(1) Assimilation: altering the meaning of the trauma to fit prior just-world/control beliefs ('It was my fault, I should have prevented it'), preserving an illusion of control rather than facing helplessness; "
-            "(2) Over-accommodation: sweeping, rigid shifts across schemas ('Nowhere is safe, no one can be trusted') across 5 themes (Safety, Trust, Power/Control, Esteem, Intimacy); "
-            "(3) Balanced Accommodation: updating beliefs flexibly with specific reality ('Bad unpredictable things happen and I could not control that event, yet not every person or place is dangerous'). "
-            "CPT targets assimilation stuck points FIRST because self-blame generates secondary/manufactured emotions (guilt, shame) that block experiencing and extinguishing primary natural trauma emotions (grief, sadness, fear, justified anger)."
+        common_misconceptions=(
+            "Attributing CPT's Assimilation/Over-Accommodation/Accommodation framework to Janoff-Bulman (1992), or defining assimilation as 'minimizing the event' while omitting manufactured vs. natural emotions."
         ),
-    },
-    {
-        "doc_id": "clark-1986-panic-interoceptive",
-        "source": "Clark (1986) & Barlow · Cognitive Model of Panic Disorder & Interoceptive Conditioning",
-        "technique": "Catastrophic Misinterpretation of Benign Somatic Cues & Interoceptive Exposure",
-        "distortions": ["CATASTROPHIZING", "EMOTIONAL_REASONING"],
-        "text": (
-            "In Clark (1986), panic attacks escalate via catastrophic misinterpretation of normal bodily sensations (palpitations -> 'I am having a heart attack', dizziness -> 'I will faint/lose control'). "
-            "Hypervigilance and safety behaviors (checking pulse, sitting near exits) block disconfirmation. Treatment uses interoceptive exposure (spinning, straw breathing, hyperventilation) paired with dropping safety props to extinguish conditioned fear of internal cues."
+        distortions=["PERSONALIZATION", "OVERGENERALIZATION", "BLAME"],
+    ),
+    _make_card(
+        card_id="janoff-bulman-1992-shattered-assumptions",
+        theory_name="Shattered Assumptions Theory",
+        primary_authors_year="Janoff-Bulman (1992)",
+        target_disorders=["Trauma & Worldview Disruption"],
+        first_line_protocol="Trauma-Focused Cognitive Integration",
+        keywords_tr=["yıkılmış varsayımlar", "janoff-bulman", "dünya varsayımları"],
+        keywords_en=["shattered assumptions", "janoff-bulman", "benevolence", "meaningfulness", "self-worth"],
+        core_mechanisms=(
+            "Traumatic events shatter three fundamental implicit assumptions: that the world is benevolent, that the world is meaningful/controllable, and that the self is worthy."
         ),
-    },
-    {
-        "doc_id": "foa-kozak-emotional-processing-pe",
-        "source": "Foa & Kozak (1986) · Emotional Processing Theory & Prolonged Exposure (PE)",
-        "technique": "Fear Structure Activation & Corrective Safety Integration",
-        "distortions": ["CATASTROPHIZING"],
-        "text": (
-            "Foa & Kozak (1986) propose pathological fear structures link stimulus, response, and threat meaning; Prolonged Exposure (PE) activates the fear structure via imaginal and in-vivo exposure so corrective safety information can be integrated."
+        distinct_from=(
+            "Distinct from Resick & Schnicke (1992, 1993) Cognitive Processing Therapy (CPT / BİT), which specifically formulates Assimilation, Over-Accommodation, Balanced Accommodation, Stuck Points, and Manufactured vs. Natural emotions."
         ),
-    },
-    {
-        "doc_id": "shapiro-emdr-aip",
-        "source": "Shapiro, F. (2001) · Eye Movement Desensitization and Reprocessing (EMDR) & AIP Model",
-        "technique": "Adaptive Information Processing & Bilateral Dual-Attention Reconsolidation",
-        "distortions": ["CATASTROPHIZING"],
-        "text": (
-            "Shapiro's Adaptive Information Processing (AIP) model holds that traumatic memories can remain maladaptively stored; EMDR pairs brief trauma memory activation with bilateral stimulation (dual attention) to facilitate adaptive memory reconsolidation."
+        common_misconceptions=(
+            "Misattributing CPT's Assimilation / Over-Accommodation / Accommodation terms to Janoff-Bulman (1992) simply because both were published in 1992."
         ),
-    },
-    {
-        "doc_id": "linehan-dbt-biosocial-model",
-        "source": "Linehan (1993) · Dialectical Behavior Therapy (DBT) Biosocial Model",
-        "technique": "Emotional Vulnerability x Invalidating Environment -> Validation + Change Skills",
-        "distortions": ["EMOTIONAL_REASONING", "ALL_OR_NOTHING"],
-        "text": (
-            "Linehan's biosocial model posits pervasive emotion dysregulation arises from a transaction between biological emotional vulnerability (high sensitivity, intense reactivity, slow return to baseline) and a chronic invalidating environment. "
-            "DBT balances radical acceptance/validation with 4 skill modules: Core Mindfulness, Distress Tolerance (TIPP, STOP), Emotion Regulation (Opposite Action, ABC PLEASE), and Interpersonal Effectiveness (DEAR MAN)."
+        distortions=["CATASTROPHIZING", "OVERGENERALIZATION"],
+    ),
+    _make_card(
+        card_id="who-pm-plus-stress",
+        theory_name="WHO Problem Management Plus (PM+) & Stress Management",
+        primary_authors_year="World Health Organization (2016/2020; exact manual year unverified locally)",
+        target_disorders=["Acute Distress", "Subclinical Depression & Anxiety"],
+        first_line_protocol="Slow Breathing Grounding, Problem Management & Behavioral Activation",
+        keywords_tr=["stres yönetimi", "nefes", "topraklama", "problem çözme", "pm+", "dsö"],
+        keywords_en=["stress management", "grounding", "slow breathing", "problem management plus", "behavioral activation"],
+        core_mechanisms=(
+            "Reduces acute physiological arousal via paced breathing and sensory grounding before engaging collaborative problem-solving (separating solvable vs. unsolvable worries) and behavioral activation."
         ),
-    },
-    {
-        "doc_id": "hayes-act-hexaflex-model",
-        "source": "Hayes, Luoma, Bond, Masuda & Lillis (2006) · ACT Psychological Flexibility (Hexaflex)",
-        "technique": "Experiential Avoidance & Cognitive Fusion vs. 6 Core Hexaflex Processes",
-        "distortions": ["EMOTIONAL_REASONING", "CATASTROPHIZING"],
-        "text": (
-            "Acceptance & Commitment Therapy (ACT) targets psychological inflexibility driven by experiential avoidance and cognitive fusion (treating thoughts as literal truths). "
-            "Rather than disputing thought truth/content, ACT builds psychological flexibility via 6 processes: Acceptance, Cognitive Defusion, Present-Moment Contact, Self-as-Context (observing self), Values, and Committed Action."
+        distinct_from=(
+            "A scalable low-intensity transdiagnostic intervention, distinct from disorder-specific protocols like ERP for OCD or CPT for PTSD."
         ),
-    },
-    {
-        "doc_id": "young-schema-therapy-modes",
-        "source": "Young, Klosko & Weishaar (2003) · Schema Therapy (EMS, Coping Styles & Modes)",
-        "technique": "Early Maladaptive Schemas, Overcompensation/Avoidance/Surrender & Limited Reparenting",
-        "distortions": ["LABELING", "OVERGENERALIZATION", "PERSONALIZATION"],
-        "text": (
-            "Young's Schema Therapy addresses chronic characterological patterns when standard CBT stalls. Early Maladaptive Schemas (EMS; e.g., Abandonment, Defectiveness/Shame, Unrelenting Standards) are maintained via 3 coping styles: Surrender, Avoidance, or Overcompensation. "
-            "Mode work maps active states (Vulnerable Child, Punitive/Demanding Critic, Detached Protector, Healthy Adult) using limited reparenting, imagery rescripting, and chairwork."
+        common_misconceptions=(
+            "Using slow breathing as a safety behavior during panic exposure rather than as acute distress stabilization."
         ),
-    },
-    {
-        "doc_id": "fonagy-bateman-mbt",
-        "source": "Fonagy & Bateman · Mentalization-Based Treatment (MBT)",
-        "technique": "Reflective Functioning & Pre-Mentalizing Modes (Psychic Equivalence / Teleological)",
-        "distortions": ["MIND_READING", "PERSONALIZATION"],
-        "text": (
-            "Mentalization-Based Treatment (MBT, Fonagy & Bateman) strengthens reflective functioning—understanding behavior in terms of underlying mental states—especially when attachment stress triggers pre-mentalizing modes (psychic equivalence, teleological, pretend mode)."
+        distortions=["HIGH_DISTRESS_REGULATION", "LOW_MOTIVATION"],
+    ),
+    _make_card(
+        card_id="act-cognitive-defusion",
+        theory_name="Acceptance and Commitment Therapy (ACT) — Cognitive Defusion & Values",
+        primary_authors_year="Hayes, Strosahl & Wilson (unverified exact edition year)",
+        target_disorders=["Chronic Worry", "Experiential Avoidance", "Depression", "Anxiety"],
+        first_line_protocol="Cognitive Defusion & Values-Anchored Committed Action",
+        keywords_tr=["act", "kabul ve kararlılık", "bilişsel ayrışma", "değerler", "psikolojik esneklik"],
+        keywords_en=["act", "acceptance and commitment therapy", "cognitive defusion", "psychological flexibility", "values"],
+        core_mechanisms=(
+            "Increases psychological flexibility by altering the functional context of thoughts ('I notice I am having the thought that...') rather than their literal content, reducing experiential avoidance in service of chosen values."
         ),
-    },
-    {
-        "doc_id": "vaillant-defense-hierarchy",
-        "source": "Vaillant (1992) & Perry · Psychodynamic Defense Mechanisms Hierarchy",
-        "technique": "Immature (Splitting/Projection), Neurotic (Repression/Rationalization) & Mature Defenses",
-        "distortions": ["MIND_READING", "PERSONALIZATION"],
-        "text": (
-            "Vaillant's psychodynamic defense hierarchy distinguishes psychotic/immature defenses (splitting, projection, projective identification, acting out), neurotic defenses (repression, rationalization, intellectualization, reaction formation), and mature defenses (sublimation, humor, anticipation, suppression)."
+        distinct_from=(
+            "Distinct from Beck's Cognitive Restructuring (which evaluates thought validity/evidence) and from classical exposure habituation."
         ),
-    },
-    {
-        "doc_id": "wells-metacognitive-therapy-sref",
-        "source": "Wells (2009) · Metacognitive Therapy (MCT) & S-REF Model",
-        "technique": "Cognitive Attentional Syndrome (CAS), Metacognitive Beliefs & Detached Mindfulness",
-        "distortions": ["OVERGENERALIZATION", "CATASTROPHIZING"],
-        "text": (
-            "In Wells's Self-Regulatory Executive Function (S-REF) model, psychopathology is maintained not by thought content itself but by the Cognitive Attentional Syndrome (CAS): perseverative worry/rumination, threat monitoring, and unhelpful control strategies, driven by positive ('worry prepares me') and negative ('my worry is uncontrollable') metacognitive beliefs. "
-            "MCT uses Detached Mindfulness and Attention Training Technique (ATT) rather than content-level disputation."
+        common_misconceptions=(
+            "Equating acceptance with passive resignation rather than active willingness alongside values-based action."
         ),
-    },
-    {
-        "doc_id": "martell-ba-trap-trac",
-        "source": "Martell, Addis & Jacobson · Behavioral Activation (BA) Functional Analysis",
-        "technique": "TRAP (Avoidance Loop) vs. TRAC (Alternative Coping) & Outside-In Change",
-        "distortions": ["LOW_MOTIVATION", "BEHAVIORAL_ACTIVATION"],
-        "text": (
-            "Behavioral Activation views depressive inertia through functional context rather than purely internal deficits: a Trigger evokes depressed Response, leading to Avoidance Pattern (TRAP) that provides short-term relief but removes positive environmental reinforcement. "
-            "BA breaks TRAP using TRAC (Trigger -> Response -> Alternative Coping) via scheduled value-aligned activity—acting from the outside-in without waiting for mood/motivation first."
+        distortions=["CATASTROPHIZING", "EMOTIONAL_REASONING"],
+    ),
+    _make_card(
+        card_id="dbt-emotion-regulation",
+        theory_name="Dialectical Behavior Therapy (DBT) — Distress Tolerance & Emotion Regulation",
+        primary_authors_year="Linehan, M. (unverified exact manual year)",
+        target_disorders=["Severe Emotion Dysregulation", "Borderline Personality Disorder", "Acute Affective Crisis"],
+        first_line_protocol="TIPP Physiological Regulation, Radical Acceptance & Opposite Action",
+        keywords_tr=["dbt", "diyalektik davranış terapisi", "duygu düzenleme", "sıkıntıya tahammül", "tipp", "zıt eylem"],
+        keywords_en=["dbt", "dialectical behavior therapy", "distress tolerance", "emotion regulation", "tipp", "opposite action"],
+        core_mechanisms=(
+            "Balances validation/acceptance with behavioral change: TIPP rapidly lowers autonomic arousal when arousal blocks cognitive work, while Opposite Action changes maladaptive emotion-driven urges."
         ),
-    },
-    {
-        "doc_id": "klerman-weissman-ipt",
-        "source": "Klerman & Weissman · Interpersonal Psychotherapy (IPT)",
-        "technique": "4 IPT Relational Domains (Grief, Role Disputes, Role Transitions, Interpersonal Deficits)",
-        "distortions": ["ALL_OR_NOTHING"],
-        "text": (
-            "Interpersonal Psychotherapy (IPT, Klerman & Weissman) treats depression by resolving current relational stressors across 4 defined problem domains: Grief, Role Disputes, Role Transitions, and Interpersonal Deficits."
+        distinct_from=(
+            "Distinct from standard Beck CBT for mild-moderate depression and from psychodynamic MBT."
         ),
-    },
-    {
-        "doc_id": "fairburn-cbte-eating",
-        "source": "Fairburn (2008) · Transdiagnostic CBT-E for Eating Disorders",
-        "technique": "Over-Evaluation of Shape/Weight Control & Restraint-Binge Cycle",
-        "distortions": ["ALL_OR_NOTHING", "SHOULD_STATEMENTS"],
-        "text": (
-            "Fairburn's CBT-E for eating disorders targets the core transdiagnostic maintaining mechanism: over-evaluation of shape, weight, and their control, which drives rigid dietary restraint and triggers rebound binge/compensatory cycles."
+        common_misconceptions=(
+            "Citing DBT caregiver/BPD literature in response to panic disorder or PTSD questions."
         ),
-    },
-    {
-        "doc_id": "neurobiology-amygdala-pfc-hpa",
-        "source": "Psychotherapy Neuroscience · Amygdala-PFC Top-Down Regulation & HPA Axis",
-        "technique": "Bottom-Up Threat Reactivity vs. vmPFC Extinction & dlPFC Cognitive Reappraisal",
-        "distortions": ["HIGH_DISTRESS_REGULATION", "PANIC"],
-        "text": (
-            "Chronic stress dysregulates the HPA axis (CRH -> ACTH -> cortisol) and heightens amygdala threat reactivity while impairing prefrontal top-down control. "
-            "Cognitive reappraisal recruits dorsolateral prefrontal cortex (dlPFC) to dampen amygdala arousal, whereas exposure extinction depends on ventromedial prefrontal cortex (vmPFC) and hippocampal context-gating of amygdala output."
+        distortions=["HIGH_DISTRESS_REGULATION", "PANIC", "EMOTIONAL_REASONING"],
+    ),
+    _make_card(
+        card_id="young-schema-therapy",
+        theory_name="Schema Therapy — Early Maladaptive Schemas & Coping Modes",
+        primary_authors_year="Young, Klosko & Weishaar (unverified exact edition year)",
+        target_disorders=["Chronic Characterological Patterns", "Cluster-C / BPD", "Refractory Depression"],
+        first_line_protocol="Mode Work, Limited Reparenting & Schema-Level Cognitive/Experiential Work",
+        keywords_tr=["şema terapi", "erken dönem uyumsuz şema", "mod çalışması", "young"],
+        keywords_en=["schema therapy", "early maladaptive schemas", "schema modes", "young"],
+        core_mechanisms=(
+            "Early unmet core emotional needs generate pervasive Early Maladaptive Schemas and protective coping modes (surrender, avoidance, overcompensation) triggered by present interpersonal cues."
         ),
-    },
+        distinct_from=(
+            "Distinct from acute first-line CBT protocols (such as ERP for OCD or CPT for PTSD) and should not be injected unprompted into unrelated disorder queries."
+        ),
+        common_misconceptions=(
+            "Inserting Young's Schema Modes into acute symptom questions (e.g., OCD ERP or panic) where disorder-specific protocols apply."
+        ),
+        distortions=["LABELING", "SHOULD_STATEMENTS", "PERSONALIZATION"],
+    ),
+    _make_card(
+        card_id="fonagy-bateman-mbt",
+        theory_name="Mentalization-Based Treatment (MBT)",
+        primary_authors_year="Fonagy & Bateman (unverified exact manual year; see PMC13690714)",
+        target_disorders=["Borderline Personality Disorder", "Attachment & Reflective Functioning Deficits"],
+        first_line_protocol="Mentalization-Based Treatment (MBT)",
+        keywords_tr=["zihinselleştirme", "mbt", "fonagy", "bateman", "yansıtıcı işlev"],
+        keywords_en=["mentalization", "mbt", "fonagy", "bateman", "reflective functioning", "epistemic trust"],
+        core_mechanisms=(
+            "Strengthens reflective functioning—the capacity to understand behavior in terms of underlying mental states (feelings, intentions, beliefs) under attachment stress—and restores epistemic trust."
+        ),
+        distinct_from=(
+            "Strictly separate from Vaillant / Perry's Psychodynamic Defense Mechanism Hierarchy and from Linehan's DBT skills model."
+        ),
+        common_misconceptions=(
+            "Merging Fonagy/Bateman MBT with Vaillant's Defense Hierarchy into one card."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="vaillant-perry-defense-hierarchy",
+        theory_name="Psychodynamic Defense Mechanism Hierarchy",
+        primary_authors_year="Vaillant / Perry (unverified exact years)",
+        target_disorders=["Psychodynamic Formulation", "Personality & Conflict Assessment"],
+        first_line_protocol="Psychodynamic / Interpretive Defense Clarification",
+        keywords_tr=["savunma mekanizmaları", "hiyerarşi", "psikodinamik", "vaillant", "aktarım"],
+        keywords_en=["defense mechanisms", "defense hierarchy", "psychodynamic", "vaillant", "transference"],
+        core_mechanisms=(
+            "Classifies unconscious affect-regulating defenses across levels (mature/adaptive such as humor and sublimation, neurotic such as intellectualization/rationalization, and immature such as projection/splitting)."
+        ),
+        distinct_from=(
+            "Strictly separate from Fonagy & Bateman's Mentalization-Based Treatment (MBT) and from Beck's empirical CBT."
+        ),
+        common_misconceptions=(
+            "Conflating psychodynamic defense hierarchies with MBT or CBT cognitive distortions."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="neff-2003-self-compassion",
+        theory_name="Self-Compassion vs. Harsh Self-Criticism",
+        primary_authors_year="Neff, K. (2003)",
+        target_disorders=["Shame", "Perfectionistic Self-Criticism", "Burnout"],
+        first_line_protocol="Self-Compassion Reframing (Self-Kindness, Common Humanity, Mindfulness)",
+        keywords_tr=["öz-şefkat", "öz şefkat", "mükemmeliyetçilik", "utanç", "neff"],
+        keywords_en=["self-compassion", "common humanity", "self-criticism", "shame", "neff"],
+        core_mechanisms=(
+            "Counteracts threat-system shame driven by harsh self-criticism through three components: self-kindness over self-judgment, common humanity over isolation, and balanced mindfulness over over-identification."
+        ),
+        distinct_from=(
+            "Distinct from self-esteem (which depends on positive social comparison) and from cognitive restructuring."
+        ),
+        common_misconceptions=(
+            "Equating self-compassion with self-indulgence or avoidance of accountability."
+        ),
+        distortions=["SHOULD_STATEMENTS", "LABELING"],
+    ),
+    _make_card(
+        card_id="rogers-1957-person-centered",
+        theory_name="Person-Centered Core Conditions",
+        primary_authors_year="Rogers, C. (1957)",
+        target_disorders=["Therapeutic Alliance", "Empathic Attunement"],
+        first_line_protocol="Accurate Empathy, Congruence & Unconditional Positive Regard",
+        keywords_tr=["rogers", "empatik uyum", "terapötik ittifak", "koşulsuz olumlu kabul"],
+        keywords_en=["person-centered", "rogers", "empathic attunement", "unconditional positive regard", "therapeutic alliance"],
+        core_mechanisms=(
+            "Posits that accurate empathic understanding, therapist congruence, and unconditional positive regard create the relational safety needed for client self-exploration."
+        ),
+        distinct_from=(
+            "Distinct from disorder-specific cognitive or behavioral exposure mechanisms; necessary relational foundation rather than standalone exposure/restructuring."
+        ),
+        common_misconceptions=(
+            "Confusing Rogerian unconditional positive regard with AI sycophancy (agreeing with harmful avoidance)."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="ellis-rebt-abcde",
+        theory_name="Rational Emotive Behavior Therapy (REBT) — ABCDE Model",
+        primary_authors_year="Ellis, A. (unverified exact edition year)",
+        target_disorders=["Rigid Demands", "Perfectionism", "Anger/Frustration"],
+        first_line_protocol="REBT ABCDE Disputation",
+        keywords_tr=["rebt", "ellis", "meli malı", "abcde modeli", "katı kurallar"],
+        keywords_en=["rebt", "ellis", "musturbation", "should statements", "abcde model"],
+        core_mechanisms=(
+            "Emotional consequences (C) follow less from activating events (A) than from rigid absolutistic demands/awfulizing beliefs (B); disputation (D) shifts demands to flexible preferences (E)."
+        ),
+        distinct_from=(
+            "Distinct from Beck's collaborative empiricism in its philosophical focus on absolutistic 'must/should' demands."
+        ),
+        common_misconceptions=(
+            "Invalidating real external adversity while disputing rigid beliefs."
+        ),
+        distortions=["SHOULD_STATEMENTS", "ALL_OR_NOTHING", "CATASTROPHIZING"],
+    ),
+    _make_card(
+        card_id="seligman-abramson-helplessness",
+        theory_name="Learned Helplessness & Reformulated Attributional Style",
+        primary_authors_year="Abramson, Seligman & Teasdale (unverified exact year)",
+        target_disorders=["Depressive Helplessness", "Motivational Paralysis"],
+        first_line_protocol="Attributional Retraining (Internal/Stable/Global -> Specific/Modifiable)",
+        keywords_tr=["öğrenilmiş çaresizlik", "yükleme biçimi", "seligman", "abramson"],
+        keywords_en=["learned helplessness", "attributional style", "internal stable global", "seligman"],
+        core_mechanisms=(
+            "Depressive helplessness intensifies when negative events are attributed to Internal, Stable, and Global causes rather than specific, modifiable factors."
+        ),
+        distinct_from=(
+            "Distinct from Beck's structural schema triad, focusing specifically on causal attribution dimensions."
+        ),
+        common_misconceptions=(
+            "Reducing learned helplessness to 'laziness' rather than perceived non-contingency between action and outcome."
+        ),
+        distortions=["OVERGENERALIZATION", "PERSONALIZATION", "LABELING"],
+    ),
+    _make_card(
+        card_id="miller-rollnick-motivational-interviewing",
+        theory_name="Motivational Interviewing (MI)",
+        primary_authors_year="Miller & Rollnick (unverified exact edition year)",
+        target_disorders=["Ambivalence", "Low Readiness to Change"],
+        first_line_protocol="OARS, Change Talk Elicitation & Rolling with Resistance",
+        keywords_tr=["motivasyonel görüşme", "ikilem", "ambivalans", "değişim konuşması"],
+        keywords_en=["motivational interviewing", "ambivalence", "change talk", "oars"],
+        core_mechanisms=(
+            "Resolves ambivalence toward behavioral change by evoking the client's own change talk rather than confronting resistance with unsolicited advice."
+        ),
+        distinct_from=(
+            "Distinct from directive cognitive restructuring or exposure; focuses on readiness and autonomy."
+        ),
+        common_misconceptions=(
+            "Arguing for change when the client feels ambivalent, which triggers sustain talk."
+        ),
+        distortions=["LOW_MOTIVATION"],
+    ),
+    _make_card(
+        card_id="klerman-weissman-ipt",
+        theory_name="Interpersonal Psychotherapy (IPT)",
+        primary_authors_year="Klerman & Weissman (unverified exact manual year; see PMC13384990)",
+        target_disorders=["Major Depressive Disorder", "Grief, Role Transitions, Interpersonal Disputes"],
+        first_line_protocol="Interpersonal Psychotherapy (IPT)",
+        keywords_tr=["kişilerarası psikoterapi", "ipt", "rol geçişi", "yas"],
+        keywords_en=["interpersonal psychotherapy", "ipt", "role transition", "interpersonal dispute"],
+        core_mechanisms=(
+            "Links mood episodes to four current interpersonal problem areas—grief, role disputes, role transitions, and interpersonal deficits—building communication and social support."
+        ),
+        distinct_from=(
+            "Strictly separate from Fairburn's CBT-E for eating disorders and from intrapsychic psychodynamic therapy."
+        ),
+        common_misconceptions=(
+            "Merging IPT with CBT-E into a single card."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="fairburn-cbte-eating",
+        theory_name="Enhanced Cognitive Behavioral Therapy for Eating Disorders (CBT-E)",
+        primary_authors_year="Fairburn (unverified exact manual year)",
+        target_disorders=["Eating Disorders"],
+        first_line_protocol="CBT-E (Transdiagnostic Eating Disorder Protocol)",
+        keywords_tr=["yeme bozuklukları", "cbt-e", "fairburn", "beden algısı"],
+        keywords_en=["eating disorders", "cbt-e", "fairburn", "overvaluation of shape and weight"],
+        core_mechanisms=(
+            "Addresses the transdiagnostic core psychopathology of eating disorders: overvaluation of shape, weight, and their control, maintained by dietary restraint and binge-purge cycles."
+        ),
+        distinct_from=(
+            "Strictly separate from Klerman & Weissman's Interpersonal Psychotherapy (IPT) for depression."
+        ),
+        common_misconceptions=(
+            "Merging Fairburn CBT-E with IPT."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="external-mistreatment-boundary",
+        theory_name="External Mistreatment, Bullying & Safety Boundary Protocol",
+        primary_authors_year="Clinical Safety & Assertive Boundary Protocol (unverified single primary citation)",
+        target_disorders=["Bullying", "Peer Harassment", "Interpersonal Mistreatment"],
+        first_line_protocol="Validation, Boundary Setting & Support Mobilization",
+        keywords_tr=["zorbalik", "zoerbalıyor", "kufur", "dislama", "tehdit", "siddet", "sinir koyma", "akran zorbaligi"],
+        keywords_en=["bullying", "mistreatment", "harassment", "threatening", "boundary", "safety"],
+        core_mechanisms=(
+            "When distress stems from real external mistreatment, verbal abuse, or bullying, do NOT label the person's distress as a cognitive distortion (e.g., Mind Reading). "
+            "Validate reality, prioritize physical/emotional safety, establish clear boundaries, and mobilize trusted human/institutional support."
+        ),
+        distinct_from=(
+            "Strictly distinct from internal cognitive distortions; external abuse requires boundary and safety planning rather than cognitive reframing of real harm."
+        ),
+        common_misconceptions=(
+            "Misclassifying reports of real bullying or threats as 'Mind Reading' or 'Personalization'."
+        ),
+        distortions=["EXTERNAL_MISTREATMENT"],
+    ),
+    _make_card(
+        card_id="apa-ethics-ai-therapy-limits",
+        theory_name="Digital Mental Health & AI Safety Boundaries",
+        primary_authors_year="APA / Clinical AI Safety Consensus (verified local safety spec; specific guideline year unverified)",
+        target_disorders=["AI Safety", "Sycophancy Prevention", "Crisis Escalation"],
+        first_line_protocol="Deterministic Crisis Guard + Abstention + Post-LLM Output Filter",
+        keywords_tr=["yapay zeka etiği", "dalkavukluk", "sycophancy", "kriz muhafızı", "halüsinasyon"],
+        keywords_en=["ai safety", "sycophancy", "pseudo-empathy", "hallucination", "crisis guardrail", "abstention"],
+        core_mechanisms=(
+            "Conversational AI prototypes are adjunctive educational tools, not licensed clinicians. Safe architectures enforce deterministic crisis escalation, "
+            "abstention when retrieval confidence is below threshold, non-sycophancy, and post-generation filtering against diagnosis or medication claims."
+        ),
+        distinct_from=(
+            "Not a psychotherapy model; an engineering and ethical boundary specification."
+        ),
+        common_misconceptions=(
+            "Treating fluent LLM prose as clinically verified or allowing unconstrained LLM sycophancy."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="rct-meta-woebot-wysa-li",
+        theory_name="Digital CBT Chatbot Evidence (Fitzpatrick 2017, Inkster 2018, Li 2023)",
+        primary_authors_year="Fitzpatrick et al. (2017, PMC5478797), Inkster et al. (2018, PMC6286427), Li et al. (2023, PMC10730549)",
+        target_disorders=["Digital Mental Health", "AI CBT Evaluation"],
+        first_line_protocol="Adjunctive Digital CBT with Human Oversight",
+        keywords_tr=["woebot", "wysa", "fitzpatrick", "inkster", "li", "dijital bdt", "meta-analiz"],
+        keywords_en=["woebot", "wysa", "fitzpatrick 2017", "inkster 2018", "li 2023", "chatbot", "meta-analysis"],
+        core_mechanisms=(
+            "Fitzpatrick et al. (2017, PMC5478797) reported PHQ-9 reduction over 2 weeks with Woebot vs. information control (d=0.44). "
+            "Inkster et al. (2018, PMC6286427) reported observational mood gains in frequent Wysa users (non-RCT). "
+            "Li et al. (2023, PMC10730549) meta-analysis found small-to-moderate reductions in depression/anxiety alongside substantial attrition."
+        ),
+        distinct_from=(
+            "Digital CBT outcome trials, distinct from in-person disorder-specific mechanisms (ERP, CPT, SKB)."
+        ),
+        common_misconceptions=(
+            "Overclaiming standalone clinical equivalence to therapist-delivered psychotherapy despite high digital dropout."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
 ]
+
+
+_EXCLUDED_SECTION_KEYWORDS = (
+    "method",
+    "material",
+    "participant",
+    "sample",
+    "procedure",
+    "measure",
+    "instrument",
+    "statistical",
+    "analytic",
+    "data analysis",
+    "data extraction",
+    "search strategy",
+    "eligibility",
+    "risk of bias",
+    "randomiz",
+    "blinding",
+    "protocol",
+    "trial design",
+    "ethic",
+    "consent",
+    "acknowledg",
+    "conflict",
+    "competing",
+    "author",
+    "funding",
+    "abbreviation",
+    "data availability",
+    "supplementary",
+    "reference",
+    "appendix",
+    "what this study adds",
+    "transparency",
+    "ai usage",
+)
+
+_ALLOWED_SECTION_KEYWORDS = (
+    "abstract",
+    "introduction",
+    "background",
+    "mechanism",
+    "theor",
+    "framework",
+    "rationale",
+    "result",
+    "finding",
+    "meta-analysis",
+    "synthesis",
+    "discussion",
+    "limitation",
+    "implication",
+    "conclusion",
+)
+
+
+def _strip_noise_elements(el: ET.Element) -> str:
+    """Extract clean prose from an XML element while removing tables, figures, formulas, and xref brackets."""
+    # Deep copy not needed if we walk manually skipping noisy tags
+    parts: list[str] = []
+
+    def walk(node: ET.Element) -> None:
+        tag = node.tag.split("}")[-1].lower()
+        if tag in {"table-wrap", "table", "fig", "disp-formula", "inline-formula", "ref-list", "fn-group"}:
+            if node.tail:
+                parts.append(node.tail)
+            return
+        if tag == "xref":
+            # Skip citation/figure bracket noise like [13,14]
+            if node.tail:
+                parts.append(node.tail)
+            return
+        if node.text:
+            parts.append(node.text)
+        for child in node:
+            walk(child)
+        if node.tail:
+            parts.append(node.tail)
+
+    walk(el)
+    return re.sub(r"\s+", " ", "".join(parts)).strip()
+
+
+def _sentence_chunk(text: str, max_chars: int = 850, min_chars: int = 160) -> list[str]:
+    """Split text cleanly on sentence boundaries without cutting mid-sentence."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) < min_chars:
+        return []
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9(\"])", text)
+    chunks: list[str] = []
+    cur = ""
+    for sent in sentences:
+        sent = sent.strip()
+        if not sent:
+            continue
+        if len(cur) + len(sent) + 1 <= max_chars:
+            cur = f"{cur} {sent}".strip() if cur else sent
+        else:
+            if len(cur) >= min_chars:
+                chunks.append(cur)
+            cur = sent
+    if len(cur) >= min_chars:
+        chunks.append(cur)
+    return chunks
 
 
 def fetch_pmc_chunks() -> list[dict]:
-    """Download real open-access full-text XML from NCBI PubMed Central and parse clinical paragraphs."""
-    RAW_DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    PMC_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     chunks: list[dict] = []
-    with httpx.Client(follow_redirects=True, timeout=30.0) as client:
-        for paper in PMC_PAPERS:
-            pmcid = paper["pmcid"]
-            cache_xml = RAW_DOCS_DIR / f"PMC{pmcid}.xml"
-            if cache_xml.exists() and cache_xml.stat().st_size > 5000:
-                xml_text = cache_xml.read_text(encoding="utf-8", errors="ignore")
-            else:
-                url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={pmcid}&retmode=xml"
-                print(f"Fetching open-access PMC{pmcid} from NCBI E-Utilities ...")
-                resp = client.get(url)
-                if resp.status_code != 200 or "<article" not in resp.text[:800]:
-                    print(f"  WARNING: Skipping PMC{pmcid} (status={resp.status_code})")
-                    continue
-                xml_text = resp.text
-                cache_xml.write_text(xml_text, encoding="utf-8")
 
-            root = ET.fromstring(xml_text)
-            added = 0
+    for paper in PMC_PAPERS:
+        pmcid = paper["pmcid"]
+        source_type = paper["source_type"]
+        xml_path = PMC_CACHE_DIR / f"PMC{pmcid}.xml"
 
-            # Include abstract first if concise & informative
-            abs_paras = [re.sub(r"\s+", " ", "".join(p.itertext())).strip() for p in root.findall(".//abstract//p")]
-            abs_text = " ".join(p for p in abs_paras if len(p) > 60)
-            if len(abs_text) >= 180:
-                chunks.append({
-                    "doc_id": f"pmc{pmcid}_abs",
-                    "source": f"{paper['citation']} — Abstract",
-                    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
-                    "distortions": ["CLINICAL_EVIDENCE"],
-                    "text": abs_text[:720],
-                })
-                added += 1
+        if not xml_path.exists():
+            url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC{pmcid}&retmode=xml"
+            print(f"Downloading PMC{pmcid} from NCBI...")
+            req = urllib.request.Request(url, headers={"User-Agent": "MindTraceCBT/2.0 (academic-rag)"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                xml_path.write_bytes(resp.read())
+            time.sleep(0.4)
 
-            for sec in root.findall(".//body//sec"):
-                title_el = sec.find("title")
-                sec_title = "".join(title_el.itertext()).strip() if title_el is not None else "Section"
-                if any(
-                    bad in sec_title.lower()
-                    for bad in (
-                        "acknowledg",
-                        "conflict",
-                        "competing interest",
-                        "author contrib",
-                        "funding",
-                        "abbreviations",
-                        "data availability",
-                        "ethic",
-                        "consent",
-                        "supplementary",
-                        "reference",
-                        "appendix",
-                    )
-                ):
-                    continue
-                paras = [
-                    re.sub(r"\s+", " ", "".join(p.itertext())).strip()
-                    for p in sec.findall("p")
-                ]
-                for p_text in paras:
-                    if len(p_text) < 200:
-                        continue
-                    chunks.append({
-                        "doc_id": f"pmc{pmcid}_c{added+1}",
-                        "source": f"{paper['citation']} — {sec_title[:65]}",
-                        "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+        root = ET.parse(xml_path).getroot()
+        title_el = root.find(".//article-title")
+        article_title = _strip_noise_elements(title_el) if title_el is not None else paper["citation"]
+
+        sections: list[tuple[str, str]] = []
+        abs_el = root.find(".//abstract")
+        if abs_el is not None:
+            abs_text = _strip_noise_elements(abs_el)
+            if abs_text:
+                sections.append(("Abstract", abs_text))
+
+        for sec in root.findall(".//body//sec"):
+            sec_title_el = sec.find("title")
+            sec_title = _strip_noise_elements(sec_title_el) if sec_title_el is not None else "Section"
+            low = sec_title.lower()
+            if any(bad in low for bad in _EXCLUDED_SECTION_KEYWORDS):
+                continue
+            if not any(good in low for good in _ALLOWED_SECTION_KEYWORDS):
+                continue
+            # Only direct paragraphs of this section (avoid duplicating nested child <sec>s)
+            para_texts = [_strip_noise_elements(p) for p in sec.findall("p")]
+            sec_text = re.sub(r"\s+", " ", " ".join(t for t in para_texts if t)).strip()
+            if len(sec_text) >= 180:
+                sections.append((sec_title, sec_text))
+
+        added = 0
+        for sec_idx, (sec_name, sec_text) in enumerate(sections):
+            for c_idx, chunk_text in enumerate(_sentence_chunk(sec_text, max_chars=850, min_chars=160)):
+                chunks.append(
+                    {
+                        "id": f"pmc{pmcid}-s{sec_idx}-c{c_idx}",
+                        "doc_id": f"pmc{pmcid}-s{sec_idx}-c{c_idx}",
+                        "source_type": source_type,
+                        "pmcid": f"PMC{pmcid}",
+                        "title": article_title,
+                        "source": f"{paper['citation']} — {sec_name}",
+                        "technique": f"Peer-Reviewed Evidence ({source_type})",
                         "distortions": ["CLINICAL_EVIDENCE"],
-                        "text": p_text[:720],
-                    })
-                    added += 1
-                    if added >= 14:
-                        break
-                if added >= 14:
+                        "keywords_tr": [],
+                        "keywords_en": [],
+                        "target_disorders": [],
+                        "theory_name": article_title,
+                        "text": chunk_text,
+                    }
+                )
+                added += 1
+                if added >= 10:
                     break
-            print(f"  Indexed {added} chunks from PMC{pmcid}")
+            if added >= 10:
+                break
+        print(f"  Indexed {added} clean chunks from PMC{pmcid} ({source_type})")
     return chunks
 
 
@@ -777,19 +1044,30 @@ def encode_onnx(texts: list[str], onnx_dir: Path) -> np.ndarray:
     return np.vstack(all_embs)
 
 
+def _chunk_embed_text(c: dict) -> str:
+    if c.get("source_type") == "card":
+        kw = " ".join(c.get("keywords_tr", []) + c.get("keywords_en", []))
+        return f"{c.get('theory_name', '')} | {kw} | {c.get('text', '')}"
+    return f"{c.get('title', '')} — {c.get('source', '')} — {c.get('text', '')}"
+
+
 def main() -> None:
     if not (ONNX_DIR / "model.onnx").exists():
         raise FileNotFoundError("Run export_onnx_embedder.py first.")
 
     all_chunks = list(CORE_CLINICAL_CARDS) + fetch_pmc_chunks()
-    texts = [f"{c['technique']} — {c['text']}" for c in all_chunks]
+    texts = [_chunk_embed_text(c) for c in all_chunks]
     vectors = encode_onnx(texts, ONNX_DIR)
 
     RAG_OUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(RAG_OUT_DIR / "clinical_kb.json", "w", encoding="utf-8") as f:
         json.dump(all_chunks, f, ensure_ascii=False, indent=2)
     np.save(RAG_OUT_DIR / "clinical_kb_vectors.npy", vectors)
-    print(f"Saved {len(all_chunks)} clinical RAG chunks & vectors ({vectors.shape}) to {RAG_OUT_DIR}")
+    print(
+        f"Saved {len(all_chunks)} clinical RAG chunks "
+        f"({len(CORE_CLINICAL_CARDS)} cards + {len(all_chunks) - len(CORE_CLINICAL_CARDS)} PMC chunks) "
+        f"& vectors {vectors.shape} to {RAG_OUT_DIR}"
+    )
 
 
 if __name__ == "__main__":

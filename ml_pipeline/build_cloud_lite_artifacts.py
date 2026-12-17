@@ -28,19 +28,30 @@ def load_openai_key() -> str:
     raise RuntimeError("OPENAI_API_KEY not found in .env")
 
 
+def _chunk_embed_text(d: dict) -> str:
+    if d.get("source_type") == "card":
+        kw = " ".join(d.get("keywords_tr", []) + d.get("keywords_en", []))
+        return f"{d.get('theory_name', '')} | {kw} | {d['source']} | {d['text']}"
+    return f"{d.get('title', '')} | {d['source']} | {d['text']}"
+
+
 def build_openai_kb_vectors() -> None:
     kb = json.loads(KB_PATH.read_text(encoding="utf-8"))
-    texts = [f"{d['source']} | {d['technique']} | {d['text']}" for d in kb]
+    texts = [_chunk_embed_text(d) for d in kb]
     key = load_openai_key()
-    with httpx.Client(timeout=30.0) as client:
-        r = client.post(
-            "https://api.openai.com/v1/embeddings",
-            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-            json={"model": "text-embedding-3-small", "input": texts},
-        )
-        r.raise_for_status()
-        data = sorted(r.json()["data"], key=lambda x: x["index"])
-        vecs = np.array([item["embedding"] for item in data], dtype=np.float32)
+    all_vecs = []
+    with httpx.Client(timeout=45.0) as client:
+        for i in range(0, len(texts), 128):
+            batch = texts[i : i + 128]
+            r = client.post(
+                "https://api.openai.com/v1/embeddings",
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                json={"model": "text-embedding-3-small", "input": batch},
+            )
+            r.raise_for_status()
+            data = sorted(r.json()["data"], key=lambda x: x["index"])
+            all_vecs.append(np.array([item["embedding"] for item in data], dtype=np.float32))
+    vecs = np.vstack(all_vecs)
     norms = np.clip(np.linalg.norm(vecs, axis=1, keepdims=True), 1e-9, None)
     vecs = (vecs / norms).astype(np.float32)
     np.save(str(OUT_OPENAI_VECS), vecs)
@@ -96,6 +107,6 @@ def build_tfidf_lite() -> None:
 
 
 if __name__ == "__main__":
-    if not OUT_OPENAI_VECS.exists():
-        build_openai_kb_vectors()
-    build_tfidf_lite()
+    build_openai_kb_vectors()
+    if not OUT_TFIDF_LITE.exists():
+        build_tfidf_lite()

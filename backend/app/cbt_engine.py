@@ -42,11 +42,13 @@ class EngineOutput:
     gate_prob: Optional[float]
     abstained: bool
     distortions: list[DistortionScore]
-    protocol: ProtocolCard
+    protocol: Optional[ProtocolCard]
     rag_citations: list[ProtocolCard]
     rag_excerpt: str
-    offer_breathing_tool: bool
-    engine_used: str
+    rag_decision: str = "PASS"
+    expanded_query: str = ""
+    offer_breathing_tool: bool = False
+    engine_used: str = "deterministic_fallback"
 
 
 def run_cbt_turn(
@@ -119,8 +121,12 @@ def run_cbt_turn(
         effective_strategy = ml_pred.effective_strategy
         distortions = ml_pred.distortions
         protocol = ml_pred.rag_card
+        if protocol is None and effective_strategy != ClinicalStrategy.LITERATURE_QA:
+            protocol = CBT_PROTOCOLS["General_Socratic"]
         rag_citations = ml_pred.rag_citations
-        rag_excerpt = ml_pred.rag_excerpt
+        rag_excerpt = ml_pred.rag_excerpt or (protocol.guidance if protocol else "")
+        rag_decision = ml_pred.rag_decision
+        expanded_query = ml_pred.expanded_query
     else:
         gate_open = False
         gate_prob = None
@@ -132,9 +138,17 @@ def run_cbt_turn(
             else strategy
         )
         distortions = []
-        protocol = CBT_PROTOCOLS["General_Socratic"]
-        rag_citations = [protocol]
-        rag_excerpt = protocol.guidance
+        if effective_strategy == ClinicalStrategy.LITERATURE_QA:
+            protocol = None
+            rag_citations = []
+            rag_excerpt = ""
+            rag_decision = "ABSTAIN"
+        else:
+            protocol = CBT_PROTOCOLS["General_Socratic"]
+            rag_citations = [protocol]
+            rag_excerpt = protocol.guidance
+            rag_decision = "PASS"
+        expanded_query = message
 
     if distortions and not external_mistreatment and effective_strategy != ClinicalStrategy.LITERATURE_QA:
         next_state.detected_distortions = list(
@@ -178,6 +192,7 @@ def run_cbt_turn(
         mood_rating=next_state.latest_mood,
         mode=mode,
         strategy=effective_strategy,
+        rag_decision=rag_decision,
     )
 
     if llm_res is not None:
@@ -220,6 +235,8 @@ def run_cbt_turn(
         protocol=protocol,
         rag_citations=rag_citations,
         rag_excerpt=rag_excerpt,
+        rag_decision=rag_decision,
+        expanded_query=expanded_query,
         offer_breathing_tool=offer_breathing,
         engine_used=engine_used,
     )

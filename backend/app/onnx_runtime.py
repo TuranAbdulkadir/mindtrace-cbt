@@ -21,6 +21,7 @@ import onnxruntime as ort
 from tokenizers import Tokenizer
 
 from app.crisis_guard import fold_turkish_ascii
+from app.hybrid_rag import BM25Index, expand_bilingual_query, retrieve_hybrid
 from app.schemas import ClinicalStrategy, DistortionScore, ProtocolCard
 
 EXTERNAL_MISTREATMENT_RE = re.compile(
@@ -141,10 +142,12 @@ class Phase2Predictions:
     abstained: bool
     external_mistreatment: bool
     effective_strategy: ClinicalStrategy
-    rag_card: ProtocolCard
+    rag_card: Optional[ProtocolCard]
     rag_citations: list[ProtocolCard]
     rag_source: str
     rag_excerpt: str
+    rag_decision: str = "PASS"
+    expanded_query: str = ""
 
 
 class Phase2Runtime:
@@ -185,6 +188,7 @@ class Phase2Runtime:
         if not kb_path.exists():
             return
         self._kb = json.loads(kb_path.read_text(encoding="utf-8"))
+        self._bm25 = BM25Index(self._kb)
 
         model_path = (
             onnx_dir / "model_int8.onnx"
@@ -303,6 +307,8 @@ class Phase2Runtime:
             else strategy
         )
 
+        expanded_q = expand_bilingual_query(text)
+
         if self.cloud_lite:
             crisis_prob = 0.0
             crisis_med_thresh = 0.99
@@ -346,11 +352,11 @@ class Phase2Runtime:
                                         matched_cues=["tfidf_lite_calibrated"],
                                     )
                                 )
-            q_cloud = self._embed_openai_query(text)
+            q_cloud = self._embed_openai_query(expanded_q)
             if q_cloud is not None and self._kb_openai_vecs is not None:
                 raw_sims = np.dot(self._kb_openai_vecs, q_cloud)
             else:
-                raw_sims = np.full(len(self._kb), 0.25, dtype=np.float32)
+                raw_sims = np.zeros(len(self._kb), dtype=np.float32)
         else:
             emb = self.embed(text)
             # 1. Layer 1b Crisis Model
@@ -407,90 +413,28 @@ class Phase2Runtime:
 
             # 4. Layer 3 Clinical RAG retrieval
             assert self._kb_vecs is not None
-            raw_sims = np.dot(self._kb_vecs, emb)
+            emb_rag = emb if expanded_q == text.strip() else self.embed(expanded_q)
+            raw_sims = np.dot(self._kb_vecs, emb_rag)
 
-        ranked_sims = raw_sims.copy()
-        low_q = text.lower()
-        folded_q = fold_turkish_ascii(text)
-        ai_chatbot_query = any(
-            k in folded_q
-            for k in ("woebot", "fitzpatrick", "wysa", "inkster", "li et al", "chatbot", "yapay zeka", "sycophanc", "macro", "guardrail", "onnx")
+        top_dist_tag = (
+            distortions[0].label.upper().replace(" ", "_").replace("-", "_")
+            if (distortions and effective_strategy != ClinicalStrategy.LITERATURE_QA)
+            else None
         )
-
-        for i, doc in enumerate(self._kb):
-            tags = doc.get("distortions", [])
-            title_low = doc.get("source", "").lower()
-            text_low = doc.get("text", "").lower()
-
-            if mistreatment and "EXTERNAL_MISTREATMENT" in tags:
-                ranked_sims[i] += 0.45
-
-            # Bilingual Turkish -> English clinical concept expansion
-            for tr_key, en_syns in TR_EN_CLINICAL_GLOSSARY.items():
-                if tr_key in folded_q and any(syn in title_low or syn in text_low for syn in en_syns):
-                    ranked_sims[i] += 0.22
-
-            # Lexical hybrid boost when user names a specific trial/author/scale/mechanism
-            for kw in (
-                "woebot", "fitzpatrick", "wysa", "inkster", "li et al", "2023", "meta-analysis",
-                "phq-9", "gad-7", "socratic", "braun", "who", "alliance", "sycophancy",
-                "hallucinat", "dropout", "adherence", "randomized", "effect size", "beck",
-                "act", "dbt", "mbct", "mindfulness", "attachment", "compassion", "motivational",
-                "rumination", "schema", "triad", "apa", "ethic", "rebt", "ellis", "rogers",
-                "seligman", "helplessness", "frankl", "psychodynamic", "defense", "ptsd",
-                "trauma", "panic", "social anxiety", "obsessive", "erp", "insomnia", "grief",
-            ):
-                if kw in low_q and (kw in title_low or kw in text_low):
-                    ranked_sims[i] += 0.16
-
-            if effective_strategy == ClinicalStrategy.LITERATURE_QA and "CLINICAL_EVIDENCE" in tags and ai_chatbot_query:
-                ranked_sims[i] += 0.22
-            elif effective_strategy == ClinicalStrategy.BEHAVIORAL_ACTIVATION and (
-                "BEHAVIORAL_ACTIVATION" in tags or "LOW_MOTIVATION" in tags
-            ):
-                ranked_sims[i] += 0.26
-            elif effective_strategy == ClinicalStrategy.DECATASTROPHIZE and "CATASTROPHIZING" in tags:
-                ranked_sims[i] += 0.25
-            elif effective_strategy == ClinicalStrategy.EMOTION_REGULATION and (
-                "HIGH_DISTRESS_REGULATION" in tags or "PANIC" in tags or "EMOTIONAL_REASONING" in tags
-            ):
-                ranked_sims[i] += 0.26
-            elif mood_rating is not None and mood_rating >= 8 and "HIGH_DISTRESS_REGULATION" in tags:
-                ranked_sims[i] += 0.20
-
-            if distortions and effective_strategy != ClinicalStrategy.LITERATURE_QA:
-                top_key = distortions[0].label.upper().replace(" ", "_").replace("-", "_")
-                if top_key in tags:
-                    ranked_sims[i] += 0.18
-
-        # Enforce per-source diversity (max 2 chunks per paper/source) so 1 paper never hogs all 4 slots
-        ranked_order = np.argsort(ranked_sims)[::-1]
-        top_indices: list[int] = []
-        source_counts: dict[str, int] = {}
-        for idx in ranked_order:
-            doc = self._kb[int(idx)]
-            src_key = doc.get("source", "").split("·")[0].strip()
-            if source_counts.get(src_key, 0) >= 2:
-                continue
-            top_indices.append(int(idx))
-            source_counts[src_key] = source_counts.get(src_key, 0) + 1
-            if len(top_indices) >= 4:
-                break
-
-        citations: list[ProtocolCard] = []
-        for idx in top_indices:
-            doc = self._kb[int(idx)]
-            citations.append(
-                ProtocolCard(
-                    protocol_id=doc["doc_id"],
-                    title=doc["source"],
-                    technique=doc["technique"],
-                    guidance=doc["text"],
-                    similarity=round(float(raw_sims[int(idx)]), 3),
-                )
-            )
-
-        best_card = citations[0]
+        hybrid_res = retrieve_hybrid(
+            raw_query=text,
+            expanded_query=expanded_q,
+            kb_docs=self._kb,
+            dense_sims=raw_sims,
+            bm25_index=self._bm25,
+            strategy=effective_strategy,
+            mood_rating=mood_rating,
+            mistreatment=mistreatment,
+            top_distortion_tag=top_dist_tag,
+            top_k=3,
+        )
+        citations = hybrid_res.citations
+        best_card = citations[0] if citations else None
         return Phase2Predictions(
             crisis_prob=round(crisis_prob, 3),
             crisis_med_thresh=crisis_med_thresh,
@@ -503,6 +447,8 @@ class Phase2Runtime:
             effective_strategy=effective_strategy,
             rag_card=best_card,
             rag_citations=citations,
-            rag_source=best_card.title,
-            rag_excerpt=best_card.guidance,
+            rag_source=best_card.title if best_card else "ABSTAIN",
+            rag_excerpt=best_card.guidance if best_card else "",
+            rag_decision=hybrid_res.rag_decision,
+            expanded_query=hybrid_res.expanded_query,
         )
