@@ -449,6 +449,27 @@ CORE_CLINICAL_CARDS = [
             "A well-designed behavioral experiment pre-specifies the feared prediction (0-100%), eliminates the safety prop across varied contexts, and compares anticipated vs. actual outcome to consolidate expectancy violation."
         ),
     },
+    {
+        "doc_id": "bennett-levy-2004-behavioral-experiments",
+        "source": "Bennett-Levy et al. (2004) · Oxford Guide to Behavioural Experiments in Cognitive Therapy",
+        "technique": "Cold Verbal Cognition vs. Hot Experiential Belief Updating",
+        "distortions": ["CATASTROPHIZING", "FORTUNE_TELLING", "EMOTIONAL_REASONING"],
+        "text": (
+            "Cognitive restructuring operates primarily through verbal-logical Socratic evidence testing, often shifting 'cold' intellectual endorsement ('I know logically I won't die') while leaving 'hot' emotional fear intact. "
+            "Behavioral experiments follow an explicit 4-step empirical protocol: (1) Operationalize a falsifiable catastrophic prediction with 0-100% belief rating, (2) Design a test that drops safety behaviors, (3) Record objective observed outcome, and (4) Re-rate belief (0-100%) to update hot experiential schemas."
+        ),
+    },
+    {
+        "doc_id": "beck-emery-1985-anxiety",
+        "source": "Beck & Emery (1985) · Anxiety Disorders and Phobias: A Cognitive Perspective",
+        "technique": "Threat Overestimation vs. Coping Underestimation (vs. Beck 1979 Depression)",
+        "distortions": ["CATASTROPHIZING", "PANIC"],
+        "text": (
+            "Whereas Beck et al. (1979) formulated depression around loss and the Cognitive Triad (negative schemas of self, world, and future), "
+            "Beck & Emery (1985) formulated anxiety around perceived physical/social danger and systematic underestimation of coping resources. "
+            "Note the strict distinction: the general Cognitive Model links Thought-Emotion-Behavior; Beck's Cognitive Triad specifically denotes negative self-world-future schemas."
+        ),
+    },
 ]
 
 
