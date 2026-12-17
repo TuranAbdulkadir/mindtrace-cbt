@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     # Primary LLM + Voice settings (OpenAI $5 prepaid or free fallbacks)
     llm_mode: str = "openai"
     openai_api_key: str = ""
-    openai_model: str = "gpt-4o-mini"
+    openai_model: str = "gpt-4o"
     openai_stt_model: str = "gpt-4o-mini-transcribe"
     openai_tts_model: str = "gpt-4o-mini-tts"
 

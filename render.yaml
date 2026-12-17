@@ -13,7 +13,7 @@ services:
       - key: LLM_MODE
         value: openai
       - key: OPENAI_MODEL
-        value: gpt-4o-mini
+        value: gpt-4o
       - key: OPENAI_STT_MODEL
         value: gpt-4o-mini-transcribe
       - key: OPENAI_TTS_MODEL
