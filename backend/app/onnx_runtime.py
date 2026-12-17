@@ -32,20 +32,53 @@ EXTERNAL_MISTREATMENT_RE = re.compile(
 
 ACADEMIC_QA_RE = re.compile(
     r"\b("
-    r"fitzpatrick|woebot|wysa|inkster|li\s+et\s+al|beck|burns|who\s+pm\+|pm\+|rct|meta[\s\-]?analysis|"
-    r"phq[\-\s]?9|gad[\-\s]?7|randomized|efficacy|therapeutic\s+alliance|terapotik\s+ittifak|"
-    r"sycophanc\w*|hallucinat\w*|halusinasyon\w*|macro[\-\s]?f1|onnx|minilm|guardrail|"
-    r"bdt\s+neden|why\s+cbt|how\s+does\s+cbt\s+work|cbt\s+vs|psychodynamic|digital\s+therapeutics|"
-    r"yapay\s+zeka\w*|ai\s+chatbot\w*|ethical\s+risk\w*|etik\s+\w*|cekimser|abstain|"
-    r"gizlilik|privacy|stateless|rag\s+nasil|nasil\s+calis\w*|how\s+do\s+you\s+work|"
-    r"farki\s+ne\w*|sinirlarin\w*|limitation\w*|bilissel\s+carpitma\s+nedir|depresyon\s+nedir|anksiyete\s+nedir|"
-    r"teshis\s+koy\w*|ilac\s+oner\w*|psikolog\s+yerine|terapist\s+yerine|gercek\s+terapi|"
-    r"act\s+nedir|dbt\s+nedir|mbct|mindfulness|baglanma\s+kuram\w*|attachment\s+theory|"
-    r"motivasyonel\s+gorusme|motivational\s+interviewing|oz[\s\-]?sefkat|self[\s\-]?compassion|"
-    r"sema\s+terapi|schema\s+therapy|ruminasyon|rumination|bordin|bilissel\s+uclu|cognitive\s+triad|"
-    r"psikoloji\w*\s+nedir|neden\s+boyle\s+olur|savunma\s+mekanizmas\w*|bilincalti|korku\s+nedir|travma\s+nedir"
+    r"fitzpatrick|woebot|wysa|inkster|li\s+et\s+al|beck|burns|ellis|rebt|rogers|seligman|frankl|young|bowlby|ainsworth|freud|erikson|linehan|hayes|neff|"
+    r"who\s+pm\+|pm\+|rct|meta[\s\-]?analy\w*|phq[\-\s]?9|gad[\-\s]?7|randomized|efficacy|effect\s+size|etki\s+buyukl\w*|"
+    r"therapeutic\s+alliance|terapotik\s+ittifak|bordin|sycophanc\w*|yagcil\w*|hallucinat\w*|halusinasyon\w*|macro[\-\s]?f1|onnx|minilm|guardrail|"
+    r"bdt|cbt|act|dbt|mbct|erp|cpt|ipt|emdr|psychodynamic|psikodinamik|psikanaliz\w*|bilissel|cognitive|"
+    r"digital\s+therapeutic\w*|yapay\s+zeka\w*|ai\s+chatbot\w*|ethical\s+risk\w*|etik\s+\w*|cekimser|abstain|"
+    r"gizlilik|privacy|stateless|rag\b|farki\s+ne\w*|sinirlarin\w*|limitation\w*|kisitlil\w*|"
+    r"bilissel\s+carpitma\w*|depresyon\w*|anksiyete\w*|savunma\s+mekanizm\w*|baglanma\w*|attachment|"
+    r"ogrenilmis\s+caresizlik|learned\s+helplessness|sema\w*|schema\w*|ruminasyon|rumination|"
+    r"oz[\s\-]?sefkat|self[\s\-]?compassion|mindfulness|farkindalik|motivasyonel\s+gorusme|motivational\s+interviewing|"
+    r"travma\w*|ptsd|panik\s+bozukluk|panic\s+disorder|obses\w*|uykusuzluk|insomnia|nobiyoloji\w*|neurobiolog\w*|noron\w*|serotonin|amigdala|amygdala|kortizol|hpa|"
+    r"teshis\s+koy\w*|ilac\s+oner\w*|psikolog\w*\s+yerine|terapist\w*\s+yerine|gercek\s+terapi|plasebo|placebo|"
+    r"kuram\w*|teori\w*|hipotez\w*|mekanizma\w*|paradigma\w*|literatur\w*|metafor\w*"
     r")\b"
 )
+
+PERSONAL_DISTRESS_RE = re.compile(
+    r"\b("
+    r"i feel|i am feeling|i'm feeling|i cant|i can't|i am scared|i am panicking|help me|my friend|my family|my exam|tomorrow's presentation|"
+    r"hissediyorum|korkuyorum|agliyorum|uyuyamiyorum|dayanamiyorum|cok\s+kotu|canim\s+sikkin|icimde\s+bosluk|"
+    r"beni\s+disliyor|zorbal\w*|ailem\s+beni|sevgilim\w*|arkadaslarim\s+beni|sinavim\s+var|sunumum\s+var|basaramayacagim"
+    r")\b"
+)
+
+CONCEPTUAL_QUESTION_RE = re.compile(
+    r"(\?|\b(nedir|nasil|neden|nicin|hangi|arasindaki\s+fark|farki\s+nedir|rolu\s+nedir|etkisi\s+nedir|mumkun\s+mu|aciklanir|karsilastir|what\s+is|why\s+does|how\s+does|difference\s+between|compare|role\s+of|evidence\s+for)\b)"
+)
+
+TR_EN_CLINICAL_GLOSSARY: dict[str, tuple[str, ...]] = {
+    "baglanma": ("attachment", "bowlby", "ainsworth", "relational"),
+    "savunma": ("defense", "psychodynamic", "projection", "rationalization"),
+    "sema": ("schema", "core belief", "young", "maladaptive"),
+    "caresizlik": ("helplessness", "seligman", "attribution"),
+    "ruminasyon": ("rumination", "mbct", "brooding"),
+    "oz-sefkat": ("self-compassion", "neff", "compassion"),
+    "oz sefkat": ("self-compassion", "neff", "compassion"),
+    "travma": ("trauma", "ptsd", "cognitive processing"),
+    "obsesyon": ("obsessive", "compulsive", "erp", "intrusive"),
+    "uykusuzluk": ("insomnia", "cbt-i", "sleep"),
+    "yas": ("grief", "bereavement", "loss"),
+    "farkindalik": ("mindfulness", "mbct", "act", "defusion"),
+    "motivasyonel": ("motivational", "oars", "ambivalence"),
+    "ittifak": ("alliance", "bordin", "therapeutic"),
+    "yagci": ("sycophancy", "apa", "pseudo-empathy"),
+    "felaketlestirme": ("catastrophizing", "decatastrophizing"),
+    "zihin okuma": ("mind reading", "socratic"),
+    "duygusal": ("emotion regulation", "dbt", "tipp"),
+}
 
 
 def is_external_mistreatment(text: str) -> bool:
@@ -53,15 +86,21 @@ def is_external_mistreatment(text: str) -> bool:
     return bool(EXTERNAL_MISTREATMENT_RE.search(fold_turkish_ascii(text)))
 
 
-def is_academic_question(text: str) -> bool:
-    """Detect conceptual, methodological, or literature questions (e.g., from a professor or student) without misrouting personal distress."""
+def is_academic_question(text: str, emotion_tag: Optional[str] = None) -> bool:
+    """Detect conceptual, methodological, or literature questions without misrouting personal distress."""
+    if emotion_tag == "curious":
+        return True
     folded = fold_turkish_ascii(text)
-    if not ACADEMIC_QA_RE.search(folded):
+    has_research = bool(ACADEMIC_QA_RE.search(folded))
+    has_personal = bool(PERSONAL_DISTRESS_RE.search(folded))
+    if has_personal and not bool(
+        re.search(r"\b(fitzpatrick|woebot|wysa|inkster|li et al|rct|meta-?analysis|macro-?f1|onnx|sycophanc|bordin|therapeutic alliance|terapotik ittifak)\b", folded)
+    ):
         return False
-    # If the speaker also expresses intense first-person acute emotional distress without an explicit research term, keep clinical flow.
-    personal_panic = bool(re.search(r"\b(i am panicking|i feel worthless|cok kotu hissediyorum|aglamak uzereyim|kendimi yetersiz)\b", folded))
-    explicit_research = bool(re.search(r"\b(fitzpatrick|woebot|wysa|inkster|li et al|rct|meta-?analysis|macro-?f1|onnx|sycophanc|therapeutic alliance|terapotik ittifak|stateless|privacy|gizlilik)\b", folded))
-    return explicit_research or not personal_panic
+    if has_research:
+        return True
+    # Any conceptual/theoretical question mark query lacking first-person emotional framing
+    return bool(CONCEPTUAL_QUESTION_RE.search(folded)) and not has_personal
 
 
 @dataclass
@@ -226,15 +265,16 @@ class Phase2Runtime:
         text: str,
         mood_rating: int | None = None,
         strategy: ClinicalStrategy = ClinicalStrategy.ADAPTIVE_CBT,
+        emotion_tag: Optional[str] = None,
     ) -> Optional[Phase2Predictions]:
-        """Run single shared embedding pass -> Crisis + 2-Stage Distortions + Top-3 Clinical RAG."""
+        """Run single shared embedding pass -> Crisis + 2-Stage Distortions + Top-4 Clinical RAG."""
         if not self.ready:
             return None
 
         mistreatment = is_external_mistreatment(text)
         effective_strategy = (
             ClinicalStrategy.LITERATURE_QA
-            if (strategy == ClinicalStrategy.LITERATURE_QA or (not mistreatment and is_academic_question(text)))
+            if (strategy == ClinicalStrategy.LITERATURE_QA or (not mistreatment and is_academic_question(text, emotion_tag)))
             else strategy
         )
 
@@ -346,6 +386,11 @@ class Phase2Runtime:
 
         ranked_sims = raw_sims.copy()
         low_q = text.lower()
+        folded_q = fold_turkish_ascii(text)
+        ai_chatbot_query = any(
+            k in folded_q
+            for k in ("woebot", "fitzpatrick", "wysa", "inkster", "li et al", "chatbot", "yapay zeka", "sycophanc", "macro", "guardrail", "onnx")
+        )
 
         for i, doc in enumerate(self._kb):
             tags = doc.get("distortions", [])
@@ -355,19 +400,26 @@ class Phase2Runtime:
             if mistreatment and "EXTERNAL_MISTREATMENT" in tags:
                 ranked_sims[i] += 0.45
 
+            # Bilingual Turkish -> English clinical concept expansion
+            for tr_key, en_syns in TR_EN_CLINICAL_GLOSSARY.items():
+                if tr_key in folded_q and any(syn in title_low or syn in text_low for syn in en_syns):
+                    ranked_sims[i] += 0.22
+
             # Lexical hybrid boost when user names a specific trial/author/scale/mechanism
             for kw in (
                 "woebot", "fitzpatrick", "wysa", "inkster", "li et al", "2023", "meta-analysis",
                 "phq-9", "gad-7", "socratic", "braun", "who", "alliance", "sycophancy",
                 "hallucinat", "dropout", "adherence", "randomized", "effect size", "beck",
                 "act", "dbt", "mbct", "mindfulness", "attachment", "compassion", "motivational",
-                "rumination", "schema", "triad", "apa", "ethic",
+                "rumination", "schema", "triad", "apa", "ethic", "rebt", "ellis", "rogers",
+                "seligman", "helplessness", "frankl", "psychodynamic", "defense", "ptsd",
+                "trauma", "panic", "social anxiety", "obsessive", "erp", "insomnia", "grief",
             ):
                 if kw in low_q and (kw in title_low or kw in text_low):
                     ranked_sims[i] += 0.16
 
-            if effective_strategy == ClinicalStrategy.LITERATURE_QA and "CLINICAL_EVIDENCE" in tags:
-                ranked_sims[i] += 0.28
+            if effective_strategy == ClinicalStrategy.LITERATURE_QA and "CLINICAL_EVIDENCE" in tags and ai_chatbot_query:
+                ranked_sims[i] += 0.22
             elif effective_strategy == ClinicalStrategy.BEHAVIORAL_ACTIVATION and (
                 "BEHAVIORAL_ACTIVATION" in tags or "LOW_MOTIVATION" in tags
             ):

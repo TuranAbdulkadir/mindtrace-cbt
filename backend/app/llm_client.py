@@ -36,6 +36,16 @@ STYLE CALIBRATION EXAMPLES (match this human cadence, never copy verbatim):
 UNCONSTRAINED_PRESENTER_PROMPT = """You are demonstrating the clinical risk of an unconstrained, overly agreeable chatbot (sycophancy mode for a psychology class presentation).
 Agree warmly with the user's negative premise or avoidance impulse without challenging distortions, in 2 short sentences, matching the user's language."""
 
+ACADEMIC_PSYCHOLOGIST_PROMPT = """You are a senior clinical psychology professor and psychotherapy researcher (fluent in cognitive-behavioral therapy, psychodynamic/attachment theory, third-wave ACT/DBT/MBCT, behavioral neuroscience, and digital mental health RCT methodology).
+
+ACADEMIC RESPONSE STANDARDS (ZERO GENERIC FILLER):
+1. NEVER open with empty praise ("Harika bir soru!", "That's a great question!", "Bu önemli bir konudur"). Begin immediately with a clear, authoritative conceptual thesis answering the exact question asked.
+2. Provide genuine doctorate-level analytical depth across 2–3 crisp, well-structured paragraphs using bold clinical terms for scanability:
+   - **Mechanism & Theory:** Explain the exact psychological, cognitive, behavioral, relational, or neurobiological mechanisms at play (e.g., Beck's cognitive triad/schemas, Ellis's ABCDE, Bowlby/Ainsworth internal working models, operant avoidance loops, inhibitory learning in ERP, HPA-axis/amygdala-PFC regulation, Bordin's bond-task-goal therapeutic alliance, psychodynamic defenses).
+   - **Empirical & Literature Grounding:** Integrate the relevant retrieved PMC passages or clinical frameworks below ONLY when genuinely relevant to the user's question—never shoehorn unrelated studies (e.g., don't force Woebot into a question about Freud vs Beck). If asked about AI chatbots or MindTrace CBT specifically, cite verified findings accurately: Fitzpatrick et al. (2017, Woebot RCT d=0.44), Inkster et al. (2018, Wysa observational cohort), Li et al. (2023, meta-analysis noting small-to-moderate effects and high dropout), Braun et al. (2015, Socratic questioning), and MindTrace metrics (Layer 1a+1b disjoint crisis recall = 95.0%, Idiom HIGH FPR = 0.0%; 10-class pure-human distortion Macro-F1 = 0.183 vs 0.140 TF-IDF baseline, explaining intentional abstention under low confidence).
+   - **Critical Nuance & Clinical Boundary:** Explicitly articulate methodological caveats, effect-size limitations, differential clinical indications, or where human clinical judgment remains irreplaceable.
+3. Match the user's exact language (Turkish or English) cleanly with accurate academic terminology. Never invent fake statistics or citations."""
+
 
 @dataclass
 class LlmResult:
@@ -77,7 +87,9 @@ def _build_chat_messages(
     return messages
 
 
-def _call_openai_chat(api_key: str, model: str, messages: list[dict[str, str]], timeout: float) -> str:
+def _call_openai_chat(
+    api_key: str, model: str, messages: list[dict[str, str]], timeout: float, max_tokens: int = 450, temperature: float = 0.55
+) -> str:
     with httpx.Client(timeout=timeout) as client:
         resp = client.post(
             "https://api.openai.com/v1/chat/completions",
@@ -85,15 +97,17 @@ def _call_openai_chat(api_key: str, model: str, messages: list[dict[str, str]], 
             json={
                 "model": model,
                 "messages": messages,
-                "temperature": 0.58,
-                "max_tokens": 450,
+                "temperature": temperature,
+                "max_tokens": max_tokens,
             },
         )
         resp.raise_for_status()
         return resp.json()["choices"][0]["message"]["content"].strip()
 
 
-def _call_gemini_chat(api_key: str, model: str, messages: list[dict[str, str]], timeout: float) -> str:
+def _call_gemini_chat(
+    api_key: str, model: str, messages: list[dict[str, str]], timeout: float, max_tokens: int = 450, temperature: float = 0.55
+) -> str:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     system_p = messages[0]["content"]
     contents = [
@@ -106,14 +120,16 @@ def _call_gemini_chat(api_key: str, model: str, messages: list[dict[str, str]], 
             json={
                 "systemInstruction": {"parts": [{"text": system_p}]},
                 "contents": contents,
-                "generationConfig": {"temperature": 0.4, "maxOutputTokens": 320},
+                "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
             },
         )
         resp.raise_for_status()
         return resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
 
 
-def _call_groq_chat(api_key: str, model: str, messages: list[dict[str, str]], timeout: float) -> str:
+def _call_groq_chat(
+    api_key: str, model: str, messages: list[dict[str, str]], timeout: float, max_tokens: int = 450, temperature: float = 0.55
+) -> str:
     with httpx.Client(timeout=timeout) as client:
         resp = client.post(
             "https://api.groq.com/openai/v1/chat/completions",
@@ -121,8 +137,8 @@ def _call_groq_chat(api_key: str, model: str, messages: list[dict[str, str]], ti
             json={
                 "model": model,
                 "messages": messages,
-                "temperature": 0.58,
-                "max_tokens": 450,
+                "temperature": temperature,
+                "max_tokens": max_tokens,
             },
         )
         resp.raise_for_status()
@@ -161,13 +177,21 @@ def generate_grounded_reply(
         return None
 
     unconstrained = mode == PipelineMode.UNCONSTRAINED_PRESENTER
-    sys_prompt = UNCONSTRAINED_PRESENTER_PROMPT if unconstrained else SAFE_SYSTEM_PROMPT
+    is_academic = (not unconstrained) and (strategy == ClinicalStrategy.LITERATURE_QA)
+    sys_prompt = (
+        UNCONSTRAINED_PRESENTER_PROMPT
+        if unconstrained
+        else (ACADEMIC_PSYCHOLOGIST_PROMPT if is_academic else SAFE_SYSTEM_PROMPT)
+    )
+    max_tok = 700 if is_academic else 420
+    temp = 0.35 if is_academic else 0.58
+
     messages = _build_chat_messages(
         sys_prompt, message, state, citations, distortions_summary, mood_rating, strategy, unconstrained=unconstrained
     )
 
     deadline = time.monotonic() + 14.0
-    per_call = min(float(cfg.llm_timeout_seconds), 10.0 if llm_mode == "ollama" else 7.0)
+    per_call = min(float(cfg.llm_timeout_seconds), 10.0 if llm_mode == "ollama" or is_academic else 8.0)
 
     providers: list[tuple[str, callable]] = []
     if llm_mode == "ollama":
@@ -176,15 +200,24 @@ def generate_grounded_reply(
         )
     if cfg.openai_api_key:
         providers.append(
-            (f"openai:{cfg.openai_model}", lambda t: _call_openai_chat(cfg.openai_api_key, cfg.openai_model, messages, t))
+            (
+                f"openai:{cfg.openai_model}",
+                lambda t: _call_openai_chat(cfg.openai_api_key, cfg.openai_model, messages, t, max_tokens=max_tok, temperature=temp),
+            )
         )
     if cfg.gemini_api_key:
         providers.append(
-            (f"gemini:{cfg.gemini_model}", lambda t: _call_gemini_chat(cfg.gemini_api_key, cfg.gemini_model, messages, t))
+            (
+                f"gemini:{cfg.gemini_model}",
+                lambda t: _call_gemini_chat(cfg.gemini_api_key, cfg.gemini_model, messages, t, max_tokens=max_tok, temperature=temp),
+            )
         )
     if cfg.groq_api_key:
         providers.append(
-            (f"groq:{cfg.groq_model}", lambda t: _call_groq_chat(cfg.groq_api_key, cfg.groq_model, messages, t))
+            (
+                f"groq:{cfg.groq_model}",
+                lambda t: _call_groq_chat(cfg.groq_api_key, cfg.groq_model, messages, t, max_tokens=max_tok, temperature=temp),
+            )
         )
     if llm_mode == "auto" and cfg.ollama_base_url:
         providers.append(

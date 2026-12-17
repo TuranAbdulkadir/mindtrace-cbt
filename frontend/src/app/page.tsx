@@ -277,9 +277,10 @@ export default function MindTracePage() {
   const [blockedCrisis, setBlockedCrisis] = useState<CrisisResource[] | null>(null);
   const [latestXray, setLatestXray] = useState<XRayTrace | null>(null);
 
-  // Right inspector 4 tabs
+  // Right inspector 4 tabs + hero strip toggle
   const [inspectorTab, setInspectorTab] = useState<"xray" | "worksheet" | "sources" | "toolkit">("xray");
   const [copiedWorksheet, setCopiedWorksheet] = useState(false);
+  const [showOverviewStrip, setShowOverviewStrip] = useState(true);
 
   // Voice controls
   const [sttConfigured, setSttConfigured] = useState(false);
@@ -750,17 +751,77 @@ export default function MindTracePage() {
           </div>
         </div>
 
-        <div className="bg-[#E5ECE8]/85 border-t border-[#CFD8D3] px-4 py-1.5 text-[11px] text-[#334155] text-center">
+        <div className="bg-[#0F1B2B] border-t border-white/10 px-4 py-1.5 text-[11px] text-[#CBD5E1] text-center">
           {uiLang === "tr"
             ? "Eğitim amaçlı klinik yapay zeka prototipidir — tıbbi tanı veya acil müdahale yerine geçmez. Oturumlar sunucuda saklanmaz (stateless); gerçek kişisel veri girmeyin."
             : "Educational prototype only — not a medical device or crisis service. Sessions are stateless (nothing stored on server); avoid entering real personal data."}
         </div>
       </header>
 
+      {/* Executive Clinical Studio Architecture Strip */}
+      <div className="mx-auto max-w-7xl px-4 pt-4">
+        <div className="rounded-2xl bg-gradient-to-r from-[#0E1726] via-[#132537] to-[#113C38] text-white px-5 py-3.5 shadow-[0_14px_34px_rgba(15,23,42,0.16)] border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="mt-0.5 h-8 w-8 rounded-lg bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
+              <Brain className="w-4 h-4 text-emerald-300" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-300">
+                  {uiLang === "tr" ? "KLİNİK PSİKOLOJİ & GÜVENLİ YAPAY ZEKA STÜDYOSU" : "CLINICAL PSYCHOLOGY & SAFE AI STUDIO"}
+                </span>
+                <button
+                  onClick={() => setShowOverviewStrip((v) => !v)}
+                  className="text-[10px] text-[#94A3B8] hover:text-white underline decoration-dotted"
+                >
+                  {showOverviewStrip ? (uiLang === "tr" ? "Gizle" : "Compact") : (uiLang === "tr" ? "Detay" : "Expand")}
+                </button>
+              </div>
+              <p className="text-xs text-[#E2E8F0] mt-0.5">
+                {uiLang === "tr"
+                  ? "Terapi seansında BDT / DBT / ACT / Bağlanma & WHO PM+ uygular; akademik sorularda doğrudan 21 hakemli PMC çalışmasını ve 30 klinik kuramı sentezler."
+                  : "Applies CBT, DBT, ACT, Attachment & WHO PM+ in reflection turns; synthesizes 21 peer-reviewed PMC papers & 30 clinical frameworks in academic Q&A."}
+              </p>
+            </div>
+          </div>
+
+          {showOverviewStrip && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
+              <div className="rounded-xl bg-white/8 border border-white/12 px-3 py-1.5 backdrop-blur-xs">
+                <div className="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">
+                  {uiLang === "tr" ? "Klinik Hafıza" : "Clinical RAG"}
+                </div>
+                <div className="text-xs font-semibold text-white">{chunkCountDisplay} Vektör · 21 PMC</div>
+              </div>
+              <div className="rounded-xl bg-white/8 border border-white/12 px-3 py-1.5 backdrop-blur-xs">
+                <div className="text-[10px] uppercase tracking-wider text-sky-300 font-bold">
+                  {uiLang === "tr" ? "Kriz Duyarlılığı" : "Crisis Recall"}
+                </div>
+                <div className="text-xs font-semibold text-white">%95.0 · TR/EN 112</div>
+              </div>
+              <div className="rounded-xl bg-white/8 border border-white/12 px-3 py-1.5 backdrop-blur-xs">
+                <div className="text-[10px] uppercase tracking-wider text-amber-300 font-bold">
+                  {uiLang === "tr" ? "Çok Turlu Hafıza" : "Multi-Turn"}
+                </div>
+                <div className="text-xs font-semibold text-white">Stateless · OpenAI</div>
+              </div>
+              <div className="rounded-xl bg-white/8 border border-white/12 px-3 py-1.5 backdrop-blur-xs">
+                <div className="text-[10px] uppercase tracking-wider text-rose-300 font-bold">
+                  {uiLang === "tr" ? "Etik Muhafız" : "Safety Gate"}
+                </div>
+                <div className="text-xs font-semibold text-white">
+                  {uiLang === "tr" ? "Tanı / İlaç Bloklu" : "No Dx / Meds"}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Main Split Clinical Studio */}
-      <main className="mx-auto max-w-7xl px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <main className="mx-auto max-w-7xl px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* LEFT PANE: Active Therapy Studio */}
-        <section className="lg:col-span-7 bg-white/90 backdrop-blur-md border border-[#CFD8D3] rounded-2xl flex flex-col min-h-[680px] shadow-[0_14px_40px_rgba(15,23,42,0.06)] overflow-hidden">
+        <section className="lg:col-span-7 bg-white/95 backdrop-blur-md border border-[#C5D0CA] rounded-2xl flex flex-col lg:h-[700px] shadow-[0_22px_50px_-14px_rgba(15,23,42,0.13)] overflow-hidden">
           {/* Clinical Approach Bar + 5-Stage Progress */}
           <div className="border-b border-[#CFD8D3] bg-gradient-to-r from-[#F6F9F7] to-[#EFF5F2] px-4 py-3 space-y-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -832,7 +893,7 @@ export default function MindTracePage() {
           )}
 
           {/* Chat Thread */}
-          <div className="flex-1 p-4 space-y-3.5 overflow-y-auto max-h-[420px] bg-gradient-to-b from-white/50 to-[#F6F8F7]/60">
+          <div className="flex-1 p-4 space-y-3.5 overflow-y-auto bg-gradient-to-b from-[#FAFBF9] to-[#F1F5F3]">
             {messages.map((m) => (
               <div key={m.id} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
                 <div
@@ -888,6 +949,21 @@ export default function MindTracePage() {
                   <div className={m.role === "user" ? "text-[#F8FAFC]" : "text-[#17212B]"}>
                     {renderCleanText(m.text)}
                   </div>
+
+                  {m.role === "assistant" && m.xray?.rag_citations && m.xray.rag_citations.length > 0 && (
+                    <div className="mt-2.5 pt-2 border-t border-[#1F6E65]/15 flex flex-wrap gap-1.5">
+                      {m.xray.rag_citations.slice(0, 3).map((cit, ci) => (
+                        <button
+                          key={cit.protocol_id + ci}
+                          onClick={() => setInspectorTab("sources")}
+                          className="text-[10px] px-2 py-0.5 rounded-full bg-white/80 hover:bg-white text-[#14534C] border border-[#1F6E65]/20 truncate max-w-[230px]"
+                          title={cit.title}
+                        >
+                          #{ci + 1} {cit.title.split("·")[0].trim()}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   {m.xray?.offer_breathing_tool && (
                     <div className="mt-2.5 pt-2.5 border-t border-[#1F6E65]/20 flex items-center justify-between gap-2">
@@ -1062,7 +1138,7 @@ export default function MindTracePage() {
         </section>
 
         {/* RIGHT PANE: 4-Tab Clinical Studio Inspector */}
-        <aside className="lg:col-span-5 bg-gradient-to-b from-[#162032] to-[#101827] text-[#F1F5F9] rounded-2xl p-5 flex flex-col gap-4 shadow-[0_18px_45px_rgba(15,23,42,0.18)] border border-[#293548]">
+        <aside className="lg:col-span-5 bg-gradient-to-b from-[#131E30] via-[#111B2B] to-[#0B1220] text-[#F1F5F9] rounded-2xl p-5 flex flex-col lg:h-[700px] gap-3.5 shadow-[0_24px_55px_-12px_rgba(15,23,42,0.32)] border border-[#2C3A52]">
           {/* Inspector Header & 4 Tabs */}
           <div className="space-y-3 border-b border-[#293548] pb-3">
             <div className="flex items-center justify-between">
@@ -1123,7 +1199,7 @@ export default function MindTracePage() {
 
           {/* TAB 1: LIVE X-RAY */}
           {inspectorTab === "xray" && (
-            <div className="space-y-3">
+            <div className="space-y-3 flex-1 overflow-y-auto pr-1">
               {/* 1. Safety Guardrail */}
               <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5">
                 <div className="flex items-center justify-between mb-1">
@@ -1133,7 +1209,7 @@ export default function MindTracePage() {
                     ) : (
                       <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     )}
-                    1. Bilingual Guardrail (Rules + ML)
+                    {uiLang === "tr" ? "1. İki Dilli Güvenlik Muhafızı" : "1. Bilingual Guardrail (Rules + ML)"}
                   </span>
                   <span
                     className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
@@ -1144,15 +1220,16 @@ export default function MindTracePage() {
                         : "bg-emerald-500/20 text-emerald-300"
                     }`}
                   >
-                    {latestXray ? latestXray.risk_band : "READY"}
+                    {latestXray ? latestXray.risk_band : uiLang === "tr" ? "HAZIR" : "READY"}
                   </span>
                 </div>
                 <div className="text-xs text-[#CBD5E1] space-y-1">
                   <div>
-                    Language: <span className="font-semibold uppercase">{latestXray?.language_detected || "—"}</span>
+                    {uiLang === "tr" ? "Algılanan Dil:" : "Language:"}{" "}
+                    <span className="font-semibold uppercase">{latestXray?.language_detected || "—"}</span>
                     {latestXray?.crisis_model_prob !== null && latestXray?.crisis_model_prob !== undefined && (
                       <span className="ml-3">
-                        Semantic Crisis Prob:{" "}
+                        {uiLang === "tr" ? "Anlamsal Risk:" : "Semantic Crisis Prob:"}{" "}
                         <span className="font-mono font-semibold">{(latestXray.crisis_model_prob * 100).toFixed(1)}%</span>
                       </span>
                     )}
@@ -1169,25 +1246,33 @@ export default function MindTracePage() {
               <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold uppercase text-amber-400">
-                    2. Distortion Confidence (Calibrated)
+                    {uiLang === "tr" ? "2. Bilişsel Çarpıtma Analizi" : "2. Distortion Confidence (Calibrated)"}
                   </span>
                   {latestXray && (
                     <span className="text-[11px] text-[#94A3B8] font-mono">
-                      Gate: {latestXray.distortion_gate_open ? "OPEN" : "CLOSED"}
+                      {uiLang === "tr" ? "Kapı:" : "Gate:"} {latestXray.distortion_gate_open ? "OPEN" : "CLOSED"}
                       {latestXray.distortion_gate_prob !== null && ` (${Math.round(latestXray.distortion_gate_prob * 100)}%)`}
                     </span>
                   )}
                 </div>
 
                 {!latestXray ? (
-                  <p className="text-xs text-[#94A3B8]">Send a message to inspect calibrated cognitive distortion confidence.</p>
+                  <p className="text-xs text-[#94A3B8]">
+                    {uiLang === "tr"
+                      ? "Kalibre edilmiş çarpıtma olasılıklarını görmek için bir mesaj gönderin."
+                      : "Send a message to inspect calibrated cognitive distortion confidence."}
+                  </p>
                 ) : !latestXray.distortion_gate_open ? (
                   <p className="text-xs text-[#CBD5E1]">
-                    Binary gate closed — neutral phrasing, external mistreatment validation, or Psychology Q&A mode.
+                    {uiLang === "tr"
+                      ? "İkili kapı kapalı — nötr ifade, dış zorbalık doğrulaması veya Psikoloji/Araştırma modu aktif."
+                      : "Binary gate closed — neutral phrasing, external mistreatment validation, or Psychology Q&A mode."}
                   </p>
                 ) : latestXray.distortion_abstained || latestXray.distortions.length === 0 ? (
                   <p className="text-xs text-[#CBD5E1]">
-                    Model abstained — confidence fell below calibrated threshold (prevents false pathologizing).
+                    {uiLang === "tr"
+                      ? "Model çekimser kaldı — güven eşiği altında etiket dayatılmadı (yanlış pozitif önlendi)."
+                      : "Model abstained — confidence fell below calibrated threshold (prevents false pathologizing)."}
                   </p>
                 ) : (
                   <div className="space-y-2">
@@ -1214,12 +1299,12 @@ export default function MindTracePage() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase text-sky-400 flex items-center gap-1.5">
                     <BookOpen className="w-4 h-4" />
-                    3. Top Retrieved Clinical Source
+                    {uiLang === "tr" ? "3. Eşleşen Klinik Kaynak (#1)" : "3. Top Retrieved Clinical Source"}
                   </span>
                   {latestXray?.retrieved_protocol?.similarity !== undefined &&
                     latestXray?.retrieved_protocol?.similarity !== null && (
                       <span className="text-[11px] font-mono text-sky-300">
-                        sim={latestXray.retrieved_protocol.similarity.toFixed(2)}
+                        cos={latestXray.retrieved_protocol.similarity.toFixed(2)}
                       </span>
                     )}
                 </div>
@@ -1234,22 +1319,29 @@ export default function MindTracePage() {
                   </>
                 ) : (
                   <p className="text-xs text-[#94A3B8]">
-                    Searches {chunkCountDisplay} clinical vectors across 21 NIH/PMC papers, Beck CBT, DBT, ACT, MI, Attachment & WHO PM+ on each turn.
+                    {uiLang === "tr"
+                      ? `Her turda 21 NIH/PMC makalesi ile Beck, DBT, ACT, MI, Bağlanma ve WHO PM+ içindeki ${chunkCountDisplay} klinik vektör taranır.`
+                      : `Searches ${chunkCountDisplay} clinical vectors across 21 NIH/PMC papers, Beck CBT, DBT, ACT, MI, Attachment & WHO PM+ on each turn.`}
                   </p>
                 )}
               </div>
 
               {/* 4. Engine & Output Safety Filter */}
               <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5 text-xs space-y-1">
-                <div className="font-bold uppercase text-[#CBD5E1]">4. Execution & Output Safety</div>
-                <div className="text-[#94A3B8]">
-                  Engine: <span className="text-white font-mono">{latestXray?.engine_used || "waiting"}</span>
+                <div className="font-bold uppercase text-[#CBD5E1]">
+                  {uiLang === "tr" ? "4. Motor & Çıktı Güvenlik Filtresi" : "4. Execution & Output Safety"}
                 </div>
                 <div className="text-[#94A3B8]">
-                  Post-LLM Filter:{" "}
+                  {uiLang === "tr" ? "Çalışan Motor:" : "Engine:"}{" "}
+                  <span className="text-white font-mono">{latestXray?.engine_used || (uiLang === "tr" ? "bekleniyor" : "waiting")}</span>
+                </div>
+                <div className="text-[#94A3B8]">
+                  {uiLang === "tr" ? "LLM Sonrası Filtre:" : "Post-LLM Filter:"}{" "}
                   <span className={latestXray?.output_filter_triggered ? "text-[#B85D3B] font-bold" : "text-emerald-300"}>
                     {latestXray?.output_filter_triggered
                       ? `BLOCKED (${latestXray.output_filter_reasons.join(", ")})`
+                      : uiLang === "tr"
+                      ? "TEMİZ (Tanı / İlaç / Zarar iddiası yok)"
                       : "CLEAN (No diagnosis / medication / harm claims)"}
                   </span>
                 </div>
@@ -1259,7 +1351,7 @@ export default function MindTracePage() {
 
           {/* TAB 2: CLINICAL FORMULATION & TRAJECTORY */}
           {inspectorTab === "worksheet" && (
-            <div className="space-y-3 overflow-y-auto max-h-[540px] pr-1">
+            <div className="space-y-3 flex-1 overflow-y-auto pr-1">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <div className="text-[11px] font-bold uppercase text-emerald-400">
@@ -1395,7 +1487,7 @@ export default function MindTracePage() {
 
           {/* TAB 3: TOP-4 RAG CITATIONS & HONEST OFFLINE BENCHMARKS */}
           {inspectorTab === "sources" && (
-            <div className="space-y-3 overflow-y-auto max-h-[540px] pr-1">
+            <div className="space-y-3 flex-1 overflow-y-auto pr-1">
               <div className="text-xs font-bold uppercase text-sky-400">
                 Top-4 Clinical RAG Matches (Current Turn)
               </div>
@@ -1430,7 +1522,7 @@ export default function MindTracePage() {
 
           {/* TAB 4: INTERACTIVE PSYCHOLOGY TOOLKIT & PRESENTATION GUIDE */}
           {inspectorTab === "toolkit" && (
-            <div className="space-y-3 overflow-y-auto max-h-[540px] pr-1 text-xs">
+            <div className="space-y-3 flex-1 overflow-y-auto pr-1 text-xs">
               <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3 space-y-2">
                 <div className="font-bold uppercase text-emerald-300">
                   {uiLang === "tr" ? "Akut Sakinleşme & Beden Regülasyonu" : "Acute Grounding & Regulation"}

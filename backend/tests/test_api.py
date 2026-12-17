@@ -434,3 +434,26 @@ def test_turkish_ambiguous_self_harm_triggers_medium_clarification():
     assert d["session_state"]["pending_crisis_clarification"] is True
 
 
+def test_universal_psychology_question_routes_cleanly_to_rag_qa():
+    rate_limiter._hits.clear()
+    rate_limiter._global_hits.clear()
+    for q in [
+        "Bilişsel çarpıtmaların oluşumunda erken dönem şemaların rolü nedir?",
+        "Freud'un bastırma mekanizması ile modern bilişsel kaçınma arasındaki fark nedir?",
+    ]:
+        token, state = _new_session()
+        r = client.post("/chat", json={
+            "message": q,
+            "session_token": token,
+            "mood_rating": 4,
+            "strategy": "adaptive_cbt",
+            "session_state": state,
+        })
+        assert r.status_code == 200
+        d = r.json()
+        assert d["xray"]["distortion_gate_open"] is False
+        assert len(d["xray"]["rag_citations"]) == 4
+        assert d["session_state"]["stage"] == "mood_check"
+
+
+

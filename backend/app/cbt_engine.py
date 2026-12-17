@@ -128,7 +128,7 @@ def run_cbt_turn(
         external_mistreatment = is_external_mistreatment(message)
         effective_strategy = (
             ClinicalStrategy.LITERATURE_QA
-            if (strategy == ClinicalStrategy.LITERATURE_QA or (not external_mistreatment and is_academic_question(message)))
+            if (strategy == ClinicalStrategy.LITERATURE_QA or (not external_mistreatment and is_academic_question(message, next_state.emotion_tag)))
             else strategy
         )
         distortions = []

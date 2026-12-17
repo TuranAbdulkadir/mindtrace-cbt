@@ -8,16 +8,15 @@
 }
 
 body {
-  color: #17212b;
+  color: #131c26;
   font-family: var(--font-sans);
-  background-color: #eef2ef;
+  background-color: #dce4e0;
   background-image:
-    radial-gradient(900px 520px at 8% -4%, rgba(31, 110, 101, 0.14), transparent 62%),
-    radial-gradient(760px 480px at 94% 6%, rgba(16, 42, 67, 0.10), transparent 60%),
-    radial-gradient(680px 520px at 52% 100%, rgba(180, 120, 74, 0.08), transparent 65%),
-    linear-gradient(to right, rgba(31, 110, 101, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 110, 101, 0.032) 1px, transparent 1px);
-  background-size: auto, auto, auto, 36px 36px, 36px 36px;
+    radial-gradient(1050px 580px at 0% 0%, rgba(18, 92, 84, 0.20), transparent 62%),
+    radial-gradient(920px 540px at 100% 0%, rgba(15, 29, 48, 0.18), transparent 60%),
+    radial-gradient(840px 560px at 50% 100%, rgba(164, 108, 68, 0.12), transparent 68%),
+    radial-gradient(rgba(19, 36, 52, 0.085) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
   background-attachment: fixed;
 }
 

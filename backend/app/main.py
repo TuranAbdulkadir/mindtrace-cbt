@@ -195,9 +195,14 @@ def chat(req: ChatRequest, cfg: Settings = Depends(get_settings)) -> ChatRespons
         pending_clarification=req.session_state.pending_crisis_clarification,
     )
 
-    # Layer 1b: Shared ONNX semantic embedding inference (crisis + distortions + Top-3 RAG)
+    # Layer 1b: Shared ONNX semantic embedding inference (crisis + distortions + Top-4 RAG)
     ml_pred = (
-        ml_runtime.predict(req.message, mood_rating=req.mood_rating, strategy=req.strategy)
+        ml_runtime.predict(
+            req.message,
+            mood_rating=req.mood_rating,
+            strategy=req.strategy,
+            emotion_tag=req.emotion_tag or req.session_state.emotion_tag,
+        )
         if ml_runtime.ready
         else None
     )
