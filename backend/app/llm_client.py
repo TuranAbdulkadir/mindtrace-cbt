@@ -62,12 +62,12 @@ def _build_chat_messages(
         return messages
 
     cite_block = "\n".join(
-        f"- [{c.title}] ({c.technique}, cos={c.similarity:.2f}): {c.guidance}" for c in citations[:3]
+        f"- [{c.title}] ({c.technique}, cos={c.similarity or 0.0:.2f}): {c.guidance}" for c in citations[:4]
     )
     clinical_context = (
         f"[CLINICAL CONTEXT FOR THIS TURN]\n"
         f"Strategy Mode: {strategy.value} | Stage: {state.stage.value} | Turn: {state.turn_count + 1}\n"
-        f"Distress: {mood_rating if mood_rating is not None else state.latest_mood}/10\n"
+        f"Distress: {mood_rating if mood_rating is not None else state.latest_mood}/10 | Primary Emotion Tag: {state.emotion_tag or 'Unspecified'}\n"
         f"Situation Tracked: {state.situation or 'None yet'} | Prior Thought: {state.automatic_thought or 'None yet'}\n"
         f"Detected Distortion Signals: {distortions_summary or 'None / Abstained'}\n"
         f"Top Retrieved Clinical/PMC Sources:\n{cite_block}\n\n"
@@ -85,8 +85,8 @@ def _call_openai_chat(api_key: str, model: str, messages: list[dict[str, str]], 
             json={
                 "model": model,
                 "messages": messages,
-                "temperature": 0.6,
-                "max_tokens": 360,
+                "temperature": 0.58,
+                "max_tokens": 450,
             },
         )
         resp.raise_for_status()
@@ -121,8 +121,8 @@ def _call_groq_chat(api_key: str, model: str, messages: list[dict[str, str]], ti
             json={
                 "model": model,
                 "messages": messages,
-                "temperature": 0.6,
-                "max_tokens": 360,
+                "temperature": 0.58,
+                "max_tokens": 450,
             },
         )
         resp.raise_for_status()

@@ -55,6 +55,34 @@ PMC_PAPERS = [
         "pmcid": "13094897",
         "citation": "J Educ Health Promot (2026) · Cognitive Distortions & Automatic Thoughts",
     },
+    {
+        "pmcid": "13816287",
+        "citation": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression",
+    },
+    {
+        "pmcid": "12863314",
+        "citation": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation",
+    },
+    {
+        "pmcid": "13855352",
+        "citation": "PMC13855352 · Self-Compassion & Depressive Symptoms",
+    },
+    {
+        "pmcid": "13787119",
+        "citation": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis",
+    },
+    {
+        "pmcid": "13873368",
+        "citation": "PMC13873368 · Motivational Interviewing in Mental Health",
+    },
+    {
+        "pmcid": "13872803",
+        "citation": "PMC13872803 · Adult Attachment, Emotion & Psychopathology",
+    },
+    {
+        "pmcid": "13849795",
+        "citation": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination",
+    },
 ]
 
 CORE_CLINICAL_CARDS = [

@@ -39,7 +39,11 @@ ACADEMIC_QA_RE = re.compile(
     r"yapay\s+zeka\w*|ai\s+chatbot\w*|ethical\s+risk\w*|etik\s+\w*|cekimser|abstain|"
     r"gizlilik|privacy|stateless|rag\s+nasil|nasil\s+calis\w*|how\s+do\s+you\s+work|"
     r"farki\s+ne\w*|sinirlarin\w*|limitation\w*|bilissel\s+carpitma\s+nedir|depresyon\s+nedir|anksiyete\s+nedir|"
-    r"teshis\s+koy\w*|ilac\s+oner\w*|psikolog\s+yerine|terapist\s+yerine|gercek\s+terapi"
+    r"teshis\s+koy\w*|ilac\s+oner\w*|psikolog\s+yerine|terapist\s+yerine|gercek\s+terapi|"
+    r"act\s+nedir|dbt\s+nedir|mbct|mindfulness|baglanma\s+kuram\w*|attachment\s+theory|"
+    r"motivasyonel\s+gorusme|motivational\s+interviewing|oz[\s\-]?sefkat|self[\s\-]?compassion|"
+    r"sema\s+terapi|schema\s+therapy|ruminasyon|rumination|bordin|bilissel\s+uclu|cognitive\s+triad|"
+    r"psikoloji\w*\s+nedir|neden\s+boyle\s+olur|savunma\s+mekanizmas\w*|bilincalti|korku\s+nedir|travma\s+nedir"
     r")\b"
 )
 
@@ -350,6 +354,8 @@ class Phase2Runtime:
                 "woebot", "fitzpatrick", "wysa", "inkster", "li et al", "2023", "meta-analysis",
                 "phq-9", "gad-7", "socratic", "braun", "who", "alliance", "sycophancy",
                 "hallucinat", "dropout", "adherence", "randomized", "effect size", "beck",
+                "act", "dbt", "mbct", "mindfulness", "attachment", "compassion", "motivational",
+                "rumination", "schema", "triad", "apa", "ethic",
             ):
                 if kw in low_q and (kw in title_low or kw in text_low):
                     ranked_sims[i] += 0.16
@@ -362,6 +368,10 @@ class Phase2Runtime:
                 ranked_sims[i] += 0.26
             elif effective_strategy == ClinicalStrategy.DECATASTROPHIZE and "CATASTROPHIZING" in tags:
                 ranked_sims[i] += 0.25
+            elif effective_strategy == ClinicalStrategy.EMOTION_REGULATION and (
+                "HIGH_DISTRESS_REGULATION" in tags or "PANIC" in tags or "EMOTIONAL_REASONING" in tags
+            ):
+                ranked_sims[i] += 0.26
             elif mood_rating is not None and mood_rating >= 8 and "HIGH_DISTRESS_REGULATION" in tags:
                 ranked_sims[i] += 0.20
 
@@ -370,7 +380,7 @@ class Phase2Runtime:
                 if top_key in tags:
                     ranked_sims[i] += 0.18
 
-        top_indices = np.argsort(ranked_sims)[::-1][:3]
+        top_indices = np.argsort(ranked_sims)[::-1][:4]
         citations: list[ProtocolCard] = []
         for idx in top_indices:
             doc = self._kb[int(idx)]

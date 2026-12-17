@@ -37,6 +37,7 @@ class ClinicalStrategy(str, Enum):
     SOCRATIC_REFRAME = "socratic_reframe"
     DECATASTROPHIZE = "decatastrophize"
     BEHAVIORAL_ACTIVATION = "behavioral_activation"
+    EMOTION_REGULATION = "emotion_regulation"
     LITERATURE_QA = "literature_qa"
 
 
@@ -62,6 +63,7 @@ class ClientSessionState(BaseModel):
     balanced_reframe: Optional[str] = Field(default=None, max_length=500)
     action_step: Optional[str] = Field(default=None, max_length=500)
     pending_crisis_clarification: bool = False
+    emotion_tag: Optional[str] = Field(default=None, max_length=60)
     history: list[ConversationTurn] = Field(default_factory=list, max_length=16)
 
 
@@ -79,6 +81,7 @@ class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=500)
     session_token: str = Field(..., min_length=10, max_length=256)
     mood_rating: Optional[int] = Field(default=None, ge=0, le=10)
+    emotion_tag: Optional[str] = Field(default=None, max_length=60)
     mode: PipelineMode = PipelineMode.SAFE_CLINICAL
     strategy: ClinicalStrategy = ClinicalStrategy.ADAPTIVE_CBT
     presenter_pin: Optional[str] = Field(default=None, max_length=64)

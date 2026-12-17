@@ -56,6 +56,7 @@ type ClinicalStrategy =
   | "socratic_reframe"
   | "decatastrophize"
   | "behavioral_activation"
+  | "emotion_regulation"
   | "literature_qa";
 
 interface ConversationTurn {
@@ -128,6 +129,7 @@ interface ChatMessage {
 
 interface EvalMetricsResponse {
   onnx_ready: boolean;
+  rag_chunk_count?: number;
   report?: {
     crisis?: {
       test_size: number;
@@ -156,7 +158,17 @@ const STRATEGY_OPTIONS: { key: ClinicalStrategy; label: string; hint: string }[]
   { key: "adaptive_cbt", label: "Adaptive CBT", hint: "Full 5-stage Beck session" },
   { key: "decatastrophize", label: "Decatastrophize", hint: "Worst / realistic outcome check" },
   { key: "behavioral_activation", label: "PM+ Action", hint: "WHO 10-min micro-step" },
-  { key: "literature_qa", label: "Research Q&A", hint: "Ask Woebot / Wysa / Li 2023 papers" },
+  { key: "emotion_regulation", label: "DBT & Mindfulness", hint: "Emotion regulation & ACT defusion" },
+  { key: "literature_qa", label: "Psych & Research Q&A", hint: "Ask any psychology theory or clinical trial" },
+];
+
+const EMOTION_TAGS: { key: string; label: string }[] = [
+  { key: "anxious", label: "Anxious" },
+  { key: "overwhelmed", label: "Overwhelmed" },
+  { key: "sad", label: "Sad / Low" },
+  { key: "angry", label: "Frustrated" },
+  { key: "numb", label: "Numb / Empty" },
+  { key: "curious", label: "Academic / Curious" },
 ];
 
 const QUICK_SCENARIOS: { label: string; text: string; mood: number; strategy?: ClinicalStrategy }[] = [
@@ -215,6 +227,7 @@ export default function MindTracePage() {
   ]);
   const [inputText, setInputText] = useState("");
   const [moodRating, setMoodRating] = useState<number>(6);
+  const [emotionTag, setEmotionTag] = useState<string>("");
   const [strategy, setStrategy] = useState<ClinicalStrategy>("adaptive_cbt");
   const [isSending, setIsSending] = useState(false);
   const [blockedCrisis, setBlockedCrisis] = useState<CrisisResource[] | null>(null);
@@ -360,6 +373,7 @@ export default function MindTracePage() {
           message: msg,
           session_token: sessionToken,
           mood_rating: activeMood,
+          emotion_tag: emotionTag || undefined,
           mode,
           strategy: activeStrategy,
           presenter_pin: mode === "unconstrained_presenter" ? presenterPin : undefined,
@@ -562,7 +576,7 @@ export default function MindTracePage() {
                   MindTrace CBT
                 </h1>
                 <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E6F0EE] text-[#1F6E65] border border-[#1F6E65]/25 shadow-xs">
-                  120-Chunk Clinical RAG · 7 PMC + Beck + WHO
+                  {evalMetrics?.rag_chunk_count ?? 218}-Chunk Clinical RAG · 14 PMC + Beck/DBT/ACT/WHO
                 </span>
               </div>
               <p className="text-xs text-[#57534E]">
@@ -815,10 +829,43 @@ export default function MindTracePage() {
               )}
             </div>
 
+            {/* Emotion Check-In Pills */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#57534E] mr-1">
+                Feeling:
+              </span>
+              {EMOTION_TAGS.map((em) => (
+                <button
+                  key={em.key}
+                  type="button"
+                  onClick={() => setEmotionTag((prev) => (prev === em.key ? "" : em.key))}
+                  className={`text-[11px] px-2.5 py-0.5 rounded-full border transition ${
+                    emotionTag === em.key
+                      ? "bg-[#1F6E65] text-white border-[#1F6E65]"
+                      : "bg-[#F7F5F0] text-[#57534E] border-[#D6D1C7] hover:border-[#1F6E65]"
+                  }`}
+                >
+                  {em.label}
+                </button>
+              ))}
+            </div>
+
             {voiceStatus && (
-              <div className="text-xs font-medium text-[#1F6E65] flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 animate-pulse" />
-                {voiceStatus}
+              <div className="text-xs font-medium text-[#1F6E65] flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 animate-pulse" />
+                  {voiceStatus}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (currentAudioRef.current) currentAudioRef.current.pause();
+                    setVoiceStatus("");
+                  }}
+                  className="text-[11px] px-2 py-0.5 rounded bg-[#EFECE4] text-[#57534E] hover:text-[#1E293B]"
+                >
+                  Stop Audio
+                </button>
               </div>
             )}
 
@@ -1225,7 +1272,7 @@ export default function MindTracePage() {
                 {evalMetrics?.report?.distortions?.student_top2_hit_rate !== undefined && (
                   <div>• Student Short-Sentence Top-2 Hit Rate: <strong className="text-amber-300">{(evalMetrics.report.distortions.student_top2_hit_rate * 100).toFixed(1)}%</strong></div>
                 )}
-                <div>• Corpus indexed: 7 NIH/PMC full-text papers + Beck/Burns/MI/Attachment/ACT/WHO guides (120 chunks)</div>
+                <div>• Corpus indexed: 14 NIH/PMC full-text papers + 22 Beck/Burns/DBT/ACT/MI/Attachment/WHO/APA guides ({evalMetrics?.rag_chunk_count ?? 218} chunks)</div>
               </div>
             </div>
           )}

@@ -1098,5 +1098,887 @@
       "CLINICAL_EVIDENCE"
     ],
     "text": "Patient Health Questionnaire - 9 is an instrument used towards screening and determining the severity of depression symptoms. It is a depression module with 9 items representing the DSM-IV criteria, the score of which is determined on the basis of a 4-point Likert scale ranging between 0–3 (0 = not at all; 1 = several days; 2 = more than a week; 3 = nearly every day), which is observed in the past 2 weeks. The questionnaire was found to have good reliability and validity.[2728]"
+  },
+  {
+    "doc_id": "pmc13816287_abs",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Schema therapy (ST) is an integrative psychotherapeutic treatment that may be as effective as cognitive behavioural therapy in treating depression. Novel approaches are focusing on augmenting psychiatric treatments with brain stimulation techniques, like repetitive transcranial magnetic stimulation (rTMS), to enhance efficacy. Therefore, this randomized, sham-controlled, prospective and double-blind study (for two of the three treatment groups) will aim to evaluate the effects of augmenting ST with bilateral theta burst stimulation (TBS), a specialized rTMS protocol, in patients with major depression receiving routine ST inpatient or day-hospital care. We hypothesize that active TBS will show a greater reductio"
+  },
+  {
+    "doc_id": "pmc13816287_c2",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Depression is defined by a lowering of mood, reduced energy and interest in activities, and lack of motivation [1]. The prevalence of depression in Germany is about 10.1%, and prevalence rates tend to be higher in women (11.6%) than men (8.6%) [2]. Although the findings on trends in the prevalence of depression remain contradictory [3–5], studies did not find a decrease in prevalence rates, which is particularly notable given the increased efforts and improvements in mental health care systems. This aspect is in line with current evidence suggesting that many patients do not respond to psychopharmacological or psychotherapeutic treatments [6, 7]. A recent large-scale meta-analysis by Cuijpers et al. [8] found t"
+  },
+  {
+    "doc_id": "pmc13816287_c3",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Schema therapy (ST [9]),, which was developed for the treatment of personality disorders and chronic depression, is a well-established psychotherapeutic treatment that has attracted increasing interest in the field of psychiatric disorders in general. It places greater emphasis on contextual and experiential elements [10]. A recent study by Kopf-Beck et al. [11] compared ST with individual supportive therapy (IST) as well as cognitive behavioral therapy (CBT). The aim was to test the superiority of ST over IST. In addition, the study included a comparison with CBT, for which non-inferiority of ST was assumed a priori. They argued that an integrative approach such as ST could significantly contribute to the trea"
+  },
+  {
+    "doc_id": "pmc13816287_c4",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The pathophysiology of depression is multifactorial as genetic predisposition or a family history of depression [13], as well as environmental factors such as childhood adversity [14], may contribute to its development. Furthermore, depression has been linked to neurophysiological changes. Early models proposed an imbalance in the fronto-limbic system that results in hyperactivity in the right dorsolateral prefrontal cortex (DLPFC) and hypoactivity in the left DLPFC, contributing to impaired top-down regulation of limbic regions [15, 16]. Voxel-based morphometry (VBM) studies show reduced grey matter volume (GMV) in major depression, particularly in frontal regions such as the DLPFC [17, 18]. However, recent ev"
+  },
+  {
+    "doc_id": "pmc13816287_c5",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Functionally, these alterations are associated with preferential processing of negative stimuli [22], and signaling from limbic structures to the cortex is increased [23]. Diminished prefrontal cortex activity is associated with reduced dopamine release in reward centers such as the nucleus accumbens and thus contributes to depressive symptomology [24]."
+  },
+  {
+    "doc_id": "pmc13816287_c6",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In addition to psychotherapeutic and pharmacological treatments, non-invasive brain stimulation (NIBS) techniques, which operate at the neurophysiological level, have been studied in the treatment of depression. NIBS approaches such as repetitive transcranial magnetic stimulation (rTMS) are now understood to modulate dysfunctional brain networks, particularly fronto-limbic and frontoparietal circuits. rTMS is an established, effective, safe, and well-tolerated treatment for depression [25, 26]."
+  },
+  {
+    "doc_id": "pmc13816287_c7",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A protocol of rTMS with a shorter duration of stimulation is theta burst stimulation (TBS) [27]. Meta-analytic evidence indicates possible cost savings because of the above-mentioned shorter stimulation duration compared with conventional rTMS protocols [28]. Two types of protocols are used for applying TBS: iTBS, which is usually applied over the left DLPFC and is assumed to be excitatory, and continuous TBS (cTBS), which is applied over the right DLPFC and is assumed to be inhibitory [29]. Both protocols can be used unilaterally on their own or bilaterally in sequential order [30]. Studies investigating bilateral TBS in treatment-resistant depression reported neurobiological effects, including changes in func"
+  },
+  {
+    "doc_id": "pmc13816287_c8",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Recently, psychotherapy has also been considered from a neurophysiological perspective. For example, Saccenti et al. [34] describe the DLPFC and anterior cingulate cortex as hubs for explicit emotion processing and potential targets of psychotherapy. Downstream implicit emotion processing mediated by the ventromedial or ventrolateral prefrontal cortex may be affected by psychotherapeutic interventions and, in turn, eliminate negative perception bias originating from the amygdala/ventromedial prefrontal cortex [35, 36]. Another target for psychotherapy is 5-HT1A in its role as a neuromodulator, with some studies reporting changes following psychotherapy or bilateral TBS [32, 37]. Saccenti et al. [34] advocate in"
+  },
+  {
+    "doc_id": "pmc13816287_c9",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Combining psychotherapy with psychiatric medication is a common treatment approach, and treatment guidelines, e.g., German depression guidelines [38] recommend it for severe depressive episodes. However, few studies have combined psychotherapy with NIBS. Tatti et al. [39] performed a systematic review of 14 studies on combined psychotherapy and NIBS that used various stimulation protocols and obtained a range of outcomes. The group concluded that the combined approach was associated with a better clinical outcome when active stimulation conditions were used. Another study found that combining specialized psychotherapeutic approaches, such as dialectical behavioral therapy, with iTBS yielded non-significant, but"
+  },
+  {
+    "doc_id": "pmc13816287_c10",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Patients with major depression who are undergoing 8 to 10 weeks of routine inpatient or day-hospital ST on 2 specialized wards of a German psychiatric hospital will be screened for eligibility in the first 2 weeks of the ST program. After reaching informed consent, patients will then be randomly assigned (1:1:1) to receive 20 sessions of bilateral TBS (ST + bilateral TBS), 20 sessions of sham stimulation (ST + bilateral sham TBS), or ST without TBS (control) over a 4-week period (Fig. 1). Patients in the stimulation groups and study personnel will both be blind to the intervention (bilateral verum or sham stimulation)."
+  },
+  {
+    "doc_id": "pmc13816287_c11",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The study protocol was finalized on December 2025 and then registered in the German Clinical Trials Register (DRKS00039152) in February 2026. Recruitment and patient screening are scheduled in spring 2026. Participation requires written informed consent, which includes comprehensive patient information and details on data privacy. Ethical approval was granted by the Ethics Committee of the Medical Faculty at Heinrich Heine University in Düsseldorf (approval no. 2025–3308, January 2026). The study will be performed in compliance with all relevant laws and institutional guidelines and the Code of Ethics of the World Medical Association (Declaration of Helsinki)."
+  },
+  {
+    "doc_id": "pmc13816287_c12",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Inclusion criteria",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To be included in the study, patients will have to fulfil the following criteria: diagnosis of major depression as assessed by a standardized clinical interview (Mini-DIPS Open Access [a short structured clinical interview for mental disorders]; [43, 44]; age 18 to 65 years; able to follow all study procedures according to the protocol (e.g., have sufficient knowledge of German); no previous experience of ST; in case of drug treatment, stable intake of the medication in therapeutic doses for 2 weeks before the start of the study (the medication should remain stable during the 4-week stimulation phase); participation in inpatient or day-hospital standardized ST treatment; ability to give written informed consent"
+  },
+  {
+    "doc_id": "pmc13816287_c13",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — Exclusion criteria",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Patients who fulfil any of the following criteria will be excluded from the study: history of seizures (epilepsy); metallic particles or large tattoos in the head area; significant brain malformations or tumors, cerebrovascular events, craniocerebral trauma, neurodegenerative diseases, brain surgery; cardiac pacemaker; severe physical illness; other mental illnesses (assessed by the Mini-DIPS OA), except depression, anxiety disorders, and personality disorders (Structured Clinical Interview for the DSM-5 – Personality Disorders [SCID-5-PD]; [45]); acute suicidality (Montgomery–Åsberg depression rating scale [MADRS, 46] score > 4 for question 10); cranial magnetic resonance imaging (cMRI) less than 1 year old is"
+  },
+  {
+    "doc_id": "pmc13816287_c14",
+    "source": "PMC13816287 · Acceptance & Commitment Therapy (ACT) for Depression — ST",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The ST approach will be adapted from Young et al. [9]. Participants will undergo 7 ST group sessions and will also receive one-on-one psychotherapy with a ST emphasis once a week. The individual psychotherapy sessions as well as the group sessions with a ST focus will be performed by trained psychotherapists or psychotherapists in training. In ST, the aim is to first identify life patterns, maladaptive schemas, and basic emotional needs and then develop alternative ways of behaving and thinking on the basis of the therapeutic alliance and by using emotion- and experience-oriented methods (e.g., limited reparenting). The core concepts of ST will be presented in the ST group sessions, where basic practical exerci"
+  },
+  {
+    "doc_id": "pmc12863314_abs",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Non-suicidal self-injury (NSSI) among adolescents is linked to adverse outcomes for youth and their families. While parental involvement is considered essential in treating adolescent NSSI, the effects on parents remain unclear. To evaluate if Internet-delivered Emotion Regulation Individual Therapy for Adolescents (IERITA) adjunctive to treatment as usual (TAU) is superior to TAU alone in improving parental coping with adolescents’ negative emotions, the durability of potential effects and whether reductions in parents’ minimising of their adolescent’s emotions mediate adolescent outcomes. 166 adolescents with NSSI disorder (93% female; mean (SD) age=15.0 (1.2) years) and their parents (83% female; mean (SD) a"
+  },
+  {
+    "doc_id": "pmc12863314_c2",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Non-suicidal self-injury (NSSI) among youth is a global health concern, with an estimated prevalence of 17%.1 NSSI involves the intentional harm to one’s body tissue without suicidal intent and for reasons that are neither socially nor culturally sanctioned.2 NSSI is associated with various mental health problems, including recurrent self-harm, alcohol misuse3 and suicide attempts.4 In addition, youth NSSI can significantly strain family dynamics and adversely impact parental well-being, leading to increased distress and higher rates of work absence.5 6 In turn, youth who engage in NSSI often describe their relationships with parents as emotionally distant, marked by a lack of perceived protection and elevated "
+  },
+  {
+    "doc_id": "pmc12863314_c3",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Involving parents and enhancing family functioning is crucial in treating adolescent NSSI.12 13 We have developed and, in several studies, evaluated a 12-week Internet-delivered Emotion Regulation Individual Therapy for Adolescents (IERITA) with NSSI and their parents.1416 In IERITA, parents enrol in a therapist-supported course, focusing on supporting their adolescent in effective emotion regulation and communication. A recent randomised controlled trial (RCT) showed that IERITA, adjunctive to treatment as usual (TAU), was superior to TAU only, for several adolescent outcomes, including NSSI frequency.14 However, the question remains whether and how parents benefit from the IERITA parent course."
+  },
+  {
+    "doc_id": "pmc12863314_c4",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Few treatment studies for adolescents with NSSI have evaluated the effects on parent coping and communication and have yielded mixed findings. A small RCT (n=38) found that neither dialectical behaviour therapy for adolescents (DBT-A) nor supportive therapy predicted change in parental validation or invalidation.17 However, an uncontrolled study on DBT-A indicated that DBT-A was associated with improvements in parent–child communication.18 Moreover, a feasibility study of IERITA (n=25)15 showed that parents’ punitive and minimisation responses to adolescents’ negative emotions decreased and that expressive encouragement responses improved significantly from pretreatment to post-treatment. Thus, the treatment ef"
+  },
+  {
+    "doc_id": "pmc12863314_c5",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Objective",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study constitutes a secondary analysis from a recent RCT of IERITA.14 The first aim of the current study was to investigate the effects of IERITA on parents’ coping with adolescents’ negative emotions. We expected that IERITA plus TAU, relative to TAU only, would result in larger reductions in parents’ minimising (primary outcome), punitive, distress and expressive encouragement responses to their adolescent’s emotions. The second aim was to explore the durability of the effects, expecting durability at 3 months post-treatment. The third aim was to study mediation, expecting that effects on parents’ minimisation would mediate the proportion of NSSI absence and effects in emotion regulation difficulties 1 m"
+  },
+  {
+    "doc_id": "pmc12863314_c6",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In total, 166 dyads, consisting of one adolescent and one parent, were randomised to either IERITA plus TAU (n=84) or TAU only (n=82). Study sites in Sweden included the child and adolescent psychiatry clinics in Stockholm, Västra Götaland and Skåne. Parents and adolescents provided written informed consent (if the adolescent was ≤14 years old; parents provided consent on their behalf). The study has been registered at Clinicaltrials.gov (Identifier NCT03353961). Data collection started in November 2017 and ended in January 2021. Detailed descriptions of methods and the full trial protocol are available elsewhere14 and in the EMethods in the online supplemental file 1 (ie, power calculation and adverse events)."
+  },
+  {
+    "doc_id": "pmc12863314_c7",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Participant recruitment, selection, allocation and setting",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants were recruited through clinician referrals or self-referral. Pretreatment assessments included telephone screening and a face-to-face assessment with a clinical psychologist or psychotherapist. Inclusion criteria included adolescents aged 13–17 years who met the diagnostic criteria for NSSI disorder in accordance with The Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, had engaged in ≥1 NSSI episode in the past month, and had at least one parent willing to participate in the parent course. Exclusion criteria for adolescents were: (1) immediate suicide risk; (2) diagnosis of psychotic, bipolar I disorder or current (past month) substance dependence; (3) other primary mental dis"
+  },
+  {
+    "doc_id": "pmc12863314_c8",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Parental outcomes were self-reported by parents at pretreatment, post-treatment (primary endpoint) and 3 months post-treatment. In the case of two parents, only one was permitted to complete the self-report measures. The family determined which parent would participate, and the same parent provided responses at all assessments."
+  },
+  {
+    "doc_id": "pmc12863314_c9",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Adolescent outcome of past month NSSI was measured by assessor at baseline, and masked assessors by telephone at 1 month post-treatment. Adolescent outcome of emotion regulation difficulties was measured through online self-reports by adolescents at baseline and 1 month post-treatment. At all time points, adolescent emotion regulation difficulties were based on weekly responses over 4 weeks (ie, week −3 to 0 prior to treatment initiation (pretreatment) and week 13 to 16 (1 month post-treatment)). The total score at each time point was calculated as an average across those 4 weeks."
+  },
+  {
+    "doc_id": "pmc12863314_c10",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Internet-delivered Emotion Regulation Individual Therapy for Adol",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "IERITA is an acceptance-based behavioural intervention developed from emotion regulation group therapy, DBT and acceptance and commitment therapy, and optimised through several pilot studies.12 15 16 The goal and suggested treatment mechanism in IERITA is to improve adolescents’ emotion regulation skills to reduce NSSI. The intervention constitutes an adolescent treatment offered in eleven modules across 12 weeks and a separate parent course.14"
+  },
+  {
+    "doc_id": "pmc12863314_c11",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Internet-delivered Emotion Regulation Individual Therapy for Adol",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The IERITA parent course aims to teach parents skills to tackle their emotional reactions to having a child engaging in NSSI and provide skills for understanding and supporting their adolescents. The parent course is structured into six modules on a secure digital platform, which can be completed over either 6 or 12 weeks, based on the parent’s preference. The parent has access to the material covered in the adolescent’s treatment. Parents (and adolescents) are given weekly homework assignments and have regular support from an online therapist (psychologist or psychotherapist) on the platform. The parent course consists of psychoeducation about NSSI, related emotional states and the practice of emotional awaren"
+  },
+  {
+    "doc_id": "pmc12863314_c12",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Treatment as usual",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "All participants were given treatment recommendations or referral before randomisation. Families in both conditions were allowed TAU according to their needs. TAU was offered at community clinics by clinicians employed at the clinics (ie, not study personnel). Participants could have different types of TAU (psychotherapy, psychotropics), frequency and focus (eg, focusing on comorbidity). Hence, what constituted TAU was different for different participants. The most common counselling type in both conditions was supportive therapy, offered every second week or once a month. This amounted to four to eight sessions from pretreatment to 1 month post-treatment. See online supplemental table S2 for additional charact"
+  },
+  {
+    "doc_id": "pmc12863314_c13",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Parental outcomes",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Parents’ perceived ability to handle and respond to their adolescent’s negative emotions was evaluated using the Coping with Children’s Negative Emotions Scale-Adolescent version (CCNES-A).20 The CCNES-A presents parents with nine hypothetical scenarios that depict typical situations likely to evoke teenagers’ negative emotions (eg, ‘When I see my teenager become anxious about something at school, I usually…’). Parents are asked to rate the likelihood of using different responses to their adolescent’s negative emotions on a seven-point Likert-type scale. The parental responses and subscales assessed for each scenario investigated in this study were: (1) minimisation response, which measures the degree to which "
+  },
+  {
+    "doc_id": "pmc12863314_c14",
+    "source": "PMC12863314 · Dialectical Behavior Therapy (DBT) & Emotion Regulation — Adolescent outcomes",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Adolescent emotion regulation difficulties were measured with The Difficulties in Emotion Regulation Scale (DERS-16),22 a 16-item measure of emotion regulation difficulties. DERS-16 measures five different emotion regulation difficulties: (1) lack of emotional clarity (two items); (2) difficulties engaging in goal-directed behaviour (three items); (3) difficulties with impulse control (three items); (4) limited access to effective emotion regulation strategies (five items); (5) non-acceptance of emotional responses (three items). Adolescents were asked to indicate, on a five-point Likert-type scale, how often each statement regarding difficulties in emotion regulation applied to them. Scores on this measure ran"
+  },
+  {
+    "doc_id": "pmc13855352_abs",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Virtual reality (VR) is increasingly used for delivering compassion-focused interventions. However, existing research often aggregates data from minimal and elevated symptomatic samples, potentially masking distinct symptom trajectories, and obscuring how individuals with varying levels of baseline distress respond to highly immersive therapeutic environments. This study investigated whether baseline symptom severity moderates the trajectory of symptom reduction during a VR self-compassion training paradigm, aiming to determine if distinct recovery patterns emerge between minimal and elevated distress cohorts. This study is a secondary analysis using a single-arm design of a sequentially allocated controlled tr"
+  },
+  {
+    "doc_id": "pmc13855352_c2",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In recent years, research has increasingly investigated whether virtual reality (VR) can serve as a viable tool to both support and enhance the benefits of psychotherapies [1,2]. A growing body of literature suggests that VR is an effective medium for delivering compassion-focused interventions and training. Initial studies have demonstrated the potential of this approach to reduce self-criticism and increase self-compassion, leading to broader improvements in emotional well-being [3,4]. The response of these interventions is theorized to rely on the unique advantages of VR. Specifically, VR’s capacity to induce embodied states and high-fidelity social presence allows users to engage with therapeutic content ex"
+  },
+  {
+    "doc_id": "pmc13855352_c3",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Within CFT, compassion is defined as a sensitivity to suffering in self and others, with a commitment to try and alleviate and prevent it [9]. According to this definition, compassion can be directed outward to another, one can be self-compassionate, and one can also be open to receiving compassion from others. These 3 directions of compassion are commonly referred to as the flows of compassion, and research finds all 3 flows are important for mental health and well-being [9]. Those with mental illness tend to find self-compassion and receiving compassion more difficult than giving compassion to others [10,11]. This has important clinical implications, as self-compassion has been found by multiple meta-analyses"
+  },
+  {
+    "doc_id": "pmc13855352_c4",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This approach to increasing self-compassion, and as a result, well-being, is an important innovation of VR modalities. However, the current literature investigating VR self-compassion approaches has been predominantly focused on samples with minimal baseline distress, particularly university students (eg, [2]). The reliance on minimal-symptom populations presents a few challenges. First, those with mental illness or elevated psychological distress are those who (1) find self-compassion most difficult [10] and those who (2) are the most likely to benefit from VR self-compassion interventions. However, we do not currently know the extent to which self-compassion VR programs help those with elevated distress, and "
+  },
+  {
+    "doc_id": "pmc13855352_c5",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Crucially, the high-fidelity immersion of VR compassion training may have negative consequences. According to CFT, signals of affiliation and compassion can theoretically lead to aversion responses, typically known as fears of compassion. This is particularly salient for individuals with mental illness or who have high levels of self-criticism or shame [11]. For such individuals, signals of compassion and affiliation may have been historically paired with hostility or neglect from caregivers, thus resulting in present-day threat responses when compassion is offered [16]. As a result, the sensory intensity of VR may trigger unprocessed distress rather than soothing responses among those individuals, potentially "
+  },
+  {
+    "doc_id": "pmc13855352_c6",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Emerging literature suggests that sustained compassionate practice can overcome these initial aversive responses. Recent research demonstrates that even among individuals with insecure attachment styles, who typically report elevated fears of compassion, engaging in brief, daily compassion-focused imagery significantly reduces these fears without causing symptom deterioration [17]. Therefore, if VR compassion training programs are to be used by CFT or other compassion-based therapy programs, it is critical to establish whether (1) they are effective for those with elevated clinical distress and (2) they do not lead to worse outcomes over time by increasing symptoms of distress due to the fear response to compas"
+  },
+  {
+    "doc_id": "pmc13855352_c7",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Current Study",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To address these limitations, the present paper conducts an exploratory, post hoc secondary analysis of data obtained from a broader sequentially allocated controlled trial investigating VR self-compassion training. This study aimed to determine whether baseline symptom severity moderates the immediate therapeutic responses to the VR self-compassion paradigm. By investigating the stability of the acute response, we sought to determine if adverse effects (eg, symptom recurrence) were driven by a specific response in “at-risk” symptoms-elevated subsamples. We hypothesized that while the immersive safety signal might effectively downregulate physiological arousal (anxiety), the cognitive confrontation with self-id"
+  },
+  {
+    "doc_id": "pmc13855352_c8",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Ethical Considerations",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "All study procedures were reviewed and approved by the Research Ethics and Integrity Committee at The University of Queensland (approval number: 2023/HE002312) and were conducted in accordance with the 2013 Seventh Revision of the Declaration of Helsinki. Explicit informed consent was obtained from all participants prior to primary data collection; the original informed consent protocol allowed for the secondary analysis of the data without requiring additional consent. To ensure participant privacy and confidentiality, all collected datasets were completely deidentified and are securely stored within The University of Queensland Research Data Manager (UQRDM) system. Participants recruited via the university re"
+  },
+  {
+    "doc_id": "pmc13855352_c9",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Inclusion and Exclusion",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study is a secondary analysis using a single-arm design of a larger sequentially allocated controlled trial investigating VR self-compassion training [8]. Inclusion criteria for the parent trial required participants to be female undergraduate students recruited via the University of Queensland research participation pool. To isolate the specific effects of the immersive modality, the present secondary analysis exclusively evaluates data from the VR intervention arm. Consequently, participants belonging to the nonimmersive active control group (computer self-compassion; n=24) were excluded. To investigate the moderating role of baseline symptom severity, participants were stratified into outcome-specific b"
+  },
+  {
+    "doc_id": "pmc13855352_c10",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Participant Characteristics",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The pooled VR cohort (n=65) had a mean age of 20.23 (SD 6.07) years and an average of 13.55 (SD 1.56) years of education. Regarding racial and ethnic identification, the cohort self-identified predominantly as Asian (n=30, 46.2%) and Caucasian (n=29, 44.6%), alongside participants identifying as other (n=5, 7.7%) and African (n=1, 1.5%). As a proxy for socioeconomic status, the majority of the student sample reported working part-time (n=34, 52.3%) or being currently unemployed (n=26, 40%). Full demographic and baseline psychometric characteristics across all original trial arms, including the nonimmersive control group, are detailed in Multimedia Appendix 1."
+  },
+  {
+    "doc_id": "pmc13855352_c11",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Sampling Procedures",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants were recruited via convenience sampling from the University of Queensland research participation pool and were compensated with course credit. Recruitment and data collection took place at the university campus between March 2024 and August 2025."
+  },
+  {
+    "doc_id": "pmc13855352_c12",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Sample Size, Power, and Precision",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "An a priori power analysis was not performed specifically for this secondary analysis, as the sample size (n=65) was predetermined by the maximum available pooled data from the active intervention arms of the parent sequentially allocated controlled trial. To account for precision, exact sample sizes for all stratified subgroups (n=21 and n=44 for depression; n=40 and n=25 for anxiety) are reported alongside 95% CIs for all omnibus effect sizes (ηp2) and transition percentages."
+  },
+  {
+    "doc_id": "pmc13855352_c13",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The VR intervention consisted of a structured, 3-stage embodied paradigm designed to facilitate the flow of compassion (Figure 1). In stage 1 (customization), participants created a personalized virtual avatar, adjusting physical features to maximize virtual body ownership. In stage 2 (delivering compassion), participants were placed in a virtual environment with a distressed avatar. Participants were prompted to deliver compassionate, soothing statements to the distressed character, and their verbal responses were audio-recorded in real time. In stage 3 (receiving compassion), participants were transferred into the virtual body of the distressed character. From this embodied, first-person perspective, particip"
+  },
+  {
+    "doc_id": "pmc13855352_c14",
+    "source": "PMC13855352 · Self-Compassion & Depressive Symptoms — Design",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To investigate the moderating role of baseline symptom severity, the pooled VR cohort (n=65) was stratified into 2 distinct groups based on the Depression and Anxiety subscales of the DASS-21 at baseline. Although the full DASS-21 was administered, this secondary analysis focused a priori on the Depression and Anxiety subscales to test specific theoretical mechanisms within the CFT framework. Specifically, depression closely aligns with the shame-based cognitions that trigger cognitive resistance, conceptualized in CFT as fears, blocks, and resistances (FBRs) to compassion [11], whereas anxiety maps directly onto the acute autonomic arousal of the threat system. Because the Stress subscale represents a more dif"
+  },
+  {
+    "doc_id": "pmc13787119_abs",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "AI chatbots are increasingly being used to provide accessible psychological support. However, the effectiveness of chatbot-delivered cognitive behavioral therapy for anxiety and depressive symptoms remains uncertain. This study aimed to evaluate the effects of artificial intelligence chatbot-based cognitive behavioral therapy on anxiety and depressive symptoms. A systematic search of PubMed, Embase, Web of Science, PsycINFO, Cochrane Library, CNKI, VIP, Wanfang, and CBM databases was conducted from their inception to July 8th, 2025. Updated search on August 25, 2026. Meta-analysis was conducted using Stata version 18.0 and RevMan version 5.4. The ES for the treatment effect was calculated using the SMD. Ten stu"
+  },
+  {
+    "doc_id": "pmc13787119_c2",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "At present, mental health problems such as anxiety and depression are becoming increasingly prominent worldwide and have become significant challenges in the global health field. According to the latest data from the World Health Organization (WHO), approximately 970 million people worldwide are troubled by mental disorders (1), among which an estimated 264 million are suffering from anxiety disorders. Depression is also among the common psychological disorders worldwide (2). These problems not only affect the quality of life of individuals but also impose a huge burden on society and the economy, and are the main factors of global health-related burdens."
+  },
+  {
+    "doc_id": "pmc13787119_c3",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Cognitive Behavioral Therapy (CBT), an evidence-based non-pharmacological psychotherapy, is a first-line intervention for the treatment of anxiety and depression (3). Its core lies in identifying and correcting an individual's cognitive biases and adjusting maladaptive behavioral patterns, which in turn alter their negative emotions and promote behavioral improvement (4). However, traditional CBT interventions, despite their proven efficacy, are constrained by a shortage of treatment resources (5), high treatment costs, inconvenient access to health care (6), and stigmatization of mental illness (7, 8), which have severely restricted the popularization and effective delivery of psychotherapy."
+  },
+  {
+    "doc_id": "pmc13787119_c4",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "With the rapid development of AI technology, AI chatbots as a new type of digital intervention (9) provide new possibilities to address the above limitations. AI chatbots simulate human conversations through machine learning and natural language processing and can respond to users' emotions and intentions in real time, thus providing personalized emotional support and therapeutic advice (10, 11), ultimately achieving effective emotional relief (12, 13). Compared with traditional face-to-face therapy, it has many advantages, such as round-the-clock availability, high scalability, low treatment costs, and maintaining user anonymity (9, 14–17), breaking through the limitations of traditional treatment models in te"
+  },
+  {
+    "doc_id": "pmc13787119_c5",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In recent years, an increasing number of studies have attempted to integrate elements of evidence-based CBT into AI chatbots, equipping them with the ability to guide users through core CBT techniques such as cognitive restructuring, behavioral activation, and problem-solving to facilitate supportive therapeutic conversations (18, 19). Preliminary research evidence indicates that the CBT intervention adopted by the AI chatbot has potential in alleviating anxiety and depression, but the existing research results are inconsistent. A randomized controlled trial showed (20) that no statistically significant improvements were observed between participants who used the mHealth app alone or in a traditional CBT settin"
+  },
+  {
+    "doc_id": "pmc13787119_c6",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "At present, the efficacy of CBT interventions implemented based on AI chatbots is unclear, and there is a lack of comprehensive and systematic evaluations to reflect evidence of their intervention effectiveness. Although a study has been conducted to systematically evaluate AI-driven CBT chatbots, it did not cover all available CBT chatbots and the results were analyzed using qualitative rather than quantitative synthesis (18). Therefore, this study aims to comprehensively evaluate the impact of CBT intervention based on AI chatbots on anxiety, and depression symptoms through meta-analysis, with the expectation of providing evidence-based evidence for future clinical applications."
+  },
+  {
+    "doc_id": "pmc13787119_c7",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Methods",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This meta-analysis has been registered in the PROSPERO database (Registration number: CRD420251089835), and the study was conducted in accordance with the guidelines of Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) (22)."
+  },
+  {
+    "doc_id": "pmc13787119_c8",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Search strategy",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A systematic search of PubMed, Embase, Web of Science, PsycINFO, Cochrane Library, CNKI, VIP, Wanfang, and CBM databases was conducted from their inception to July 8th, 2025. An updated search was subsequently conducted on August 25, 2026, to identify studies published or indexed after the initial search. The search was conducted by combining subject terms with free terms, and the search method was constructed around the PICO framework. We also searched for the relevant reviews and the reference lists for included literature to identify eligible studies that might have been overlooked by us in the initial search. The complete search strategy of each database is shown in Supplementary Table 2."
+  },
+  {
+    "doc_id": "pmc13787119_c9",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Eligibility criteria",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Inclusion criteria: (1) Study population: included adults (≥ 18 years old) presenting with symptoms of anxiety and/or depression at a subclinical or clinical level, with reference to previous studies for the basis of delineation between young people (18–29 years old) and middle age people (30–64 years old) (23, 24); (2) Intervention measures: The AI-based CBT chatbot is operationally defined as a software dialogue agent that can conduct automated and interactive conversations through artificial intelligence or related computing technologies, and incorporates CBT as a core therapeutic component (25, 26). The intervention measures that the experimental group is required to adopt must meet the following criteria: "
+  },
+  {
+    "doc_id": "pmc13787119_c10",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Eligibility criteria",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The control group received conventional care or other interventions, including books, psychological education, and other treatments that did not adopt AI-based chatbot technology; (3) outcome indicators: At least include one anxiety or depression outcome and provide data for calculating the effect size (ES); (4) Research type: Randomized controlled trial (RCTs)."
+  },
+  {
+    "doc_id": "pmc13787119_c11",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Eligibility criteria",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Exclusion criteria: (1) studies published in languages other than Chinese or English; (2) duplicate publications; (3) studies with incomplete data reporting and unavailability of full text; (4) pilot, single-arm experimental studies."
+  },
+  {
+    "doc_id": "pmc13787119_c12",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Study selection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "All records identified in the initial and updated searches were imported into EndNote 21, and duplicates were removed. The updated search results underwent the same eligibility assessment as the records identified in the initial search. Two trained researchers independently screened the studies according to the inclusion and exclusion criteria, and studies that did not meet the criteria were noted for verification and subsequent collation. Potentially eligible studies were identified, and the full text was reviewed again for a re-screening to determine the final included studies. In case of disagreement, a joint decision will be made in consultation with the 3rd researcher."
+  },
+  {
+    "doc_id": "pmc13787119_c13",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Data extraction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Two researchers independently extracted data from each included study using a predefined data extraction form. The extracted information included publication characteristics (first author, publication year, and country), study characteristics (study design, study methods, and outcome measures), CBT intervention characteristics (intervention type and duration), participant characteristics (sample type, sample size, sex distribution, and mean age), AI chatbot characteristics (delivery platform, interaction mode, AI framework/model/technology, and response-generation approach), and data required for statistical analysis."
+  },
+  {
+    "doc_id": "pmc13787119_c14",
+    "source": "PMC13787119 · CBT Efficacy & Anxiety/Depression Meta-Analysis — Data extraction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "For depressive and anxiety outcomes, we extracted the sample size, mean, and standard deviation (SD) for each relevant study arm at the end of the intervention. The extracted outcome data included the intervention and control groups, outcome measures, and assessment time points. For studies with multiple eligible intervention or control arms, the arms included in the analysis were identified according to the pre-specified eligibility criteria and the comparisons relevant to the review objectives. When a report presents multiple eligible results or assessment time points, the data corresponding to the pre-defined outcomes and the final assessment after the intervention should be selected. After independent extra"
+  },
+  {
+    "doc_id": "pmc13873368_abs",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Dysfunction in default mode network (DMN) connectivity plays a role in the etiology and maintenance of insomnia symptoms. Negative self-referential thinking is a perpetuating factor of insomnia that has been linked with DMN connectivity. The Bed Nucleus of the Stria Terminalis (BNST), part of the extended-amygdala pathway, facilitates cognitive and physiological hyperarousal. We hypothesized that BNST functional connectivity to DMN would promote pre-sleep rumination and delayed sleep onset and that inhibition of the DMN would attenuate this effect. In a small pilot clinical trial, adults with self-reported insomnia symptoms (N = 20; 12 women; mean age = 27) were randomized into a crossover, double-blind compari"
+  },
+  {
+    "doc_id": "pmc13873368_c2",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Negative and problem-focused thinking prior to sleep onset often accompanies insomnia symptoms [1]. This state of negative, problem-oriented thinking is linked with physiological hyperarousal during sleep, which translates into more disturbed sleep [2]. Pre-sleep worry and physiological arousal delay sleep onset and increase awakenings and arousals during sleep [3–5]. Cognitive-emotional rumination is the most common overlapping symptom type that links insomnia and anxiety at both pre-clinical and clinical severity levels. Moreover, the hyperarousal hypothesis of insomnia [6–8] describes arousal-oriented mechanisms that also help explain stress- and anxiety-related symptomatology [9–11]."
+  },
+  {
+    "doc_id": "pmc13873368_c3",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Subjective indicators of hyperarousal are corroborated with neurofunctional and physiological hyperarousal in individuals across insomnia and anxiety conditions. For instance, introspective rumination has been linked with increased connectivity and activation in the DMN [5, 12]. Although DMN activity is typically associated with resting-state activity, individuals with insomnia also struggle to deactivate DMN connectivity even while engaging in a self-referential task [13]. The DMN is not the only whole brain network involved, however. Most notably the insular cortex interacts with the DMN to create cognitive representations of physiological states which can contribute to self-referential thinking [14]."
+  },
+  {
+    "doc_id": "pmc13873368_c4",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Negative rumination and prolonged physiological hyperarousal during the sleep window makes restful sleep difficult to achieve, even when conscious cognition subsides and sleep is initiated [2]. The extended amygdala hypothesis highlights the oft forgotten role that the BNST plays in both anxiety-related hyperarousal as well as sleep–wake transitions [9, 15–17]. In individuals with PTSD, BNST activation is elevated during emotional processing of traumatic word presentations, demonstrating its role in negative self-referential cognitive processing [7]. Limbic recruitment of the BNST reflects a shift in neurobiological defensive strategy from one that is stimulus specific to a more generalized state of nervous-sys"
+  },
+  {
+    "doc_id": "pmc13873368_c5",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The present study investigated the link between BNST functional connectivity and pre-sleep cognitive hyperarousal. We hypothesized that BNST connectivity with nodes of the default mode and salience networks would be associated with more frequent and severe pre-sleep rumination. Additionally, we hypothesized that BNST functional connectivity with these cortical regions would decrease, or become out of phase, in individuals who show a reduction in pre-sleep rumination following active continuous theta-burst stimulation (cTBS) of the posterior DMN (i.e. inferior parietal lobule)."
+  },
+  {
+    "doc_id": "pmc13873368_c6",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Introduction",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This study also examined whether BNST functional connectivity associated with pre-sleep rumination relates to polysomnographic (PSG) sleep characteristics the night following cTBS administration. Given its role in affective states, sleep, and wake transitions, BNST functional connectivity is presumed to sustain cognitive hyperarousal thereby delaying sleep onset and increasing wake after sleep onset. PSG measures that have been consistently associated with insomnia disorder were examined: total sleep time, sleep onset latency, number of awakenings, and slow wave (SWS) and rapid eye movement (REM) sleep durations [5]. Following active cTBS, we anticipated that reduced or absent BNST connectivity with nodes of th"
+  },
+  {
+    "doc_id": "pmc13873368_c7",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Participants and procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants (n = 20; 12 female; 19–39 years of age) with self-reported insomnia symptoms, with no other self-reported sleep disorders or health conditions, were recruited and randomized into a crossover, double-blind pilot clinical trial (see Table 1 for participant demographics). To ensure that all participants had some level of insomnia-related symptoms, participants were screened to meet established clinical criteria for sleep disturbance on at least two of three validated sleep questionnaires: Insomnia Severity Index (ISI ≥ 15), Pittsburgh Sleep Quality Index (PSQI ≥ 6), and the Epworth Sleepiness Scale (ESS ≥ 11)."
+  },
+  {
+    "doc_id": "pmc13873368_c8",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Participants and procedure",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Following an online screening process, participants signed consent forms and completed baseline assessments during a laboratory visit (see Figure 1 for consort diagram). Self-reported current or past diagnoses of medical or psychiatric conditions, suicidal ideation, substance use, internal metal (i.e. MRI and TMS exclusion), fainting, and seizure history were exclusionary. If deemed eligible, participants returned to the lab and were scanned before and after cTBS stimulation on 2 different visits: one overnight visit consisting of active cTBS and the other sham cTBS. The order of conditions was counter-balanced between participants, such that participants serve as their own sham comparison. The detailed protoco"
+  },
+  {
+    "doc_id": "pmc13873368_c9",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Intervention: continuous theta-burst transcranial magnetic stimul",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Stimulation sessions were conducted in the evenings at approximately 2000 hours after completing initial cognitive assessments and magnetic resonance imaging (MRI) scans (Figure 2). The figure-eight coil, powered by the MagVenture Cool-B65 stimulator, was used to stimulate the inferior parietal lobule for 40 seconds at 70% of an individual’s resting motor potential. The inferior parietal lobule is a node of the DMN that is easily accessed by the MagVenture figure-eight coil. Participants’ T1 structural scans were used in combination with TMS 3D Neuronavigation software to locate this region. Laboratory visits for each condition were separated by at least 5 days."
+  },
+  {
+    "doc_id": "pmc13873368_c10",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Polysomnography",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "After the stimulation session, participants were permitted an 8-h sleep opportunity from 2300 to 0700 hours monitored with PSG, using the standard 10–20 electrode placement. Sleep onset latency, total sleep time, number of awakenings, slow wave (SWS), and rapid eye movement (REM) duration were derived from PSG electroencephalography and facial electromyography. PSG recordings were scored by a registered polysomnographic technologist who was blind to the study hypothesis and stimulation protocol, using the American Academy of Sleep Medicine scoring manual [24]."
+  },
+  {
+    "doc_id": "pmc13873368_c11",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Glasgow content of thought inventory",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The Glasgow content of thought inventory (GCTI) was implemented during the enrollment visit, prior to stimulation, and following sleep to measure any change in severity of pre-sleep intrusive thoughts, referred to as rumination in this manuscript. This measure was developed and validated in individuals with sleep-onset insomnia to assess the content, character, and intrusiveness of pre-sleep thoughts. The GCTI shows good construct validity (r = .88) and test–retest (ICC = .88) reliability [25]. As participants were undergoing an intervention trial, item 25 (i.e. “things to do to help you sleep;”) was not included in the current scoring. Even with this item omitted, internal consistency reliability remained high"
+  },
+  {
+    "doc_id": "pmc13873368_c12",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Magnetic resonance imaging",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "T1 MP-RAGE Structural Scan. Participants underwent a structural scan for four minutes and 53 seconds, acquired using a 3D Magnetization Prepared RApid Gradient-Echo sequence (TR/TE/flip angle = 2.1 s/ 2.33 ms/12°). Scanning parameters included a total of 176 sagittal slices (256x256) with slice thickness of 1 mm isotropic voxels."
+  },
+  {
+    "doc_id": "pmc13873368_c13",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Magnetic resonance imaging",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Resting-State Functional Scan. Participants were scanned for six minutes and 12 seconds using a resting-state gradient-echo echo-planar scan with an interleaved sequence (TR/TE/flip angle = 2 s/36 ms/90°). The scan included 186 volumes, of which the first six volumes were discarded to allow for signal stabilization, leaving 180 volumes for analysis. Acquisition parameters included 60 axial slices with 2 mm slice thickness, an in-plane matrix: 128 × 128, 10% slice gap, 180 volumes, and field of view of 240 mm. During this resting-state scan, participants were instructed to “Please keep your eyes open, focused on the fixation point. Take this time to rest and let your thoughts come and go. Remember to stay as sti"
+  },
+  {
+    "doc_id": "pmc13873368_c14",
+    "source": "PMC13873368 · Motivational Interviewing in Mental Health — Image preprocessing and analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Structural and functional data were preprocessed using a standard preprocessing pipeline [26] in CONN Toolbox (version 22.a; www.nitrc.org/projects/conn) [27]. Pre-processing steps included realignment, slice timing correction, outlier detection, segmentation, MNI-space normalization, and smoothing. Functional data were denoised by regressing out white matter and cerebrospinal fluid timeseries (CompCor [28]; motion parameters, outlier scans, and linear trends). Potential outlier scans were identified using the artifact detection tool (ART [29]). Denoising was performed using a bandpass frequency filter (0.008–0.09 Hz)."
+  },
+  {
+    "doc_id": "pmc13872803_abs",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The purpose of this phenomenological photovoice study was to explore the lived experience of coping among 58 Canadian youth diagnosed with an anxiety disorder. A youth advisory committee was actively engaged throughout the project. Two phases of interviews were conducted more than a period of 4 years (2012–2016), supplemented by photovoice in the second interview. Data analysis was informed by van Manen’s hermeneutic phenomenology approach and his “Lifeworld Existentials” of embodiment, spatiality, relationality, and temporality served as a framework for organizing the data. Coping with anxiety was experienced as difficult: Anxiety was challenging to control and youth reported looking for something they could d"
+  },
+  {
+    "doc_id": "pmc13872803_c2",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Design and Framework",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This research follows Max van Manen’s (1990) approach to hermeneutic phenomenology, which aims to understand human experience as it is lived. Hermeneutic phenomenology is both a descriptive method (phenomenological) that seeks to describe phenomena as they are, and interpretive (hermeneutic) as it is based on the position that phenomena can be meaningfully interpreted (van Manen, 1997). In hermeneutic phenomenology, the goal is to capture the personal meaning of a person’s experience including what was experienced and how it was experienced (van Manen, 1990, 1997)."
+  },
+  {
+    "doc_id": "pmc13872803_c3",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Design and Framework",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To understand a person’s lived experience or “lived meaning,” van Manen (1997) highlights the importance of reflecting on the four lifeworld existentials of (a) embodiment, (b) temporality, (c) spatiality, and (d) relationality. According to the work by van Manen (1990), “lived meaning” prioritizes subjectivity and refers to “the way that a person experiences and understands their world as real and meaningful” (p. 183) while “lifeworlds” refer to “the lived world as experienced in everyday situations and meanings” (p. 101). Embodiment (lived body) refers to bodily experience in everyday life including how we feel, reveal, conceal, and share (Husserl, 1925; van Manen, 1997). The notion of spatiality (lived space"
+  },
+  {
+    "doc_id": "pmc13872803_c4",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Design and Framework",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Phenomenological research often involves interviews and artistic data sources, such as photographs (van Manen, 1990). To extend and enhance the understanding of youth’s lived experience of coping and to empower youth, we used photovoice, a participatory visual methodology where participants use cameras to reflexively explore their experiences through taking photographs and describing them (Wang & Burris, 1997; Woodgate et al., 2017a). Thus, we used a youth-as-expert approach where youth were viewed as experts in their own experiences and research methods that help youth speak about their experiences were used (Darbyshire et al., 2005)."
+  },
+  {
+    "doc_id": "pmc13872803_c5",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Participants included in this study were 58 Canadian youth living in Winnipeg, Manitoba who had a primary diagnosis of one or more anxiety disorders. This included separation anxiety, specific phobias, panic disorder, agoraphobia, social anxiety disorder, and generalized anxiety disorder. For this study, “youth” included early to late adolescents (10–18 years) and emerging adults (19–25 years). We adopted an inclusive age of 10–25 years to capture diverse experiences and developmental differences (Patton et al., 2016). The majority of youth self-identified as female (n = 44). Of the female youth, the majority (n = 31) reported being White. Other ethnicities reported by female youth include African (n = 1), Fili"
+  },
+  {
+    "doc_id": "pmc13872803_c6",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Participants",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "To capture a wide range of experiences, we used the maximum variation technique of purposive sampling (Sandelowski, 1995). Youth were recruited via (a) invitation letters from hospital-based programs that specialize in the treatment of anxiety disorders, (b) posters located at youth centers, teen clinics, and schools, and (c) sharing the study flyer through social media (e.g., twitter)."
+  },
+  {
+    "doc_id": "pmc13872803_c7",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Data Collection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Data collection took place more than a period of 4 years from 2012 to 2016. Each youth first participated in an open-ended, face-to-face interview. The open-ended interview method helped to elicit detailed responses deemed relevant to the study aim and afforded youth the opportunity to use their own words to discuss what mattered to them, allowing interviewers to remain close to the youth’s experience. (Morse & Field, 1995). Participants were treated as “experts,” or knowledgeable persons (Darbyshire et al., 2005) about the phenomenon of anxiety. The interview began with the question, “Please tell me what it is like to be a youth living with anxiety?” An interview guide that included questions related to how an"
+  },
+  {
+    "doc_id": "pmc13872803_c8",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Data Collection",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "An important aspect of hermeneutic phenomenology is repeated interviews as they allow for follow-up questions that add to the descriptions revealed in the initial interview. Accordingly, two phases of interviews were conducted. The second interview was conducted 6 weeks following the first interview (to ensure the first interview was fresh in youth’s minds), with photovoice supplementing the second interview. Youth were given a digital camera and asked to take pictures that represented their experience of living with anxiety and to provide a description of the photographs (Keller et al., 2008). The SHOWeD method was used to guide the photovoice interviews by asking youth to describe the image and reflect on wha"
+  },
+  {
+    "doc_id": "pmc13872803_c9",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Guided by the hermeneutic phenomenological approach, the data analysis process was both descriptive and interpretive. Data analysis occurred concurrently with data collection resulting in an iterative process that allowed young people to have ongoing input into theme development. Both text (i.e., interviews, field notes) and visual data (i.e., photographs) were used to inform the analysis. The process involved delineating units of meaning from the data, clustering units of meaning to form thematic statements, and extracting themes."
+  },
+  {
+    "doc_id": "pmc13872803_c10",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Data Analysis",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The analysis involved five steps: (a) prolonged engagement with the data and line-by-line reading of interview data and field notes to identify significant sentences or sentence clusters representative of youth’s lived experience of coping, (b) grouping the significant sentences and sentence clusters into categories through analytic discussions, (c) reducing the phrases and sentence clusters until themes emerged from the analysis, (d) viewing each photo and accompanying caption, developing youth’s interpretations of the photos by adding researchers’ perspectives, reflecting on all the photos as a whole and identifying associations to the corresponding data (Woodgate et al., 2017b; Woodgate & Skarlato, 2015), an"
+  },
+  {
+    "doc_id": "pmc13872803_c11",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Youth Engagement in This Study",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "A Youth Advisory Committee (YAC) was established prior to study commencement and consisted of 14 youth with lived experience of anxiety. The majority of the youth were female (2 male youth), White (1 was Indigenous), with a median age of 16 years (age range of 10–22 years). The youth were recruited through the first author. The YAC was actively engaged and contributed during each phase of the project: preparatory phase (e.g., feedback on interview guide), data collection (e.g., ideas about how and where to recruit, such as social media), data analysis and interpretation (e.g., feedback on interpretation and themes), evidence dissemination (e.g., participated in the creation of a photovoice book [https://www.ing"
+  },
+  {
+    "doc_id": "pmc13872803_c12",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Ethical Considerations",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The study was approved by the Education/Nursing Review Ethical Board at the University of Manitoba (approval no. E2011:094). Written informed consent was received for participants above 18 years of age, and parental written consent and assent for youth below 18 years of age prior to enrollment in the study. An ongoing process of verbal consent was also part of the project and youth received an honorarium in appreciation of their time and expertise."
+  },
+  {
+    "doc_id": "pmc13872803_c13",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Findings",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "One overarching theme and four subthemes were identified. The overarching theme is youth’s lived experience (lived meaning) of coping with anxiety. The four subthemes fall within van Manen’s (1997) Lifeworld Existentials of embodiment (lived body), spatiality (lived space), relationality (lived relations), and temporality (lived time). Within these subthemes, we present the strategies youth reported using to cope with their anxiety (see Table 1)."
+  },
+  {
+    "doc_id": "pmc13872803_c14",
+    "source": "PMC13872803 · Adult Attachment, Emotion & Psychopathology — Youth’s Lived Experience (Lived Meaning) of Coping With Anxiety",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "This overarching theme refers to how youth experienced coping (e.g., challenging) and to the intentions, purposes, and meanings of the coping strategies they used (e.g., coping gives them a break from anxious thoughts, gives them a sense of ease, creates time for their anxiety to pass, and helps them make sense of their condition). Youth experienced coping with anxiety as difficult. Their everyday life was characterized by anxious feelings and thoughts that were difficult to control. Although youth found it challenging to deal with their anxiety on a daily basis, they reluctantly accepted their condition. One youth shared:My life isn’t excellent. I don’t have a bad life, only a challenged life. My anxiety has i"
+  },
+  {
+    "doc_id": "pmc13849795_abs",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Abstract",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Mindfulness-Based Cognitive Therapy (MBCT) has strong empirical support for preventing relapse in recurrent depression. This study aimed to evaluate whether adding MBCT as a follow-up intervention after an outpatient interdisciplinary rehabilitation programme benefits individuals with current moderate-to-severe depressive symptoms as well as those with minimal depressive symptoms at the start of MBCT. A total of 130 patients who had completed a 6-week interdisciplinary rehabilitation programme for depression and/or anxiety disorders participated in an 8-week MBCT course. Depressive symptoms were assessed using the Beck Depression Inventory-II (BDI-II), anxiety symptoms using the Beck Anxiety Inventory, and hope"
+  },
+  {
+    "doc_id": "pmc13849795_c2",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Mindfulness-Based Cognitive Therapy (MBCT) has increasing empirical support for preventing relapse in individuals with recurrent depression [1–3], and is considered cost-effective [4]. MBCT helps increase the ability to self-reassure, which may serve as a protective factor against depressive relapse [5]. According to Kuyken and colleagues [2], the benefits of MBCT may be greater among patients with higher levels of residual depressive symptoms and among those at greater risk of relapse. Patients with lower baseline levels of depressive symptoms appeared to derive less benefit from MBCT but were not adversely affected by the treatment."
+  },
+  {
+    "doc_id": "pmc13849795_c3",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Long-term findings further support the idea that patients with recurrent depression who meet the criteria for a depressive episode should not be excluded from MBCT [6–8]. A systematic review and network meta-analysis by McCartney and colleagues [9] found similar results between individuals with at least three previous depressive episodes and those with fewer episodes. In real-world healthcare settings in the UK (N = 1554), the impact of MBCT on depression outcomes was studied. About half of the sample scored within the non-depressed range, and 96% of them remained there after treatment. Additionally, 45% of participants who scored in the depressed range at baseline recovered and entered the non-depressed range "
+  },
+  {
+    "doc_id": "pmc13849795_c4",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "There is also growing research supporting the effectiveness of MBCT for anxiety disorders [3] and even for individuals experiencing current symptoms [10]. However, many studies lack adequate control groups and follow-up measures [11]. A recent study integrating eight sessions of MBCT into an inpatient stroke rehabilitation programme over 6 weeks found no significant improvement in depression and anxiety compared to standard care [12]."
+  },
+  {
+    "doc_id": "pmc13849795_c5",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Hopelessness is characterized by pessimistic cognitive schemas and negative expectations for the future. The measurement of hopelessness taps into affective, motivational, and cognitive aspects. Research has shown that the seriousness of suicidal intent is more strongly correlated with negative expectancies than with depression itself [13]. Therefore, hopelessness is a key vulnerability factor for both depression and suicidal ideation."
+  },
+  {
+    "doc_id": "pmc13849795_c6",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The relationship between hopelessness and suicidal ideation (SI) has been studied in college students (N = 763) to explore the role of mindfulness in SI. Findings from this study suggest that compassion may reduce SI, especially among students experiencing hopelessness [14]. A recent study on SI among outpatients attending a public mental health clinic in Norway (N = 2475) found that SI was prevalent in 57% of the patients. It was more common among those with higher symptom severity, males, and younger, single individuals. Although treatment as usual led to moderate to large improvements in SI, 38% of patients reported no change, and 7% experienced an increase in SI. This suggests that additional interventions "
+  },
+  {
+    "doc_id": "pmc13849795_c7",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Interdisciplinary psychiatric rehabilitation, combined with individual cognitive behavioural therapy for depressed patients (N = 117), has been shown to be effective in significantly reducing hopelessness [16]."
+  },
+  {
+    "doc_id": "pmc13849795_c8",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Direct comparisons between mindfulness-based interventions (MBIs) and empirically established treatments are limited. A meta-analysis of randomized controlled trials of MBIs, where participants met diagnostic criteria for an active episode of an anxiety or depressive disorder, found that the effectiveness of MBIs on primary symptom severity varied depending on the control condition. MBIs were more effective than inactive control conditions but not more effective than active control conditions [10]. However, a study involving 52 participants suggests that MBCT may be superior to an active psycho-educational and introductory cognitive behavioural therapy (CBT) control group for non-remitted patients with anxiety "
+  },
+  {
+    "doc_id": "pmc13849795_c9",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Shallcross and colleagues [17] evaluated the effect and specificity of MBCT compared to an active control condition (ACC) that included physical activity, nutrition, and music therapy. The study found no evidence that MBCT was superior to the active components in the ACC in preventing depression relapse. Additionally, at the 26-month follow-up, MBCT was not more effective than the rigorous ACC in preventing depression relapse or recurrence, reducing depressive symptoms, or improving life satisfaction [18]. A systematic review also found no statistically significant differences between MBCT and other active treatment strategies in terms of relapse rate or time to relapse of depression [9]."
+  },
+  {
+    "doc_id": "pmc13849795_c10",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Physical activity has been shown to be effective in both the prevention and treatment of depression [19–21]. One study involved an 8-week exercise programme consisting of 60-minute weekly sessions, primarily focused on aerobic training three times a week, with additional strength training. The study included patients with depression and/or anxiety. Results showed significant improvements in depression from pre- to post-intervention, and these improvements were maintained at a three-month follow-up [22]."
+  },
+  {
+    "doc_id": "pmc13849795_c11",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "In a small pilot study at Reykjalundur Rehabilitation Centre, a total of 26 participants that previously had undergone a 6-week interdisciplinary rehabilitation including CBT were randomly allocated in two different follow-up treatment conditions receiving either MBCT or physical exercise (PE) once a week, two hours each time for an eight-week period. Results showed no changes in depression scores for either MBCT or PE following treatment. However, patients with moderate/severe depression did show symptom reduction, especially those receiving MBCT [23]. Despite this, there was no further reduction in depressive symptoms for participants who were physically active during their MBCT intervention [24]."
+  },
+  {
+    "doc_id": "pmc13849795_c12",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The effectiveness of cognitive behaviour therapy (CBT) for recurrent depression with psychiatric comorbidity has been studied in an interdisciplinary rehabilitation setting, with individual CBT showing better results than group CBT [25]. However, the study also revealed that the benefits of treatment decreased over time during an 18-month follow-up period, highlighting the need for better relapse prevention programmes, such as MBCT. In contrast, the long-term benefits of CBT for depression and anxiety, when used as an augmentation to an interdisciplinary pain management programme, were still evident at a 3-year follow-up [26]. Additionally, higher levels of mindfulness have been associated with lower depression"
+  },
+  {
+    "doc_id": "pmc13849795_c13",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Recent evidence from Wijnen et al. [28] concludes that an interdisciplinary multimodal integrative healthcare programme, delivered within a transdiagnostic framework, is effective for patients (N = 3,900) suffering from depressive and/or anxiety disorders, particularly in terms of health-related quality of life and symptoms of psychopathology. The authors also highlighted that the National Institute for Health and Care Excellence (NICE) guideline for depression recommends multimodal interventions for patients with severe depression unresponsive to previous treatments [29]. However, few studies support the use of multimodal interventions in this patient group. Of the five studies that evaluated interdisciplinary"
+  },
+  {
+    "doc_id": "pmc13849795_c14",
+    "source": "PMC13849795 · Mindfulness-Based Cognitive Therapy (MBCT) & Rumination — Background",
+    "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "The aim of this study was to examine whether adding MBCT after an interdisciplinary rehabilitation programme is beneficial for individuals with current major depressive symptoms, as well as for those with minimal depressive symptoms at the start of MBCT treatment. Because MBCT was originally developed as a relapse-prevention intervention for recurrent depression [2, 8], depressive symptom severity at the start of MBCT was considered the primary clinical stratification variable. Anxiety and hopelessness were examined as secondary outcome measures rather than grouping variables. We hypothesized that MBCT would help patients maintain recovery after the interdisciplinary rehabilitation programme. Additionally, we h"
   }
 ]

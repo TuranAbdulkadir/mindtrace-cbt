@@ -92,8 +92,12 @@ def model_metrics() -> dict:
     """Expose honest offline evaluation metrics (for presenter X-Ray transparency)."""
     report_path = ARTIFACTS_ROOT / "phase2_models" / "phase2_eval_report.json"
     if not report_path.exists():
-        return {"onnx_ready": ml_runtime.ready, "report": None}
-    return {"onnx_ready": ml_runtime.ready, "report": json.loads(report_path.read_text(encoding="utf-8"))}
+        return {"onnx_ready": ml_runtime.ready, "rag_chunk_count": len(ml_runtime._kb), "report": None}
+    return {
+        "onnx_ready": ml_runtime.ready,
+        "rag_chunk_count": len(ml_runtime._kb),
+        "report": json.loads(report_path.read_text(encoding="utf-8")),
+    }
 
 
 @app.post("/session", response_model=SessionTokenResponse)
@@ -249,10 +253,13 @@ def chat(req: ChatRequest, cfg: Settings = Depends(get_settings)) -> ChatRespons
         )
 
     # Layers 2-5: Distortions + Clinical RAG + Grounded LLM / Fallback
+    req_state = req.session_state.model_copy(deep=True)
+    if req.emotion_tag:
+        req_state.emotion_tag = req.emotion_tag
     result = run_cbt_turn(
         message=req.message,
         mood_rating=req.mood_rating,
-        state=req.session_state,
+        state=req_state,
         mode=req.mode,
         language=guard.language,
         cfg=cfg,
