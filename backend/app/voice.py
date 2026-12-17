@@ -52,8 +52,8 @@ async def synthesize_speech_bytes(text: str, language: str, cfg: Settings) -> tu
         try:
             voice = "shimmer" if language == "en" else "sage"
             instructions = (
-                "Speak in a calm, warm, empathetic, unhurried clinical psychologist tone. "
-                "Keep pacing gentle and reassuring, with natural pauses between questions."
+                "Speak in the calm, grounded, unhurried voice of an experienced clinical psychologist in a quiet therapy room. "
+                "Use gentle warmth, steady pacing, natural micro-pauses after empathic reflections, and clear, natural Turkish/English pronunciation—never sound rushed or robotic."
             )
             async with httpx.AsyncClient(timeout=15.0) as client:
                 resp = await client.post(

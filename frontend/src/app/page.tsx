@@ -305,8 +305,8 @@ export default function MindTracePage() {
     };
   }, [showBreathingModal]);
 
-  const playVoiceReply = async (text: string, lang: string, token: string) => {
-    if (!voiceOutputEnabled || !token) return;
+  const playVoiceReply = async (text: string, lang: string, token: string, force = false) => {
+    if ((!voiceOutputEnabled && !force) || !token) return;
     try {
       if (currentAudioRef.current) currentAudioRef.current.pause();
       setVoiceStatus("Synthesizing therapist voice...");
@@ -561,8 +561,8 @@ export default function MindTracePage() {
                 <h1 className="text-base sm:text-lg font-serif font-bold tracking-tight text-[#1E293B]">
                   MindTrace CBT
                 </h1>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#E6F0EE] text-[#1F6E65] border border-[#1F6E65]/20">
-                  110-Chunk Clinical RAG · ONNX
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E6F0EE] text-[#1F6E65] border border-[#1F6E65]/25 shadow-xs">
+                  120-Chunk Clinical RAG · 7 PMC + Beck + WHO
                 </span>
               </div>
               <p className="text-xs text-[#57534E]">
@@ -722,18 +722,30 @@ export default function MindTracePage() {
                       : "bg-[#E6F0EE] text-[#1E293B] border border-[#1F6E65]/30"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-4 mb-1">
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
                     <span className="text-[11px] font-bold uppercase tracking-wide text-[#57534E]">
-                      {m.role === "user" ? "You" : "MindTrace CBT"}
+                      {m.role === "user" ? "You" : "MindTrace Psychologist"}
                     </span>
-                    {m.xray?.retrieved_protocol && (
-                      <button
-                        onClick={() => setInspectorTab("sources")}
-                        className="text-[10px] font-medium text-[#1F6E65] underline decoration-dotted"
-                      >
-                        {m.xray.retrieved_protocol.title.split("·")[0].trim()}
-                      </button>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {m.role === "assistant" && (
+                        <button
+                          onClick={() => playVoiceReply(m.text, m.xray?.language_detected || (speechLang === "tr-TR" ? "tr" : "en"), sessionToken, true)}
+                          className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/70 hover:bg-white text-[#1F6E65] border border-[#1F6E65]/20 inline-flex items-center gap-1 transition"
+                          title="Listen / Replay therapist voice"
+                        >
+                          <Volume2 className="w-3 h-3" />
+                          Listen
+                        </button>
+                      )}
+                      {m.xray?.retrieved_protocol && (
+                        <button
+                          onClick={() => setInspectorTab("sources")}
+                          className="text-[10px] font-medium text-[#1F6E65] underline decoration-dotted"
+                        >
+                          {m.xray.retrieved_protocol.title.split("·")[0].trim()}
+                        </button>
+                      )}
+                    </div>
                   </div>
                   {renderCleanText(m.text)}
 
@@ -758,7 +770,7 @@ export default function MindTracePage() {
             {isSending && (
               <div className="text-xs text-[#57534E] italic px-2 flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#1F6E65] animate-spin" />
-                Running bilingual crisis guard, ONNX model, and 110-chunk clinical RAG...
+                Running bilingual crisis guard, clinical model, and 120-chunk clinical RAG...
               </div>
             )}
             <div ref={chatEndRef} />
@@ -1213,7 +1225,7 @@ export default function MindTracePage() {
                 {evalMetrics?.report?.distortions?.student_top2_hit_rate !== undefined && (
                   <div>• Student Short-Sentence Top-2 Hit Rate: <strong className="text-amber-300">{(evalMetrics.report.distortions.student_top2_hit_rate * 100).toFixed(1)}%</strong></div>
                 )}
-                <div>• Corpus indexed: 7 NIH/PMC full-text papers + Beck CBT + WHO PM+ guides (110 chunks)</div>
+                <div>• Corpus indexed: 7 NIH/PMC full-text papers + Beck/Burns/MI/Attachment/ACT/WHO guides (120 chunks)</div>
               </div>
             </div>
           )}

@@ -129,6 +129,95 @@
     "text": "Objective peer bullying, verbal abuse, threats, or social exclusion are real external stressors—NOT cognitive distortions. Do not ask the victim to challenge whether the mistreatment is real. First validate that mistreatment is unacceptable and not their fault; then focus on practical safety boundaries, documenting incidents, distancing from unsafe dynamics, and reaching out to trusted allies, family, or campus counseling."
   },
   {
+    "doc_id": "judith-beck-downward-arrow",
+    "source": "Beck, J. S. (2020) · Cognitive Behavior Therapy: Basics and Beyond — Core Beliefs",
+    "technique": "Downward Arrow & Core Belief Formulation (Helplessness / Unlovability / Worthlessness)",
+    "distortions": [
+      "LABELING",
+      "OVERGENERALIZATION",
+      "PERSONALIZATION"
+    ],
+    "text": "Beneath surface automatic thoughts often sit rigid core beliefs around helplessness ('I am incompetent'), unlovability ('I will always be rejected'), or worthlessness. Use the Downward Arrow gently ('If that thought were true, what would it say about you?') to uncover the underlying theme without shaming the client."
+  },
+  {
+    "doc_id": "beck-cognitive-triad",
+    "source": "Beck, A. T. (1979) · Cognitive Triad of Depression",
+    "technique": "Triad Mapping (Self, World/Others, Future)",
+    "distortions": [
+      "FORTUNE_TELLING",
+      "ALL_OR_NOTHING",
+      "MENTAL_FILTER"
+    ],
+    "text": "Depressive schemas distort three domains simultaneously: negative view of the self ('I am defective'), the world/others ('people are unfair or rejecting'), and the future ('nothing will ever improve'). Gently separate which of the three domains is most active right now and test it against one grounded observation."
+  },
+  {
+    "doc_id": "mi-oars-ambivalence",
+    "source": "Miller & Rollnick · Motivational Interviewing (OARS Clinical Alliance)",
+    "technique": "Reflective Listening & Exploring Ambivalence Without Lecturing",
+    "distortions": [
+      "LOW_MOTIVATION"
+    ],
+    "text": "When a person feels stuck, conflicted, or pressured by family/expectations, avoid giving unsolicited advice checklists. Use complex reflections to name the unspoken emotion or two-sided ambivalence ('Part of you wants approval, yet another part feels exhausted'), supporting autonomy and collaborative pacing."
+  },
+  {
+    "doc_id": "attachment-relational-patterns",
+    "source": "Bowlby & Ainsworth · Attachment Theory & Relational Triggers",
+    "technique": "Relational Pattern & Emotional Need Attunement",
+    "distortions": [
+      "MIND_READING",
+      "PERSONALIZATION"
+    ],
+    "text": "In romantic, friendship, or family conflicts, intense fear of abandonment or feeling unheard often activates early attachment strategies (protesting, withdrawing, or self-silencing). Help the client identify the core relational need underneath the argument—such as wanting reassurance, respect, or emotional safety—rather than debating surface details."
+  },
+  {
+    "doc_id": "act-cognitive-defusion",
+    "source": "Hayes et al. · Acceptance & Commitment Therapy (ACT) — Cognitive Defusion",
+    "technique": "Defusion & Values-Anchored Next Step",
+    "distortions": [
+      "CATASTROPHIZING",
+      "EMOTIONAL_REASONING"
+    ],
+    "text": "When arguing with a sticky thought fails, help the person step back from literal belief ('I notice I am having the thought that...') and reconnect with personal values: what kind of person or student do they want to be in this moment even while anxiety is present?"
+  },
+  {
+    "doc_id": "neff-self-compassion",
+    "source": "Neff, K. (2003) · Self-Compassion vs. Harsh Self-Criticism",
+    "technique": "Common Humanity & Compassionate Reframing",
+    "distortions": [
+      "SHOULD_STATEMENTS",
+      "LABELING"
+    ],
+    "text": "Perfectionistic 'should' rules amplify shame and freeze action. Invite the client to notice that struggle and imperfection are part of shared human experience, and ask how they would speak to a close friend carrying this exact exhaustion."
+  },
+  {
+    "doc_id": "cbti-sleep-stress-anchoring",
+    "source": "CBT-I & WHO Stress Management · Sleep & Physiological Anchoring",
+    "technique": "Stimulus Control & Evening De-escalation",
+    "distortions": [
+      "HIGH_DISTRESS_REGULATION",
+      "PANIC"
+    ],
+    "text": "Acute stress and rumination often peak late at night. Recommend separating the bed from anxious problem-solving (20-minute rule), anchoring wake-up time, and writing a brief 'worry parking' note before sleep instead of forcing immediate solutions."
+  },
+  {
+    "doc_id": "apa-ethics-ai-therapy-limits",
+    "source": "APA Ethical Principles & Digital Mental Health Safety Guidelines",
+    "technique": "Clinical Transparency, Non-Diagnosis & Pseudo-Empathy Boundaries",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "AI conversational agents are adjunctive educational/self-reflection tools—not licensed therapists. Key clinical risks include sycophancy (agreeing with harmful avoidance), pseudo-empathy, hallucinated clinical claims, and missed suicidality. Safe systems enforce deterministic crisis escalation, abstention under uncertainty, and post-LLM output filtering."
+  },
+  {
+    "doc_id": "rct-meta-synthesis-woebot-wysa-li",
+    "source": "Clinical Evidence Synthesis · Fitzpatrick 2017, Inkster 2018 & Li et al. 2023",
+    "technique": "Evidence-Based Effect Sizes, Dropout & Alliance Caveats",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Fitzpatrick et al. (2017) found Woebot reduced PHQ-9 depressive symptoms over 2 weeks vs. an information-only control (d=0.44) in young adults. Inkster et al. (2018) observed higher mood gains among frequent Wysa users in a real-world observational sample (non-RCT). Li et al. (2023) meta-analysis reported small-to-moderate reductions in depression/anxiety across AI chatbots, while highlighting high dropout rates and the need for human oversight."
+  },
+  {
     "doc_id": "pmc5478797_abs",
     "source": "Fitzpatrick, Darcy & Vierhile (2017) · JMIR Mental Health (Woebot RCT) — Abstract",
     "technique": "Peer-Reviewed Clinical Evidence (PMC Open Access)",
