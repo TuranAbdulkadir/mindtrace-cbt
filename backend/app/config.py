@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0-phase1"
     app_env: str = "development"
     log_level: str = "INFO"
+    low_memory_mode: bool = False
 
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001"
     session_signing_secret: str = "dev-only-change-before-deploy-secret"

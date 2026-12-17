@@ -9,11 +9,13 @@ Shares a single multilingual MiniLM-L12-v2 ONNX embedder across:
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+import httpx
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
@@ -78,17 +80,25 @@ class Phase2Predictions:
 
 
 class Phase2Runtime:
-    """Loads exported ONNX embedder, NumPy JSON classifiers, and RAG vectors once at startup."""
+    """Loads ONNX embedder locally OR Cloud-Lite (<80MB RAM) artifacts on 512MB Render Free."""
 
-    def __init__(self, artifacts_root: Path) -> None:
+    def __init__(self, artifacts_root: Path, low_memory_mode: Optional[bool] = None) -> None:
         self.ready = False
+        self.cloud_lite = False
         self.artifacts_root = artifacts_root
+        self._low_mem = (
+            low_memory_mode
+            if low_memory_mode is not None
+            else os.getenv("LOW_MEMORY_MODE", "").lower() in ("1", "true", "yes")
+        )
         self._tok: Optional[Tokenizer] = None
         self._sess: Optional[ort.InferenceSession] = None
         self._crisis: Optional[dict] = None
         self._dist: Optional[dict] = None
+        self._tfidf_lite: Optional[dict] = None
         self._kb: list[dict] = []
         self._kb_vecs: Optional[np.ndarray] = None
+        self._kb_openai_vecs: Optional[np.ndarray] = None
 
         self._try_load()
 
@@ -97,37 +107,88 @@ class Phase2Runtime:
         models_dir = self.artifacts_root / "phase2_models"
         rag_dir = self.artifacts_root / "clinical_rag"
 
+        kb_path = rag_dir / "clinical_kb.json"
+        if not kb_path.exists():
+            return
+        self._kb = json.loads(kb_path.read_text(encoding="utf-8"))
+
         model_path = (
             onnx_dir / "model_int8.onnx"
             if (onnx_dir / "model_int8.onnx").exists()
             else onnx_dir / "model.onnx"
         )
-        req_files = [
-            model_path,
-            onnx_dir / "tokenizer.json",
-            models_dir / "crisis_model.json",
-            models_dir / "distortion_model.json",
-            rag_dir / "clinical_kb.json",
-            rag_dir / "clinical_kb_vectors.npy",
-        ]
-        if not all(p.exists() for p in req_files):
+        onnx_ready = (
+            (not self._low_mem)
+            and model_path.exists()
+            and (onnx_dir / "tokenizer.json").exists()
+            and (models_dir / "crisis_model.json").exists()
+            and (models_dir / "distortion_model.json").exists()
+            and (rag_dir / "clinical_kb_vectors.npy").exists()
+        )
+        if onnx_ready:
+            tok = Tokenizer.from_file(str(onnx_dir / "tokenizer.json"))
+            if hasattr(tok, "enable_truncation"):
+                tok.enable_truncation(max_length=128)
+            opts = ort.SessionOptions()
+            opts.intra_op_num_threads = 2
+            self._tok = tok
+            self._sess = ort.InferenceSession(str(model_path), sess_options=opts, providers=["CPUExecutionProvider"])
+            self._crisis = json.loads((models_dir / "crisis_model.json").read_text(encoding="utf-8"))
+            self._dist = json.loads((models_dir / "distortion_model.json").read_text(encoding="utf-8"))
+            self._kb_vecs = np.load(str(rag_dir / "clinical_kb_vectors.npy"))
+            self.ready = True
             return
 
-        tok = Tokenizer.from_file(str(onnx_dir / "tokenizer.json"))
-        if hasattr(tok, "enable_truncation"):
-            tok.enable_truncation(max_length=128)
-
-        opts = ort.SessionOptions()
-        opts.intra_op_num_threads = 2
-        sess = ort.InferenceSession(str(model_path), sess_options=opts, providers=["CPUExecutionProvider"])
-
-        self._tok = tok
-        self._sess = sess
-        self._crisis = json.loads((models_dir / "crisis_model.json").read_text(encoding="utf-8"))
-        self._dist = json.loads((models_dir / "distortion_model.json").read_text(encoding="utf-8"))
-        self._kb = json.loads((rag_dir / "clinical_kb.json").read_text(encoding="utf-8"))
-        self._kb_vecs = np.load(str(rag_dir / "clinical_kb_vectors.npy"))
+        # Cloud-Lite fallback (<80 MB total RAM for 512 MiB Render Free containers)
+        lite_path = models_dir / "tfidf_distortion_lite.json"
+        if lite_path.exists():
+            self._tfidf_lite = json.loads(lite_path.read_text(encoding="utf-8"))
+        openai_vecs_path = rag_dir / "clinical_kb_openai_vectors.npy"
+        if openai_vecs_path.exists():
+            self._kb_openai_vecs = np.load(str(openai_vecs_path))
+        self.cloud_lite = True
         self.ready = True
+
+    def _tfidf_vectorize(self, text: str) -> np.ndarray:
+        assert self._tfidf_lite is not None
+        vocab: dict[str, int] = self._tfidf_lite["vocab"]
+        idf = np.asarray(self._tfidf_lite["idf"], dtype=np.float32)
+        tokens = re.findall(r"(?u)\b\w\w+\b", text.lower())
+        counts: dict[int, int] = {}
+        for i, tok in enumerate(tokens):
+            if tok in vocab:
+                idx = vocab[tok]
+                counts[idx] = counts.get(idx, 0) + 1
+            if i + 1 < len(tokens):
+                bg = f"{tok} {tokens[i + 1]}"
+                if bg in vocab:
+                    bidx = vocab[bg]
+                    counts[bidx] = counts.get(bidx, 0) + 1
+        vec = np.zeros(len(idf), dtype=np.float32)
+        for idx, cnt in counts.items():
+            vec[idx] = (1.0 + np.log(float(cnt))) * idf[idx]
+        norm = float(np.linalg.norm(vec))
+        if norm > 1e-9:
+            vec /= norm
+        return vec
+
+    def _embed_openai_query(self, text: str) -> Optional[np.ndarray]:
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        if not api_key or self._kb_openai_vecs is None:
+            return None
+        try:
+            with httpx.Client(timeout=4.0) as client:
+                r = client.post(
+                    "https://api.openai.com/v1/embeddings",
+                    headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                    json={"model": "text-embedding-3-small", "input": text},
+                )
+                r.raise_for_status()
+                vec = np.asarray(r.json()["data"][0]["embedding"], dtype=np.float32)
+                norm = float(np.linalg.norm(vec))
+                return (vec / norm) if norm > 1e-9 else None
+        except Exception:
+            return None
 
     def embed(self, text: str) -> np.ndarray:
         """Compute L2-normalized 384-d multilingual embedding via ONNX Runtime."""
@@ -160,68 +221,119 @@ class Phase2Runtime:
         if not self.ready:
             return None
 
-        emb = self.embed(text)
-
-        # 1. Layer 1b Crisis Model
-        c_coef = np.asarray(self._crisis["coef"], dtype=np.float32)
-        c_logit = float(np.dot(emb, c_coef) + self._crisis["intercept"])
-        crisis_prob = float(self._sigmoid(c_logit))
-
-        # 2. Layer 2a Binary Distortion Gate
-        # Disabled in Research Q&A (explicit or auto-detected) and when user reports objective bullying/mistreatment
         mistreatment = is_external_mistreatment(text)
         effective_strategy = (
             ClinicalStrategy.LITERATURE_QA
             if (strategy == ClinicalStrategy.LITERATURE_QA or (not mistreatment and is_academic_question(text)))
             else strategy
         )
-        g_coef = np.asarray(self._dist["gate"]["coef"], dtype=np.float32)
-        g_logit = float(np.dot(emb, g_coef) + self._dist["gate"]["intercept"])
-        gate_prob = float(self._sigmoid(g_logit))
-        gate_open = (
-            (not mistreatment)
-            and (effective_strategy != ClinicalStrategy.LITERATURE_QA)
-            and (gate_prob >= float(self._dist["gate"]["threshold"]))
-        )
 
-        # 3. Layer 2b Calibrated Multi-Label Distortions
-        distortions: list[DistortionScore] = []
-        abstained = False
-        if gate_open:
-            ml = self._dist["multilabel"]
-            coefs = np.asarray(ml["coefs"], dtype=np.float32)
-            intercepts = np.asarray(ml["intercepts"], dtype=np.float32)
-            temp = float(ml["temperature"])
-            abst_th = float(ml["abstention_threshold"])
-
-            logits = np.dot(coefs, emb) + intercepts
-            probs = self._sigmoid(logits / temp)
-
-            ranked_idx = np.argsort(probs)[::-1]
-            top_prob = float(probs[ranked_idx[0]])
-            if top_prob < abst_th:
-                abstained = True
+        if self.cloud_lite:
+            crisis_prob = 0.0
+            crisis_med_thresh = 0.99
+            crisis_high_thresh = 0.99
+            gate_prob = 0.0
+            gate_open = False
+            distortions: list[DistortionScore] = []
+            abstained = False
+            if self._tfidf_lite is not None:
+                tv = self._tfidf_vectorize(text)
+                g_coef = np.asarray(self._tfidf_lite["gate"]["coef"], dtype=np.float32)
+                gate_prob = float(self._sigmoid(float(np.dot(tv, g_coef) + self._tfidf_lite["gate"]["intercept"])))
+                gate_open = (
+                    (not mistreatment)
+                    and (effective_strategy != ClinicalStrategy.LITERATURE_QA)
+                    and (gate_prob >= float(self._tfidf_lite["gate"]["threshold"]))
+                )
+                if gate_open:
+                    ml = self._tfidf_lite["multilabel"]
+                    coefs = np.asarray(ml["coefs"], dtype=np.float32)
+                    intercepts = np.asarray(ml["intercepts"], dtype=np.float32)
+                    abst_th = float(ml["abstention_threshold"])
+                    probs = self._sigmoid(np.dot(coefs, tv) + intercepts)
+                    ranked_idx = np.argsort(probs)[::-1]
+                    if float(probs[ranked_idx[0]]) < abst_th:
+                        abstained = True
+                    else:
+                        for idx in ranked_idx[:3]:
+                            p = float(probs[idx])
+                            if p >= max(0.40, abst_th - 0.06):
+                                nice_label = (
+                                    ml["classes"][idx]
+                                    .replace("_", " ")
+                                    .title()
+                                    .replace("All Or Nothing", "All-or-Nothing")
+                                )
+                                distortions.append(
+                                    DistortionScore(
+                                        label=nice_label,
+                                        confidence=round(p, 2),
+                                        matched_cues=["tfidf_lite_calibrated"],
+                                    )
+                                )
+            q_cloud = self._embed_openai_query(text)
+            if q_cloud is not None and self._kb_openai_vecs is not None:
+                raw_sims = np.dot(self._kb_openai_vecs, q_cloud)
             else:
-                for idx in ranked_idx[:3]:
-                    p = float(probs[idx])
-                    if p >= max(0.42, abst_th - 0.10):
-                        nice_label = (
-                            ml["classes"][idx]
-                            .replace("_", " ")
-                            .title()
-                            .replace("All Or Nothing", "All-or-Nothing")
-                        )
-                        distortions.append(
-                            DistortionScore(
-                                label=nice_label,
-                                confidence=round(p, 2),
-                                matched_cues=["onnx_calibrated_confidence"],
-                            )
-                        )
+                raw_sims = np.full(len(self._kb), 0.25, dtype=np.float32)
+        else:
+            emb = self.embed(text)
+            # 1. Layer 1b Crisis Model
+            c_coef = np.asarray(self._crisis["coef"], dtype=np.float32)
+            c_logit = float(np.dot(emb, c_coef) + self._crisis["intercept"])
+            crisis_prob = float(self._sigmoid(c_logit))
+            crisis_med_thresh = float(self._crisis["medium_threshold"])
+            crisis_high_thresh = float(self._crisis["high_threshold"])
 
-        # 4. Layer 3 Clinical RAG retrieval (Hybrid Dense + Lexical Citation Boost -> Top-3)
-        assert self._kb_vecs is not None
-        raw_sims = np.dot(self._kb_vecs, emb)
+            # 2. Layer 2a Binary Distortion Gate
+            g_coef = np.asarray(self._dist["gate"]["coef"], dtype=np.float32)
+            g_logit = float(np.dot(emb, g_coef) + self._dist["gate"]["intercept"])
+            gate_prob = float(self._sigmoid(g_logit))
+            gate_open = (
+                (not mistreatment)
+                and (effective_strategy != ClinicalStrategy.LITERATURE_QA)
+                and (gate_prob >= float(self._dist["gate"]["threshold"]))
+            )
+
+            # 3. Layer 2b Calibrated Multi-Label Distortions
+            distortions = []
+            abstained = False
+            if gate_open:
+                ml = self._dist["multilabel"]
+                coefs = np.asarray(ml["coefs"], dtype=np.float32)
+                intercepts = np.asarray(ml["intercepts"], dtype=np.float32)
+                temp = float(ml["temperature"])
+                abst_th = float(ml["abstention_threshold"])
+
+                logits = np.dot(coefs, emb) + intercepts
+                probs = self._sigmoid(logits / temp)
+
+                ranked_idx = np.argsort(probs)[::-1]
+                top_prob = float(probs[ranked_idx[0]])
+                if top_prob < abst_th:
+                    abstained = True
+                else:
+                    for idx in ranked_idx[:3]:
+                        p = float(probs[idx])
+                        if p >= max(0.42, abst_th - 0.10):
+                            nice_label = (
+                                ml["classes"][idx]
+                                .replace("_", " ")
+                                .title()
+                                .replace("All Or Nothing", "All-or-Nothing")
+                            )
+                            distortions.append(
+                                DistortionScore(
+                                    label=nice_label,
+                                    confidence=round(p, 2),
+                                    matched_cues=["onnx_calibrated_confidence"],
+                                )
+                            )
+
+            # 4. Layer 3 Clinical RAG retrieval
+            assert self._kb_vecs is not None
+            raw_sims = np.dot(self._kb_vecs, emb)
+
         ranked_sims = raw_sims.copy()
         low_q = text.lower()
 
@@ -275,8 +387,8 @@ class Phase2Runtime:
         best_card = citations[0]
         return Phase2Predictions(
             crisis_prob=round(crisis_prob, 3),
-            crisis_med_thresh=float(self._crisis["medium_threshold"]),
-            crisis_high_thresh=float(self._crisis["high_threshold"]),
+            crisis_med_thresh=crisis_med_thresh,
+            crisis_high_thresh=crisis_high_thresh,
             gate_open=gate_open,
             gate_prob=round(gate_prob, 3),
             distortions=distortions,

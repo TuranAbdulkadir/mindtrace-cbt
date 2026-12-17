@@ -49,7 +49,7 @@ presenter_guard = PresenterPinGuard(
 _BACKEND_ARTIFACTS = Path(__file__).resolve().parent.parent / "artifacts"
 _PIPELINE_ARTIFACTS = Path(__file__).resolve().parent.parent.parent / "ml_pipeline" / "artifacts"
 ARTIFACTS_ROOT = _BACKEND_ARTIFACTS if (_BACKEND_ARTIFACTS / "onnx_embedder").exists() else _PIPELINE_ARTIFACTS
-ml_runtime = Phase2Runtime(ARTIFACTS_ROOT)
+ml_runtime = Phase2Runtime(ARTIFACTS_ROOT, low_memory_mode=settings.low_memory_mode)
 
 app = FastAPI(
     title=settings.app_name,

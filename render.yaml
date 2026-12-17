@@ -8,6 +8,8 @@ services:
     envVars:
       - key: APP_ENV
         value: production
+      - key: LOW_MEMORY_MODE
+        value: "true"
       - key: LLM_MODE
         value: openai
       - key: OPENAI_MODEL

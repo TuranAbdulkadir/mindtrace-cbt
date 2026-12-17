@@ -13,8 +13,6 @@ RUN pip install --upgrade pip && pip install -r requirements.txt
 COPY backend/app ./app
 COPY backend/artifacts/clinical_rag ./artifacts/clinical_rag
 COPY backend/artifacts/phase2_models ./artifacts/phase2_models
-COPY backend/artifacts/onnx_embedder/model_int8.onnx ./artifacts/onnx_embedder/model_int8.onnx
-COPY backend/artifacts/onnx_embedder/tokenizer.json ./artifacts/onnx_embedder/tokenizer.json
 
 # HF Spaces defaults to port 7860; Render/Railway/Cloud Run inject $PORT
 ENV PORT=7860
