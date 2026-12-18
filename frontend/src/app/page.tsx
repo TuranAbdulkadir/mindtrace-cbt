@@ -7,6 +7,7 @@ import {
   BookOpen,
   Brain,
   Check,
+  ClipboardCheck,
   ClipboardList,
   Compass,
   Copy,
@@ -28,6 +29,7 @@ import {
   X,
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import ClinicalCheckInModal from "../components/ClinicalCheckInModal";
 
 function getApiBase(): string {
   if (typeof window !== "undefined") {
@@ -268,7 +270,7 @@ export default function MindTracePage() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hoş geldiniz. MindTrace CBT, Aaron Beck'in Bilişsel Davranışçı Terapisi, DBT/ACT, Motivasyonel Görüşme, WHO PM+ protokolleri ve 21 hakemli NIH/PMC klinik çalışmasından beslenen şeffaf bir psikolojik yansıtma ve analiz asistanıdır.\n\nAşağıdan sıkıntı düzeyini ve duygunu seçip ister günlük bir durum anlatabilir, ister mikrofonla konuşabilir, istersen de doğrudan klinik psikoloji & araştırma soruları sorabilirsin.",
+      text: "Hoş geldiniz. MindTrace CBT, Aaron Beck'in Bilişsel Davranışçı Terapisi, DBT/ACT, Motivasyonel Görüşme, WHO PM+ protokolleri ve 47 hakemli NIH/PMC klinik çalışması ile 35 kuram kartından beslenen şeffaf bir psikolojik yansıtma ve analiz asistanıdır.\n\nAşağıdan sıkıntı düzeyini ve duygunu seçip ister günlük bir durum anlatabilir, ister mikrofonla konuşabilir, istersen de doğrudan klinik psikoloji & araştırma soruları sorabilirsin.",
     },
   ]);
   const [inputText, setInputText] = useState("");
@@ -303,6 +305,7 @@ export default function MindTracePage() {
   const [showPinModal, setShowPinModal] = useState(false);
   const [pinDraft, setPinDraft] = useState("");
   const [showQrModal, setShowQrModal] = useState(false);
+  const [showCheckInModal, setShowCheckInModal] = useState(false);
   const [showBreathingModal, setShowBreathingModal] = useState(false);
   const [breathPhase, setBreathPhase] = useState<"Inhale slowly (4s)" | "Exhale gently (6s)">("Inhale slowly (4s)");
   const [evalMetrics, setEvalMetrics] = useState<EvalMetricsResponse | null>(null);
@@ -813,6 +816,15 @@ export default function MindTracePage() {
             >
               {voiceOutputEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5 text-[#64748B]" />}
               {isSpeaking ? "Speaking" : voiceOutputEnabled ? "Voice On" : "Voice Off"}
+            </button>
+
+            <button
+              onClick={() => setShowCheckInModal(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#1F6E65]/35 bg-[#1F6E65] text-white hover:bg-[#17554E] transition shadow-xs"
+              title="0 API · 12 Maddelik Şeffaf Klinik Check-In"
+            >
+              <ClipboardCheck className="w-3.5 h-3.5" />
+              {uiLang === "tr" ? "Öz-Değerlendirme" : "Check-In (12)"}
             </button>
 
             <button
@@ -1731,6 +1743,20 @@ export default function MindTracePage() {
             </p>
           </div>
         </div>
+      )}
+
+      {/* 12-Item Transparent Clinical Check-In Modal (0 API) */}
+      {showCheckInModal && (
+        <ClinicalCheckInModal
+          uiLang={uiLang}
+          onClose={() => setShowCheckInModal(false)}
+          onApplyToChat={({ summaryText, suggestedStrategy, suggestedMood }) => {
+            setStrategy(suggestedStrategy);
+            setMoodRating(suggestedMood);
+            setInputText(summaryText);
+            setShowCheckInModal(false);
+          }}
+        />
       )}
 
       {/* WHO 4-6 Breathing + 5-4-3-2-1 Grounding Modal */}
