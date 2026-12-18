@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from app.crisis_guard import fold_turkish_ascii
+from app.early_screening import extract_screening_signals
 from app.schemas import (
     ClientSessionState,
     ClinicalStrategy,
@@ -169,21 +170,37 @@ def fallback_socratic_reply(
 
     # 4b. Early Screening Strategy (Depression & Anxiety Early Detection)
     if strategy == ClinicalStrategy.EARLY_SCREENING:
-        dist_note = (
-            f" Saptanan bilişsel örüntü: {distortions[0].label}."
-            if distortions
-            else ""
-        )
+        sig = extract_screening_signals(message, next_state)
+        dist_note = f" | Bilişsel örüntü: {distortions[0].label}" if distortions else ""
         if language == "tr":
+            dep_txt = ", ".join(sig.depressive_cues) if sig.depressive_cues else "henüz belirtilmedi"
+            anx_txt = ", ".join(sig.anxiety_cues) if sig.anxiety_cues else "henüz belirtilmedi"
+            slp_txt = ", ".join(sig.sleep_energy_cues) if sig.sleep_energy_cues else "henüz belirtilmedi"
+            dur_txt = ", ".join(sig.duration_mentions) if sig.duration_mentions else "belirtilmedi"
+            if next_state.turn_count >= 2 or (sig.duration_mentions and (sig.depressive_cues or sig.anxiety_cues)):
+                return (
+                    f"**Erken Tarama & Risk Değerlendirmesi (Tanı Değildir)**\n"
+                    f"- **Depresif Sinyaller (PHQ-2/Beck):** {dep_txt}\n"
+                    f"- **Anksiyete Sinyalleri (GAD-2/Dugas):** {anx_txt}\n"
+                    f"- **Uyku & Enerji (CBT-I):** {slp_txt} | **Süre:** {dur_txt}{dist_note}\n\n"
+                    f"Paylaştığın verilere göre erken tarama deseni **{sig.screening_tier}** yönünde görünüyor. "
+                    "Bu bir tıbbi tanı değildir; belirtiler 2 haftayı aşıyorsa veya günlük işlevselliğini düşürüyorsa bir klinik psikolog/psikiyatri uzmanıyla görüşmen önerilir. "
+                    "İstersen şimdi bu sinyallere uygun BDT protokolüne (Beck / Dugas / Martell TRAP-TRAC) geçebiliriz."
+                )
+            missing_q = (
+                "Bu belirtiler yaklaşık kaç haftadır devam ediyor ve uyku düzeninle günlük enerjini nasıl etkiliyor?"
+                if not sig.duration_mentions
+                else "Bu durum günlük iş/ders performansını ve keyif aldığın aktivitelere ilgini nasıl etkiliyor?"
+            )
             return (
-                f"Erken Tarama Modu: Paylaştığın {focus_quote} ifadesini depresyon ve anksiyete erken belirtileri açısından değerlendiriyorum.{dist_note} "
-                "(Not: Bu bir tıbbi tanı değildir, yapılandırılmış erken tarama sürecidir.) "
-                "Daha net bir profil çıkarabilmem için: Bu durum yaklaşık kaç haftadır devam ediyor ve uyku düzenini, günlük enerjini ya da keyif aldığın aktiviteleri nasıl etkiliyor?"
+                f"Erken Tarama Modu: Şu ana kadar paylaştıklarında "
+                f"depresyon sinyali ({dep_txt}) ve anksiyete sinyali ({anx_txt}) izleri görülüyor{dist_note}. "
+                f"(Not: Bu bir tıbbi tanı değil, yapılandırılmış erken taramadır.) {missing_q}"
             )
         return (
-            f"Early Screening Mode: I am evaluating {focus_quote} strictly for early depression and anxiety risk signals "
-            "(note: this is structured early screening, not a medical diagnosis). "
-            "To map your profile accurately: how many weeks has this been going on, and how has it affected your sleep, daily energy, or interest in activities?"
+            f"Early Screening Mode (pattern: {sig.screening_tier}): I am tracking depressive ({', '.join(sig.depressive_cues) or 'none yet'}) "
+            f"and anxiety ({', '.join(sig.anxiety_cues) or 'none yet'}) indicators strictly from your words (not a medical diagnosis). "
+            "How many weeks has this lasted, and how is it affecting your sleep, energy, or daily functioning?"
         )
 
     # 5. High-distress physiological regulation first (>= 8/10 on early turn)

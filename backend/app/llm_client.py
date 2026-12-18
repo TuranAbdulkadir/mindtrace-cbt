@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import httpx
 
 from app.config import Settings
+from app.early_screening import extract_screening_signals
 from app.schemas import ClientSessionState, ClinicalStrategy, PipelineMode, ProtocolCard
 
 SAFE_SYSTEM_PROMPT = """You are MindTrace CBT, an experienced clinical psychologist in a live 1-on-1 therapy room (trained in Aaron Beck's Cognitive Therapy, David Burns' cognitive restructuring, Schema/Core Belief work, and WHO PM+), and a clinical psychology researcher when asked academic or AI-safety questions.
@@ -104,12 +105,18 @@ def _build_chat_messages(
             f"- [{c.protocol_id} | {c.source_type}] {c.title} (dense={c.similarity or 0.0:.2f}, hybrid={c.hybrid_score or 0.0:.2f}): {c.guidance}"
             for c in citations[:3]
         )
+    screening_block = ""
+    if strategy == ClinicalStrategy.EARLY_SCREENING:
+        sig = extract_screening_signals(message, state)
+        screening_block = f"\n{sig.format_context_block()}\n"
+
     clinical_context = (
         f"[CLINICAL CONTEXT FOR THIS TURN]\n"
         f"Strategy Mode: {strategy.value} | Stage: {state.stage.value} | Turn: {state.turn_count + 1}\n"
         f"Distress: {mood_rating if mood_rating is not None else state.latest_mood}/10 | Primary Emotion Tag: {state.emotion_tag or 'Unspecified'}\n"
         f"Situation Tracked: {state.situation or 'None yet'} | Prior Thought: {state.automatic_thought or 'None yet'}\n"
         f"Detected Distortion Signals: {distortions_summary or 'None / Abstained'}\n"
+        f"{screening_block}"
         f"Top Retrieved Clinical/PMC Sources:\n{cite_block}\n\n"
         f"Current User Message: {message}"
     )

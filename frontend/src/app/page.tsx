@@ -980,24 +980,52 @@ export default function MindTracePage() {
               ))}
             </div>
 
-            {strategy !== "literature_qa" && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                {STAGE_LABELS.map((st) => {
-                  const active = sessionState.stage === st.key;
-                  return (
-                    <div
-                      key={st.key}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition ${
-                        active
-                          ? "bg-[#1F6E65] text-white shadow-xs"
-                          : "bg-white/75 text-[#64748B] border border-[#DCE3DF]"
-                      }`}
-                    >
-                      {uiLang === "tr" ? st.tr : st.en}
-                    </div>
-                  );
-                })}
+            {strategy === "early_screening" ? (
+              <div className="rounded-xl bg-[#E3F0ED]/80 border border-[#1F6E65]/25 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="font-bold text-[#14534C]">
+                    {uiLang === "tr" ? "Erken Tespit Akışı:" : "Screening Flow:"}
+                  </span>
+                  <span className={`px-2 py-0.5 rounded-md font-semibold ${sessionState.turn_count === 0 ? "bg-[#1F6E65] text-white" : "bg-white/80 text-[#334155]"}`}>
+                    {uiLang === "tr" ? "1. Belirti & Süre" : "1. Symptoms & Duration"}
+                  </span>
+                  <span className="text-[#64748B]">→</span>
+                  <span className={`px-2 py-0.5 rounded-md font-semibold ${sessionState.turn_count === 1 ? "bg-[#1F6E65] text-white" : "bg-white/80 text-[#334155]"}`}>
+                    {uiLang === "tr" ? "2. Uyku & İşlevsellik" : "2. Sleep & Impact"}
+                  </span>
+                  <span className="text-[#64748B]">→</span>
+                  <span className={`px-2 py-0.5 rounded-md font-semibold ${sessionState.turn_count >= 2 ? "bg-[#1F6E65] text-white" : "bg-white/80 text-[#334155]"}`}>
+                    {uiLang === "tr" ? "3. Şeffaf Tarama Özeti" : "3. Transparent Summary"}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowCheckInModal(true)}
+                  className="px-2 py-0.5 rounded-md bg-white border border-[#1F6E65]/30 text-[#14534C] font-semibold hover:bg-[#1F6E65] hover:text-white transition"
+                >
+                  {uiLang === "tr" ? "12 Soruluk PHQ-2/GAD-2 Testi (0 API)" : "12-Item PHQ-2/GAD-2 Test (0 API)"}
+                </button>
               </div>
+            ) : (
+              strategy !== "literature_qa" && (
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                  {STAGE_LABELS.map((st) => {
+                    const active = sessionState.stage === st.key;
+                    return (
+                      <div
+                        key={st.key}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition ${
+                          active
+                            ? "bg-[#1F6E65] text-white shadow-xs"
+                            : "bg-white/75 text-[#64748B] border border-[#DCE3DF]"
+                        }`}
+                      >
+                        {uiLang === "tr" ? st.tr : st.en}
+                      </div>
+                    );
+                  })}
+                </div>
+              )
             )}
           </div>
 

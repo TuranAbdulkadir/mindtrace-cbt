@@ -252,6 +252,15 @@ def retrieve_hybrid(
                 rerank += 0.25
             elif strategy == ClinicalStrategy.EMOTION_REGULATION and ("HIGH_DISTRESS_REGULATION" in tags or "PANIC" in tags):
                 rerank += 0.25
+            elif strategy == ClinicalStrategy.EARLY_SCREENING and doc.get("doc_id", "") in {
+                "beck-1979-cognitive-triad-depression",
+                "dugas-gad-intolerance-of-uncertainty",
+                "cbti-spielman-3p-insomnia",
+                "martell-behavioral-activation-trap-trac",
+                "watkins-rumination-focused-cbt",
+                "stanley-brown-safety-planning",
+            }:
+                rerank += 0.30
             elif mood_rating is not None and mood_rating >= 8 and "HIGH_DISTRESS_REGULATION" in tags:
                 rerank += 0.20
             if top_distortion_tag and top_distortion_tag in tags:
