@@ -38,6 +38,7 @@ class ClinicalStrategy(str, Enum):
     DECATASTROPHIZE = "decatastrophize"
     BEHAVIORAL_ACTIVATION = "behavioral_activation"
     EMOTION_REGULATION = "emotion_regulation"
+    EARLY_SCREENING = "early_screening"
     LITERATURE_QA = "literature_qa"
 
 

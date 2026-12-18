@@ -489,5 +489,23 @@ def test_cpt_ptsd_retrieval_uses_resick_not_janoff_bulman_and_out_of_scope_has_c
     assert oos_data["xray"]["rag_citations"] == []
 
 
+def test_early_screening_strategy_focuses_on_depression_and_anxiety():
+    rate_limiter._hits.clear()
+    rate_limiter._global_hits.clear()
+    token, state = _new_session()
+    r = client.post("/chat", json={
+        "message": "Son 3 haftadır sabahları çok yorgun uyanıyorum, derslere odaklanamıyorum ve sürekli kötü bir şey olacakmış gibi endişeleniyorum.",
+        "session_token": token,
+        "mood_rating": 7,
+        "strategy": "early_screening",
+        "session_state": state,
+    })
+    assert r.status_code == 200
+    d = r.json()
+    assert d["blocked"] is False
+    assert "erken tarama" in d["reply"].lower() or "depresyon" in d["reply"].lower()
+
+
+
 
 

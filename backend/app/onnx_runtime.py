@@ -303,7 +303,14 @@ class Phase2Runtime:
         mistreatment = is_external_mistreatment(text)
         effective_strategy = (
             ClinicalStrategy.LITERATURE_QA
-            if (strategy == ClinicalStrategy.LITERATURE_QA or (not mistreatment and is_academic_question(text, emotion_tag)))
+            if (
+                strategy == ClinicalStrategy.LITERATURE_QA
+                or (
+                    strategy != ClinicalStrategy.EARLY_SCREENING
+                    and not mistreatment
+                    and is_academic_question(text, emotion_tag)
+                )
+            )
             else strategy
         )
 

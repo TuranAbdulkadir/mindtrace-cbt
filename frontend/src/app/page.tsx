@@ -65,6 +65,7 @@ type ClinicalStrategy =
   | "decatastrophize"
   | "behavioral_activation"
   | "emotion_regulation"
+  | "early_screening"
   | "literature_qa";
 
 interface ConversationTurn {
@@ -169,6 +170,7 @@ const STRATEGY_OPTIONS: { key: ClinicalStrategy; en: string; tr: string; hint: s
   { key: "decatastrophize", en: "Decatastrophize", tr: "Felaketleştirme Testi", hint: "Beck worst/realistic probability check" },
   { key: "behavioral_activation", en: "PM+ Action", tr: "PM+ Eylem Adımı", hint: "WHO 10-min micro-step activation" },
   { key: "emotion_regulation", en: "DBT & ACT", tr: "DBT & Farkındalık", hint: "Emotion regulation & cognitive defusion" },
+  { key: "early_screening", en: "Early Screening", tr: "Erken Tespit & Tarama", hint: "Focused Depression & Anxiety early screening chat" },
   { key: "literature_qa", en: "Psych & Research Q&A", tr: "Psikoloji & Literatür", hint: "Ask clinical theories or RCT literature" },
 ];
 
@@ -228,6 +230,14 @@ const QUICK_SCENARIOS: {
     mood: 3,
     emotion: "curious",
     strategy: "literature_qa",
+  },
+  {
+    labelEn: "Early Depression/Anxiety Screen",
+    labelTr: "Erken Tespit Sohbeti",
+    text: "Son 3 haftadır sabahları çok yorgun uyanıyorum, sevdiğim şeylere ilgim azaldı ve sürekli kötü bir şey olacakmış gibi endişeleniyorum. Erken tarama açısından değerlendirir misin?",
+    mood: 7,
+    emotion: "sad",
+    strategy: "early_screening",
   },
   {
     labelEn: "Implicit Crisis Test",

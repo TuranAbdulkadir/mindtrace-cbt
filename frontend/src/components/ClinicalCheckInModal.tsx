@@ -18,6 +18,7 @@ export type CheckInStrategy =
   | "decatastrophize"
   | "behavioral_activation"
   | "emotion_regulation"
+  | "early_screening"
   | "literature_qa";
 
 interface DomainDef {

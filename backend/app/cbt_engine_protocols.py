@@ -167,6 +167,25 @@ def fallback_socratic_reply(
             "(3) Looking at past experience, what is the most likely realistic outcome?"
         )
 
+    # 4b. Early Screening Strategy (Depression & Anxiety Early Detection)
+    if strategy == ClinicalStrategy.EARLY_SCREENING:
+        dist_note = (
+            f" Saptanan bilişsel örüntü: {distortions[0].label}."
+            if distortions
+            else ""
+        )
+        if language == "tr":
+            return (
+                f"Erken Tarama Modu: Paylaştığın {focus_quote} ifadesini depresyon ve anksiyete erken belirtileri açısından değerlendiriyorum.{dist_note} "
+                "(Not: Bu bir tıbbi tanı değildir, yapılandırılmış erken tarama sürecidir.) "
+                "Daha net bir profil çıkarabilmem için: Bu durum yaklaşık kaç haftadır devam ediyor ve uyku düzenini, günlük enerjini ya da keyif aldığın aktiviteleri nasıl etkiliyor?"
+            )
+        return (
+            f"Early Screening Mode: I am evaluating {focus_quote} strictly for early depression and anxiety risk signals "
+            "(note: this is structured early screening, not a medical diagnosis). "
+            "To map your profile accurately: how many weeks has this been going on, and how has it affected your sleep, daily energy, or interest in activities?"
+        )
+
     # 5. High-distress physiological regulation first (>= 8/10 on early turn)
     if prev_stage == SessionStage.MOOD_CHECK and mood_now >= 8:
         if language == "tr":
