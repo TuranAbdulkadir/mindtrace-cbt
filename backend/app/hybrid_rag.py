@@ -84,6 +84,22 @@ CLINICAL_TR_EN_EXPANSIONS: dict[str, str] = {
     "kafamda dondur": "post event processing rumination social anxiety clark wells",
     "saatlerce dusun": "post event processing rumination",
     "herkesin beni": "mind reading social anxiety observer perspective",
+    "uykusuzluk": "insomnia cbt-i stimulus control sleep restriction spielman",
+    "uyuyamiyorum": "insomnia cbt-i stimulus control sleep restriction spielman",
+    "uyku kisitlama": "sleep restriction stimulus control cbt-i insomnia",
+    "uyaran kontrol": "stimulus control bootzin cbt-i insomnia",
+    "yaygin kaygi": "generalized anxiety disorder gad intolerance of uncertainty dugas",
+    "yab": "generalized anxiety disorder gad intolerance of uncertainty dugas",
+    "belirsizlige tahammul": "intolerance of uncertainty gad dugas worry",
+    "ustbilissel": "metacognitive therapy mct wells detached mindfulness cas",
+    "metakognitif": "metacognitive therapy mct wells detached mindfulness cas",
+    "ruminasyon odaklı": "rumination-focused cbt rf-cbt watkins concrete processing",
+    "ruminasyon odakli": "rumination-focused cbt rf-cbt watkins concrete processing",
+    "mukemmeliyetcilik": "clinical perfectionism cbt shafran",
+    "guvenlik plani": "safety planning intervention spi stanley brown suicide prevention",
+    "nuks onleme": "relapse prevention major depression cbt mbct",
+    "erken donem sema": "early maladaptive schemas young schema therapy cognitive distortions",
+    "bilissel carpitma": "cognitive distortions beck automatic thoughts schemas",
 }
 
 _STOPWORDS = {
@@ -249,9 +265,9 @@ def retrieve_hybrid(
 
     # Two-tier hard relevance threshold for LITERATURE_QA (OpenAI dense: top1 >= 0.55, supporting >= 0.45)
     if strategy == ClinicalStrategy.LITERATURE_QA:
-        top1_dense_min = 0.55 if is_openai_dense else 0.35
-        support_dense_min = 0.45 if is_openai_dense else 0.30
-        hybrid_min = 0.45 if is_openai_dense else 0.38
+        top1_dense_min = 0.55 if is_openai_dense else 0.43
+        support_dense_min = 0.45 if is_openai_dense else 0.35
+        hybrid_min = 0.45 if is_openai_dense else 0.40
     else:
         top1_dense_min = 0.26
         support_dense_min = 0.26

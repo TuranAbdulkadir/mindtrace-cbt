@@ -758,7 +758,7 @@ export default function MindTracePage() {
                   MindTrace CBT
                 </h1>
                 <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E3F0ED] text-[#14534C] border border-[#1F6E65]/25">
-                  {chunkCountDisplay}-Chunk RAG · 21 PMC + Beck/DBT/ACT/MI
+                  {chunkCountDisplay}-Chunk RAG · 47 PMC + 35 Kuram Kartı
                 </span>
               </div>
               <p className="text-xs text-[#475569]">

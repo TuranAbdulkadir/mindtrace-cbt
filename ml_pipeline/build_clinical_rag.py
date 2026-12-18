@@ -194,6 +194,82 @@ PMC_PAPERS = [
         "source_type": "pmc_study",
         "citation": "PMC13080544 · Conversational AI Agent Efficacy & Digital Therapeutic Alliance RCT",
     },
+    # --- Expanded Audited Corpus: CBT-I, GAD/IU, MCT, Panic, Relapse Prevention, RF-CBT, Perfectionism, Safety Planning & LLM Safety ---
+    {
+        "pmcid": "11903857",
+        "source_type": "pmc_review",
+        "citation": "PMC11903857 · Meta-Analysis: Fully Automated Digital CBT for Insomnia (CBT-I, npj Digit Med 2025)",
+    },
+    {
+        "pmcid": "10039857",
+        "source_type": "pmc_review",
+        "citation": "PMC10039857 · Meta-Analysis: Digital CBT-I Effects on Depression & Anxiety (npj Digit Med 2023)",
+    },
+    {
+        "pmcid": "11384180",
+        "source_type": "pmc_review",
+        "citation": "PMC11384180 · Meta-Analysis of Equivalence: eHealth vs. In-Person CBT-I (JMIR Ment Health 2024)",
+    },
+    {
+        "pmcid": "8077936",
+        "source_type": "pmc_study",
+        "citation": "PMC8077936 · Intolerance of Uncertainty & Working Alliance Mediation in GAD CBT (JMIR Ment Health 2021)",
+    },
+    {
+        "pmcid": "12706682",
+        "source_type": "pmc_study",
+        "citation": "PMC12706682 · Digital CBT for Generalized Anxiety Disorder RCT (JAMA Netw Open 2025)",
+    },
+    {
+        "pmcid": "10277900",
+        "source_type": "pmc_review",
+        "citation": "PMC10277900 · Meta-Analysis of RCTs: Metacognitive Therapy vs. CBT for GAD (2023)",
+    },
+    {
+        "pmcid": "9975966",
+        "source_type": "pmc_review",
+        "citation": "PMC9975966 · Network Meta-Analysis: CBT Delivery Formats for Panic Disorder (Psychol Med 2023)",
+    },
+    {
+        "pmcid": "6389220",
+        "source_type": "pmc_review",
+        "citation": "PMC6389220 · Systematic Review & Meta-Analysis: CBT Relapse Prevention in Major Depression (BMC Psychiatry 2018)",
+    },
+    {
+        "pmcid": "12520839",
+        "source_type": "pmc_review",
+        "citation": "PMC12520839 · Meta-Analysis: CBT for Reducing Suicidal Ideation in Major Depression (2025)",
+    },
+    {
+        "pmcid": "11649405",
+        "source_type": "pmc_review",
+        "citation": "PMC11649405 · Systematic Review: Rumination-Focused CBT (RF-CBT) for Depressive Symptoms (Front Psychol 2024)",
+    },
+    {
+        "pmcid": "2777249",
+        "source_type": "pmc_study",
+        "citation": "PMC2777249 · RCT of Cognitive-Behavioural Therapy for Clinical Perfectionism (Behav Res Ther 2007)",
+    },
+    {
+        "pmcid": "11697290",
+        "source_type": "pmc_review",
+        "citation": "PMC11697290 · Systematic Review & Meta-Synthesis: Safety Planning Intervention for Suicide Prevention (Front Psychiatry 2024)",
+    },
+    {
+        "pmcid": "12707440",
+        "source_type": "pmc_review",
+        "citation": "PMC12707440 · Meta-Analysis: Generative AI Mental Health Chatbots as Therapeutic Tools (JMIR 2025)",
+    },
+    {
+        "pmcid": "12914480",
+        "source_type": "pmc_review",
+        "citation": "PMC12914480 · Systematic Review of Reviews: Technical Features & Safety of Mental Health Chatbots (2026)",
+    },
+    {
+        "pmcid": "7385637",
+        "source_type": "pmc_review",
+        "citation": "PMC7385637 · Systematic Review & Meta-Analysis: Effectiveness & Safety of Mental Health Chatbots (JMIR 2020)",
+    },
 ]
 
 
@@ -871,6 +947,106 @@ CORE_CLINICAL_CARDS = [
             "Overclaiming standalone clinical equivalence to therapist-delivered psychotherapy despite high digital dropout."
         ),
         distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="cbti-spielman-3p-insomnia",
+        theory_name="CBT for Insomnia (CBT-I) & Spielman 3P Behavioral Model",
+        primary_authors_year="Spielman et al. (1987); Bootzin (1972) Stimulus Control; Morin & Espie CBT-I",
+        target_disorders=["Insomnia Disorder", "Comorbid Sleep Disturbance in Depression/Anxiety"],
+        first_line_protocol="CBT-I (Stimulus Control, Sleep Restriction, Sleep Hygiene & Cognitive Restructuring)",
+        keywords_tr=["uykusuzluk", "insomnia", "bdt-i", "uyaran kontrolü", "uyku kısıtlaması", "uyku hijyeni", "spielman"],
+        keywords_en=["insomnia", "cbt-i", "stimulus control", "sleep restriction", "3p model", "perpetuating factors"],
+        core_mechanisms=(
+            "Spielman's 3P model distinguishes Predisposing, Precipitating, and Perpetuating factors (spending excessive time awake in bed, clock-watching, conditioned arousal). "
+            "Stimulus control (Bootzin) re-associates the bed exclusively with sleep/intimacy (leaving bed after ~20 min awake), while sleep restriction consolidates sleep drive and reduces conditioned hyperarousal."
+        ),
+        distinct_from=(
+            "First-line behavioral/cognitive insomnia protocol (superior long-term durability vs. hypnotics); distinct from sleep hygiene alone, which is insufficient as standalone treatment."
+        ),
+        common_misconceptions=(
+            "Reducing CBT-I to generic 'sleep hygiene tips' (e.g., avoid caffeine) instead of active stimulus control and sleep-window restriction."
+        ),
+        distortions=["CLINICAL_EVIDENCE", "Catastrophizing", "Fortune Telling"],
+    ),
+    _make_card(
+        card_id="dugas-gad-intolerance-of-uncertainty",
+        theory_name="Dugas Cognitive Model of GAD & Intolerance of Uncertainty (IU)",
+        primary_authors_year="Dugas, Gagnon, Ladouceur & Freeston (1998); Robichaud & Dugas",
+        target_disorders=["Generalized Anxiety Disorder (GAD)", "Chronic Worry"],
+        first_line_protocol="IU-Focused CBT (Uncertainty Exposure, Positive Beliefs About Worry & Problem Orientation)",
+        keywords_tr=["yaygın kaygı", "yab", "belirsizliğe tahammülsüzlük", "endişe", "dugas", "kuruntu"],
+        keywords_en=["generalized anxiety disorder", "gad", "intolerance of uncertainty", "worry", "dugas", "negative problem orientation"],
+        core_mechanisms=(
+            "Intolerance of Uncertainty (IU)—the dispositional fear of ambiguous or uncertain outcomes—drives 'what if...' worry chains, positive beliefs about worry ('worrying prepares me'), "
+            "negative problem orientation, and cognitive avoidance. Treatment targets IU directly via behavioral uncertainty experiments and imaginal worry exposure."
+        ),
+        distinct_from=(
+            "Targets core intolerance of uncertainty and worry-as-avoidance; distinct from Wells' Metacognitive Therapy (which targets Type 2 meta-worry/CAS) and Clark's panic model."
+        ),
+        common_misconceptions=(
+            "Trying to reassure a GAD patient with certainty ('everything will be fine'), which inadvertently reinforces intolerance of uncertainty."
+        ),
+        distortions=["Fortune Telling", "Catastrophizing"],
+    ),
+    _make_card(
+        card_id="wells-mct-metacognitive-therapy",
+        theory_name="Wells Metacognitive Therapy (MCT) & Cognitive Attentional Syndrome (CAS)",
+        primary_authors_year="Wells (1995, 2009); Wells & Matthews (1994) S-REF Model",
+        target_disorders=["Generalized Anxiety Disorder", "Major Depression", "OCD", "PTSD"],
+        first_line_protocol="Metacognitive Therapy (Detached Mindfulness, Attention Training & Challenging Meta-Beliefs)",
+        keywords_tr=["üstbilişsel terapi", "metakognitif", "wells", "bilişsel dikkat sendromu", "ayrışmış farkındalık", "meta-endişe"],
+        keywords_en=["metacognitive therapy", "mct", "wells", "cas", "cognitive attentional syndrome", "detached mindfulness", "meta-worry"],
+        core_mechanisms=(
+            "Psychopathology is maintained by the Cognitive Attentional Syndrome (CAS): perseverative worry/rumination, threat monitoring, and maladaptive thought-control strategies, "
+            "driven by positive and negative metacognitive beliefs ('my worry is uncontrollable/dangerous'). MCT modifies meta-beliefs and practices detached mindfulness rather than debating thought content."
+        ),
+        distinct_from=(
+            "Unlike Beck's standard CBT (which tests the content validity of automatic thoughts), MCT focuses on how one relates to and regulates thinking processes (meta-level)."
+        ),
+        common_misconceptions=(
+            "Confusing MCT's 'detached mindfulness' (non-engagement with trigger thoughts) with thought suppression or traditional Socratic content-disputation."
+        ),
+        distortions=["CLINICAL_EVIDENCE", "Overgeneralization"],
+    ),
+    _make_card(
+        card_id="watkins-rumination-focused-cbt",
+        theory_name="Watkins Rumination-Focused CBT (RF-CBT): Abstract vs. Concrete Processing",
+        primary_authors_year="Watkins et al. (2007, 2011, 2016)",
+        target_disorders=["Major Depressive Disorder", "Residual Depression", "Depressive Rumination"],
+        first_line_protocol="RF-CBT (Functional Analysis of Rumination, Concrete 'How' Processing & Experiential Imagery)",
+        keywords_tr=["ruminasyon odaklı", "soyut düşünme", "somut düşünme", "watkins", "neden sorusu", "ruminasyon"],
+        keywords_en=["rumination-focused cbt", "rf-cbt", "watkins", "abstract processing", "concrete processing", "why vs how"],
+        core_mechanisms=(
+            "Depressive rumination is an abstract, evaluative 'Why me / What does this mean about me?' processing mode that impairs problem-solving and maintains low mood. "
+            "RF-CBT uses functional analysis to identify rumination triggers/avoidance functions and shifts the patient into concrete, action-oriented 'How can I take the next small step?' processing."
+        ),
+        distinct_from=(
+            "Focuses on shifting processing mode (abstract -> concrete) and the habitual function of rumination; distinct from Beck's schema-content restructuring and Martell's pure BA."
+        ),
+        common_misconceptions=(
+            "Analyzing 'why' a patient ruminates in abstract terms during session, which can inadvertently trigger more depressive rumination."
+        ),
+        distortions=["Overgeneralization", "Labeling", "All-or-Nothing Thinking"],
+    ),
+    _make_card(
+        card_id="stanley-brown-safety-planning",
+        theory_name="Stanley & Brown Safety Planning Intervention (SPI) for Suicide Prevention",
+        primary_authors_year="Stanley & Brown (2012); PMC11697290",
+        target_disorders=["Acute Suicidal Ideation", "Crisis Stabilization"],
+        first_line_protocol="6-Step Collaborative Safety Plan (Warning Signs -> Coping -> Social/Professional Contacts -> Means Safety)",
+        keywords_tr=["güvenlik planı", "intihar önleme", "kriz planı", "stanley brown", "uyarı işaretleri"],
+        keywords_en=["safety planning intervention", "spi", "stanley brown", "suicide prevention", "means safety", "warning signs"],
+        core_mechanisms=(
+            "A brief, structured, collaboratively written 6-step crisis plan prioritized BEFORE a crisis escalates: (1) personal warning signs, (2) internal coping strategies, "
+            "(3) social contacts/settings for distraction, (4) trusted people to ask for help, (5) professionals/emergency services (e.g., 112), and (6) restricting lethal means."
+        ),
+        distinct_from=(
+            "Evidence-based collaborative Safety Planning Intervention (SPI); fundamentally distinct from discredited 'no-suicide contracts' which lack empirical support."
+        ),
+        common_misconceptions=(
+            "Confusing SPI with passive 'no-harm contracts' or treating a chatbot as a substitute for live emergency/human crisis services."
+        ),
+        distortions=["CRISIS_SAFETY"],
     ),
 ]
 
