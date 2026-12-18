@@ -212,6 +212,10 @@ export default function ClinicalCheckInModal({ uiLang, onClose, onApplyToChat }:
   const totalScore = domainResults.reduce((acc, d) => acc + d.score, 0);
   const maxTotal = QUESTIONS.length * 3; // 36
   const safetyItemScore = answers["q12_safety"] ?? 0;
+  const phq2Score = (answers["q1_interest"] ?? 0) + (answers["q2_down"] ?? 0);
+  const gad2Score = (answers["q3_nervous"] ?? 0) + (answers["q4_worry"] ?? 0);
+  const phq2Positive = phq2Score >= 3;
+  const gad2Positive = gad2Score >= 3;
 
   const sortedActive = [...domainResults].sort((a, b) => b.score - a.score);
   const topDomain = sortedActive[0];
@@ -264,17 +268,25 @@ export default function ClinicalCheckInModal({ uiLang, onClose, onApplyToChat }:
       .map((r) => `${isTr ? r.dom.labelTr : r.dom.labelEn} (${r.score}/${r.max})`)
       .join(", ");
 
+    const screenTags: string[] = [];
+    if (phq2Positive) screenTags.push(`PHQ-2=${phq2Score}/6`);
+    if (gad2Positive) screenTags.push(`GAD-2=${gad2Score}/6`);
+    const screenNote = screenTags.length ? ` [${screenTags.join(", ")}]` : "";
+
     const prompt = isTr
-      ? `12 maddelik öz-değerlendirme sonuçlarım (Toplam ${totalScore}/${maxTotal}): ${
+      ? `12 maddelik öz-değerlendirme sonuçlarım${screenNote} (Toplam ${totalScore}/${maxTotal}): ${
           activeLines || "genel yük düşük"
         }. En yüksek alanım "${topDomain.dom.labelTr}" için ${topDomain.dom.protocolTr} çerçevesinde nereden başlamalıyız?`
-      : `My 12-item check-in results (Total ${totalScore}/${maxTotal}): ${
+      : `My 12-item check-in results${screenNote} (Total ${totalScore}/${maxTotal}): ${
           activeLines || "low overall load"
         }. How should we start on "${topDomain.dom.labelEn}" using ${topDomain.dom.protocolEn}?`;
 
+    const autoStrategy: CheckInStrategy =
+      gad2Positive && !phq2Positive ? "decatastrophize" : topDomain.dom.strategy;
+
     onApplyToChat({
       summaryText: prompt,
-      suggestedStrategy: topDomain.dom.strategy,
+      suggestedStrategy: autoStrategy,
       suggestedMood,
     });
   };
@@ -401,6 +413,84 @@ export default function ClinicalCheckInModal({ uiLang, onClose, onApplyToChat }:
                   ? "Şeffaflık Notu: Bu skor tıbbi tanı değildir; yalnızca son 2 haftaya dair 12 yanıtınızın matematiksel toplamıdır."
                   : "Transparency Note: Not a medical diagnosis; strictly the mathematical sum of your 12 responses."}
               </div>
+            </div>
+
+            {/* PHQ-2 & GAD-2 Early Screening Summary */}
+            <div className="rounded-xl border border-[#1F6E65]/25 bg-[#F3F8F6] p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#14534C]">
+                  {isTr
+                    ? "Depresyon & Anksiyete Erken Tarama Eşikleri (PHQ-2 & GAD-2)"
+                    : "Depression & Anxiety Early Screening Cutoffs (PHQ-2 & GAD-2)"}
+                </span>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-[#475569] border border-[#CBD5E1]">
+                  {isTr ? "Tanı Değildir · Eşik ≥ 3/6" : "Not a Diagnosis · Cutoff ≥ 3/6"}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div
+                  className={`rounded-lg p-2.5 border ${
+                    phq2Positive ? "bg-amber-50/90 border-amber-300" : "bg-white border-[#E2E8F0]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#0F172A]">
+                      {isTr ? "Depresyon Taraması (PHQ-2)" : "Depression Screen (PHQ-2)"}
+                    </span>
+                    <span
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        phq2Positive ? "bg-amber-200 text-amber-950" : "bg-emerald-100 text-emerald-800"
+                      }`}
+                    >
+                      {phq2Score}/6 · {phq2Positive ? (isTr ? "Eşik Aşıldı" : "Cutoff ≥ 3") : isTr ? "Düşük" : "Low"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#475569] mt-1">
+                    {phq2Positive
+                      ? isTr
+                        ? "Q1–Q2 toplamı ≥ 3: Erken depresif yük sinyali. Önerilen: Uyarlanabilir BDT (Beck) + PM+ Eylem Adımı ve uzman görüşü."
+                        : "Q1–Q2 sum ≥ 3: Early depressive load signal. Suggested: Adaptive CBT (Beck) + PM+ Action and clinician evaluation."
+                      : isTr
+                        ? "Q1–Q2 toplamı < 3: Şu an belirgin depresyon tarama eşiği aşılmadı."
+                        : "Q1–Q2 sum < 3: Below the standard PHQ-2 screening cutoff."}
+                  </p>
+                </div>
+
+                <div
+                  className={`rounded-lg p-2.5 border ${
+                    gad2Positive ? "bg-amber-50/90 border-amber-300" : "bg-white border-[#E2E8F0]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#0F172A]">
+                      {isTr ? "Anksiyete Taraması (GAD-2)" : "Anxiety Screen (GAD-2)"}
+                    </span>
+                    <span
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        gad2Positive ? "bg-amber-200 text-amber-950" : "bg-emerald-100 text-emerald-800"
+                      }`}
+                    >
+                      {gad2Score}/6 · {gad2Positive ? (isTr ? "Eşik Aşıldı" : "Cutoff ≥ 3") : isTr ? "Düşük" : "Low"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#475569] mt-1">
+                    {gad2Positive
+                      ? isTr
+                        ? "Q3–Q4 toplamı ≥ 3: Erken kaygı yükü sinyali. Önerilen: Felaketleştirme Testi (Dugas) + 4-6 Nefes ve uzman görüşü."
+                        : "Q3–Q4 sum ≥ 3: Early anxiety load signal. Suggested: Decatastrophize (Dugas) + 4-6 Breathing and clinician evaluation."
+                      : isTr
+                        ? "Q3–Q4 toplamı < 3: Şu an belirgin anksiyete tarama eşiği aşılmadı."
+                        : "Q3–Q4 sum < 3: Below the standard GAD-2 screening cutoff."}
+                  </p>
+                </div>
+              </div>
+              {phq2Positive && gad2Positive && (
+                <div className="text-[11px] font-semibold text-[#7C2D12] bg-orange-50 border border-orange-200 rounded-lg px-2.5 py-1.5">
+                  {isTr
+                    ? "Eşzamanlı Yük Notu: Hem PHQ-2 hem GAD-2 eşiği (≥ 3) aşıldı. BDT oturumuna aktarıp adım adım ilerlemeniz ve bir ruh sağlığı uzmanıyla görüşmeniz önerilir."
+                    : "Comorbid Load Note: Both PHQ-2 and GAD-2 cutoffs (≥ 3) met. Transfer to CBT session for stepped support and seek professional evaluation."}
+                </div>
+              )}
             </div>
 
             <div className="space-y-2.5">

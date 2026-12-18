@@ -14,6 +14,7 @@ import {
   FileText,
   Globe,
   HeartHandshake,
+  HelpCircle,
   Lock,
   Mic,
   MicOff,
@@ -306,6 +307,7 @@ export default function MindTracePage() {
   const [pinDraft, setPinDraft] = useState("");
   const [showQrModal, setShowQrModal] = useState(false);
   const [showCheckInModal, setShowCheckInModal] = useState(false);
+  const [showGuideModal, setShowGuideModal] = useState(false);
   const [showBreathingModal, setShowBreathingModal] = useState(false);
   const [breathPhase, setBreathPhase] = useState<"Inhale slowly (4s)" | "Exhale gently (6s)">("Inhale slowly (4s)");
   const [evalMetrics, setEvalMetrics] = useState<EvalMetricsResponse | null>(null);
@@ -825,6 +827,15 @@ export default function MindTracePage() {
             >
               <ClipboardCheck className="w-3.5 h-3.5" />
               {uiLang === "tr" ? "Öz-Değerlendirme" : "Check-In (12)"}
+            </button>
+
+            <button
+              onClick={() => setShowGuideModal(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#CBD5D0] bg-white/90 hover:bg-[#E3F0ED] text-[#14534C] transition"
+              title="Hangi soruna göre hangi araç seçilmeli?"
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-[#1F6E65]" />
+              {uiLang === "tr" ? "Nasıl Kullanılır?" : "How to Use"}
             </button>
 
             <button
@@ -1460,6 +1471,56 @@ export default function MindTracePage() {
                   </span>
                 </div>
               </div>
+
+              {/* 5. Deterministic Early Pattern Signal (Depression / Anxiety Trace, 0 extra API) */}
+              {latestXray && (() => {
+                const labels = latestXray.distortions.map((d) => d.label.toLowerCase());
+                const protoId = (latestXray.retrieved_protocol?.protocol_id || "").toLowerCase();
+                const depCue =
+                  labels.some((l) => /all-or-nothing|overgeneralization|labeling|disqualifying|personalization/.test(l)) ||
+                  emotionTag === "sad" ||
+                  emotionTag === "numb" ||
+                  /beck-1979|martell|watkins|6389220|12227033|11649405/.test(protoId);
+                const anxCue =
+                  labels.some((l) => /catastroph|fortune|mind reading|magnifying|emotional reasoning/.test(l)) ||
+                  emotionTag === "anxious" ||
+                  emotionTag === "overwhelmed" ||
+                  /dugas|clark|craske|salkovskis|8077936|9975966|12706682/.test(protoId);
+
+                const signalLabel =
+                  depCue && anxCue
+                    ? uiLang === "tr"
+                      ? "Karma (Depresyon + Anksiyete) Bilişsel Örüntü İzi"
+                      : "Mixed (Depression + Anxiety) Cognitive Pattern Trace"
+                    : depCue
+                    ? uiLang === "tr"
+                      ? "Depresif Bilişsel Örüntü İzi"
+                      : "Depressive Cognitive Pattern Trace"
+                    : anxCue
+                    ? uiLang === "tr"
+                      ? "Anksiyöz / Felaketleştirici Örüntü İzi"
+                      : "Anxious / Catastrophizing Pattern Trace"
+                    : uiLang === "tr"
+                    ? "Nötr / Belirgin Örüntü İzi Yok"
+                    : "Neutral / No Strong Pattern Trace";
+
+                return (
+                  <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3.5 text-xs space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold uppercase text-teal-300">
+                        {uiLang === "tr" ? "5. Depresyon & Anksiyete Örüntü İzi" : "5. Depression & Anxiety Pattern Trace"}
+                      </span>
+                      <span className="text-[10px] font-mono text-[#94A3B8]">0 API</span>
+                    </div>
+                    <div className="text-white font-semibold">{signalLabel}</div>
+                    <p className="text-[11px] text-[#94A3B8] leading-relaxed">
+                      {uiLang === "tr"
+                        ? "Tanı değildir: Bu mesajdaki çarpıtma etiketleri, duygu seçimi ve eşleşen BDT protokolünden deterministik olarak türetilir."
+                        : "Not a diagnosis: Derived deterministically from this turn's distortions, emotion tag, and matched CBT protocol."}
+                    </p>
+                  </div>
+                );
+              })()}
             </div>
           )}
 
@@ -1741,6 +1802,132 @@ export default function MindTracePage() {
             <p className="text-xs text-[#475569]">
               Educational prototype — safe Layer 1–5 clinical mode for classroom participants.
             </p>
+          </div>
+        </div>
+      )}
+
+      {/* How to Use & Issue-to-Tool Routing Guide Modal (0 API) */}
+      {showGuideModal && (
+        <div className="fixed inset-0 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-[#CFD8D3] space-y-4">
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
+              <div>
+                <h3 className="font-editorial font-bold text-lg text-[#0F172A]">
+                  {uiLang === "tr"
+                    ? "Nasıl Kullanılır? · Depresyon & Anksiyete Rehberi"
+                    : "How to Use · Depression & Anxiety Guide"}
+                </h3>
+                <p className="text-xs text-[#64748B]">
+                  {uiLang === "tr"
+                    ? "Hangi soruna göre hangi aracı ve yaklaşımı seçmelisiniz? (0 API · Eğitim Prototipi)"
+                    : "Which tool and strategy to pick for each concern (0 API · Educational Prototype)"}
+                </p>
+              </div>
+              <button onClick={() => setShowGuideModal(false)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9]">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="rounded-xl bg-[#F3F8F6] border border-[#1F6E65]/25 p-3.5 text-xs text-[#1E293B] space-y-1.5">
+              <div className="font-bold text-[#14534C]">
+                {uiLang === "tr" ? "Önerilen 3 Adımlı Tedavi & Öz-Yardım Akışı:" : "Recommended 3-Step Self-Help Flow:"}
+              </div>
+              <div>
+                1. <strong>{uiLang === "tr" ? "Öz-Değerlendirme (0 API):" : "Check-In (0 API):"}</strong>{" "}
+                {uiLang === "tr"
+                  ? "12 soruda PHQ-2 (Depresyon) ve GAD-2 (Anksiyete) erken tarama yükünü gör, sonra 'BDT Oturumuna Aktar'a bas."
+                  : "Check PHQ-2 (Depression) & GAD-2 (Anxiety) load across 12 items, then click 'Send to CBT Session'."}
+              </div>
+              <div>
+                2. <strong>{uiLang === "tr" ? "Sohbet & Protokol:" : "Chat & Protocol:"}</strong>{" "}
+                {uiLang === "tr"
+                  ? "Sıkıntı düzeyi (1–10) ve duygunu seçip düşünceni paylaş; sistem 5 aşamalı BDT uygular."
+                  : "Pick distress (1–10) & emotion tag, share your thought for 5-stage CBT."}
+              </div>
+              <div>
+                3. <strong>{uiLang === "tr" ? "Plan & X-Ray:" : "Plan & X-Ray:"}</strong>{" "}
+                {uiLang === "tr"
+                  ? "Sağdaki 'Plan' sekmesinden Düşünce Kaydı özetini, 'X-Ray' sekmesinden bilimsel kaynağı izle."
+                  : "Track your Thought Record in 'Plan' and inspect clinical sources in 'X-Ray'."}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#475569]">
+                {uiLang === "tr" ? "Hangi Soruna Göre Hangisi Seçilmeli?" : "Which Mode for Which Concern?"}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-xl border border-[#E2E8F0] p-3 space-y-1">
+                  <div className="font-bold text-[#0F172A]">
+                    {uiLang === "tr" ? "Depresif Çökkünlük & Karamsarlık" : "Depressive Mood & Hopelessness"}
+                  </div>
+                  <div className="text-[#1F6E65] font-semibold">
+                    {uiLang === "tr" ? "Öz-Değerlendirme → Uyarlanabilir BDT" : "Check-In → Adaptive CBT"}
+                  </div>
+                  <p className="text-[#475569]">
+                    {uiLang === "tr"
+                      ? "Beck Bilişsel Üçlü ve Sokratik kanıt incelemesi ile otomatik olumsuz düşünceleri dengeler."
+                      : "Uses Beck Cognitive Triad & Socratic evidence testing."}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E8F0] p-3 space-y-1">
+                  <div className="font-bold text-[#0F172A]">
+                    {uiLang === "tr" ? "Erteleme, İsteksizlik & Kaçınma" : "Procrastination & Low Drive"}
+                  </div>
+                  <div className="text-[#1F6E65] font-semibold">
+                    {uiLang === "tr" ? "PM+ Eylem Adımı (TRAP-TRAC)" : "PM+ Action (TRAP-TRAC)"}
+                  </div>
+                  <p className="text-[#475569]">
+                    {uiLang === "tr"
+                      ? "Uzun analiz yerine Martell Davranışsal Aktivasyon ile 10 dakikalık somut mikro adım planlar."
+                      : "Plans a concrete 10-minute behavioral activation step."}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E8F0] p-3 space-y-1">
+                  <div className="font-bold text-[#0F172A]">
+                    {uiLang === "tr" ? "Kaygı, Sınav/Sunum & Felaket Senaryosu" : "Anxiety & Catastrophizing"}
+                  </div>
+                  <div className="text-[#1F6E65] font-semibold">
+                    {uiLang === "tr" ? "Felaketleştirme Testi + 4-6 Breathing" : "Decatastrophize + 4-6 Breathing"}
+                  </div>
+                  <p className="text-[#475569]">
+                    {uiLang === "tr"
+                      ? "Önce 4-6 nefes ile bedeni sakinleştirir, ardından Dugas belirsizlik/olasılık testini uygular."
+                      : "Calms physiological arousal first, then tests threat probability."}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E8F0] p-3 space-y-1">
+                  <div className="font-bold text-[#0F172A]">
+                    {uiLang === "tr" ? "Yoğun Duygu Dalgası & Boşluk Hissi" : "Intense Emotion & Numbness"}
+                  </div>
+                  <div className="text-[#1F6E65] font-semibold">
+                    {uiLang === "tr" ? "DBT & Farkındalık" : "DBT & ACT Regulation"}
+                  </div>
+                  <p className="text-[#475569]">
+                    {uiLang === "tr"
+                      ? "Düşünceyi tartışmak yerine duygu düzenleme, kabul ve bilişsel ayrışma becerileri çalıştırır."
+                      : "Focuses on emotion regulation and cognitive defusion."}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E8F0] p-3 space-y-1 sm:col-span-2">
+                  <div className="font-bold text-[#0F172A]">
+                    {uiLang === "tr" ? "Akademik İnceleme & Literatür Soruları" : "Academic & Literature Q&A"}
+                  </div>
+                  <div className="text-[#1F6E65] font-semibold">
+                    {uiLang === "tr" ? "Psikoloji & Literatür + Duygu: Akademik Soru" : "Psych & Research Q&A"}
+                  </div>
+                  <p className="text-[#475569]">
+                    {uiLang === "tr"
+                      ? "47 hakemli NIH/PMC çalışması ve 35 kuram kartından (Beck, CBT-I, Dugas, Wells, Watkins, Woebot/Wysa) doğrudan alıntılı yanıt verir. Terapi seansı için seçilmez."
+                      : "Answers from 47 PMC papers & 35 clinical cards; not for therapy sessions."}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}
