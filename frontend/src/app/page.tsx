@@ -85,6 +85,8 @@ interface ClientSessionState {
   evidence_note?: string | null;
   balanced_reframe?: string | null;
   action_step?: string | null;
+  core_belief_hypothesis?: string | null;
+  avoidance_pattern?: string | null;
   pending_crisis_clarification: boolean;
   emotion_tag?: string | null;
   history?: ConversationTurn[];
@@ -659,25 +661,39 @@ export default function MindTracePage() {
     await initSession();
   };
 
-  const copyWorksheetText = async () => {
-    const summary = [
-      "MINDTRACE CBT — CLINICAL FORMULATION & THOUGHT RECORD",
-      `Initial Distress: ${sessionState.initial_mood ?? "—"}/10`,
-      `Situation: ${sessionState.situation ?? "—"}`,
-      `Automatic Thought: ${sessionState.automatic_thought ?? "—"}`,
-      `Distortions Flagged: ${sessionState.detected_distortions.join(", ") || "None / Pending"}`,
-      `Evidence Weighed: ${sessionState.evidence_note ?? "—"}`,
-      `Balanced Reframe: ${sessionState.balanced_reframe ?? "—"}`,
-      `10-Min Action Step: ${sessionState.action_step ?? "—"}`,
-      `Updated Distress: ${sessionState.latest_mood ?? "—"}/10`,
+  const buildWorksheetReport = () =>
+    [
+      "MINDTRACE CBT — KLİNİK FORMÜLASYON & DÜŞÜNCE KAYDI",
+      `Başlangıç Sıkıntı Düzeyi: ${sessionState.initial_mood ?? "—"}/10`,
+      `Durum / Tetikleyici: ${sessionState.situation ?? "—"}`,
+      `Otomatik Düşünce: ${sessionState.automatic_thought ?? "—"}`,
+      `Temel İnanç Hipotezi (Aşağı Ok): ${sessionState.core_belief_hypothesis ?? "Henüz oluşmadı"}`,
+      `Kaçınma / Güvenlik Örüntüsü: ${sessionState.avoidance_pattern ?? "Belirgin değil"}`,
+      `Saptanan Çarpıtmalar: ${sessionState.detected_distortions.join(", ") || "Yok / Bekleniyor"}`,
+      `İncelenen Kanıtlar: ${sessionState.evidence_note ?? "—"}`,
+      `Dengeli Alternatif Çerçeve: ${sessionState.balanced_reframe ?? "—"}`,
+      `10 Dk Eylem Adımı: ${sessionState.action_step ?? "—"}`,
+      `Güncel Sıkıntı Düzeyi: ${sessionState.latest_mood ?? "—"}/10`,
     ].join("\n");
-    await navigator.clipboard.writeText(summary);
+
+  const copyWorksheetText = async () => {
+    await navigator.clipboard.writeText(buildWorksheetReport());
     setCopiedWorksheet(true);
     setTimeout(() => setCopiedWorksheet(false), 1800);
   };
 
+  const downloadWorksheetTxt = () => {
+    const blob = new Blob([buildWorksheetReport()], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mindtrace-seans-ozeti-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const chunkCountDisplay =
-    evalMetrics?.rag_chunk_count && evalMetrics.rag_chunk_count > 0 ? `${evalMetrics.rag_chunk_count}` : "324";
+    evalMetrics?.rag_chunk_count && evalMetrics.rag_chunk_count > 0 ? `${evalMetrics.rag_chunk_count}` : "492";
 
   // Compact SVG sparkline path for Distress Trajectory
   const sparkPoints = moodHistory.length >= 2 ? moodHistory : moodHistory.length === 1 ? [moodHistory[0], moodHistory[0]] : [];
@@ -1575,13 +1591,23 @@ export default function MindTracePage() {
                     {(STAGE_LABELS.find((s) => s.key === sessionState.stage)?.[uiLang] ?? sessionState.stage)}
                   </p>
                 </div>
-                <button
-                  onClick={copyWorksheetText}
-                  className="text-xs px-2.5 py-1 rounded-lg bg-[#1E2B41] border border-[#334155] hover:border-emerald-400 inline-flex items-center gap-1 shrink-0"
-                >
-                  {copiedWorksheet ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copiedWorksheet ? "Copied" : "Export"}
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={copyWorksheetText}
+                    className="text-xs px-2.5 py-1 rounded-lg bg-[#1E2B41] border border-[#334155] hover:border-emerald-400 inline-flex items-center gap-1"
+                  >
+                    {copiedWorksheet ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedWorksheet ? "Copied" : "Copy"}
+                  </button>
+                  <button
+                    onClick={downloadWorksheetTxt}
+                    className="text-xs px-2.5 py-1 rounded-lg bg-[#1F6E65] text-white hover:bg-[#17554E] inline-flex items-center gap-1"
+                    title="Seans özetini .txt olarak indir"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    .TXT
+                  </button>
+                </div>
               </div>
 
               {/* 1. Distress Trajectory + Live SVG Sparkline */}
@@ -1687,6 +1713,26 @@ export default function MindTracePage() {
                     {sessionState.balanced_reframe || "Emerges after examining evidence in Stage 3–4."}
                   </div>
                 </div>
+
+                {(sessionState.core_belief_hypothesis || sessionState.avoidance_pattern) && (
+                  <div className="rounded-xl bg-[#1E2B41] border border-amber-500/35 p-3 space-y-1.5">
+                    <div className="text-[10px] font-bold uppercase text-amber-300">
+                      {uiLang === "tr" ? "Vaka Formülasyonu (Aşağı Ok & Döngü)" : "Case Formulation (Downward Arrow & Loop)"}
+                    </div>
+                    {sessionState.core_belief_hypothesis && (
+                      <div className="text-[#F1F5F9] text-xs leading-snug">
+                        <span className="text-[#94A3B8]">{uiLang === "tr" ? "Temel İnanç Hipotezi:" : "Core Belief:"}</span>{" "}
+                        {sessionState.core_belief_hypothesis}
+                      </div>
+                    )}
+                    {sessionState.avoidance_pattern && (
+                      <div className="text-[#E2E8F0] text-xs leading-snug">
+                        <span className="text-[#94A3B8]">{uiLang === "tr" ? "Kaçınma / Güvenlik Döngüsü:" : "Avoidance Loop:"}</span>{" "}
+                        {sessionState.avoidance_pattern}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div className="rounded-xl bg-[#1E2B41] border border-[#334155] p-3">
                   <div className="text-[10px] font-bold uppercase text-emerald-400 mb-1">WHO PM+ 10-Min Action Step</div>

@@ -63,6 +63,8 @@ class ClientSessionState(BaseModel):
     evidence_note: Optional[str] = Field(default=None, max_length=500)
     balanced_reframe: Optional[str] = Field(default=None, max_length=500)
     action_step: Optional[str] = Field(default=None, max_length=500)
+    core_belief_hypothesis: Optional[str] = Field(default=None, max_length=300)
+    avoidance_pattern: Optional[str] = Field(default=None, max_length=300)
     pending_crisis_clarification: bool = False
     emotion_tag: Optional[str] = Field(default=None, max_length=60)
     history: list[ConversationTurn] = Field(default_factory=list, max_length=16)

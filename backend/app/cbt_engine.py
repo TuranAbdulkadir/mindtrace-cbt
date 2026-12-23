@@ -32,6 +32,39 @@ def _summarize_phrase(text: str, limit: int = 120) -> str:
     return clean[:limit].rsplit(" ", 1)[0] + "..."
 
 
+def _update_case_formulation(
+    state: ClientSessionState,
+    message: str,
+    distortions: list[DistortionScore],
+    external_mistreatment: bool,
+) -> None:
+    """Deterministically refine core-belief hypothesis and avoidance pattern from observed cues."""
+    if external_mistreatment:
+        state.core_belief_hypothesis = "Dış Sınır İhlali / Güvenlik İhtiyacı (suçlama yok)"
+        return
+
+    labels = " ".join(d.label.lower() for d in distortions)
+    low = message.lower()
+
+    if not state.core_belief_hypothesis:
+        if any(k in labels for k in ("all-or-nothing", "labeling", "overgeneralization", "disqualifying")):
+            state.core_belief_hypothesis = "Yetersizlik / Başarısızlık Şeması ('Tam yapamazsam değersizim')"
+        elif any(k in labels for k in ("catastroph", "fortune", "emotional reasoning")):
+            state.core_belief_hypothesis = "Tehdit & Kontrol Kaybı Şeması ('Kötü bir şey olursa baş edemem')"
+        elif "mind reading" in labels:
+            state.core_belief_hypothesis = "Reddedilme / Yargılanma Hassasiyeti ('Başkaları beni kusurlu görecek')"
+        elif "should" in labels:
+            state.core_belief_hypothesis = "Katı Standartlar / Koşullu Öz-Değer ('Hata yapmamalıyım')"
+
+    if not state.avoidance_pattern:
+        if any(k in low for k in ("ertel", "kaçın", "gitme", "yapamıyorum", "procrastin", "avoid", "withdraw", "geri çek")):
+            state.avoidance_pattern = "Davranışsal Kaçınma / Erteleme Döngüsü"
+        elif any(k in low for k in ("kontrol", "soruyor", "emin ol", "reassur", "check")):
+            state.avoidance_pattern = "Güvenlik Davranışı / Tekrarlayıcı Güvence Arayışı"
+        elif any(k in low for k in ("düşün", "kafamda", "döndür", "ruminat", "overthink")):
+            state.avoidance_pattern = "Bilişsel Ruminasyon / Zihinsel Geviş Getirme"
+
+
 @dataclass
 class EngineOutput:
     """Result returned by the CBT engine."""
@@ -154,6 +187,9 @@ def run_cbt_turn(
         next_state.detected_distortions = list(
             dict.fromkeys(next_state.detected_distortions + [d.label for d in distortions])
         )
+
+    if effective_strategy != ClinicalStrategy.LITERATURE_QA:
+        _update_case_formulation(next_state, message, distortions, external_mistreatment)
 
     prev_stage = next_state.stage
     if effective_strategy != ClinicalStrategy.LITERATURE_QA:
