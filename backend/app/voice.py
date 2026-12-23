@@ -46,9 +46,9 @@ def transcribe_audio_bytes(audio_bytes: bytes, filename: str, cfg: Settings) -> 
 
 
 async def synthesize_speech_bytes(text: str, language: str, cfg: Settings) -> tuple[bytes, str]:
-    """Synthesize calm therapist-tone MP3 bytes (OpenAI gpt-4o-mini-tts -> edge-tts fallback)."""
+    """Synthesize calm therapist-tone MP3 bytes (edge-tts primary by default, or OpenAI TTS if TTS_PROVIDER=openai)."""
     clean_text = text.replace("**", "").strip()[:1200]
-    if cfg.openai_api_key:
+    if cfg.tts_provider.lower().strip() == "openai" and cfg.openai_api_key:
         try:
             voice = "shimmer" if language == "en" else "sage"
             instructions = (
@@ -75,7 +75,7 @@ async def synthesize_speech_bytes(text: str, language: str, cfg: Settings) -> tu
         except Exception:
             pass
 
-    # Free neural fallback via edge-tts
+    # Free neural primary/fallback via edge-tts
     import edge_tts
 
     voice_name = "tr-TR-EmelNeural" if language == "tr" else "en-US-JennyNeural"

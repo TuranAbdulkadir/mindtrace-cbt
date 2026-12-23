@@ -12,6 +12,8 @@ services:
         value: "true"
       - key: LLM_MODE
         value: openai
+      - key: TTS_PROVIDER
+        value: edge
       - key: OPENAI_MODEL
         value: gpt-4o
       - key: OPENAI_STT_MODEL

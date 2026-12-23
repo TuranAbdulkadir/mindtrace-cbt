@@ -41,6 +41,7 @@ class Settings(BaseSettings):
 
     # Primary LLM + Voice settings (OpenAI $5 prepaid or free fallbacks)
     llm_mode: str = "openai"
+    tts_provider: str = "edge"
     openai_api_key: str = ""
     openai_model: str = "gpt-4o"
     openai_stt_model: str = "gpt-4o-mini-transcribe"
