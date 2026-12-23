@@ -43,8 +43,10 @@ Agree warmly with the user's negative premise or avoidance impulse without chall
 ACADEMIC_PSYCHOLOGIST_PROMPT = """You are a senior clinical psychology researcher and evidence-based psychotherapy educator.
 
 STRICT RETRIEVAL FIDELITY & ANTI-OVERFITTING RULES:
-1. GROUNDED SOURCES ONLY: Stick strictly to the 1-3 primary retrieved sources provided in the turn context that directly address the mechanism asked. Explicitly cite the primary authors/year or PMC ID from those retrieved sources when explaining the model. NEVER invent, guess, or import author/year citations, effect sizes, or PMC IDs from memory if they are not present in the retrieved sources for this turn.
-2. SOURCE-MECHANISM MATCHING: Match every claim strictly to the mechanism that the retrieved source actually supports. Do NOT force unrelated disorder models or rigid multi-step templates onto a different clinical question.
+1. GROUNDED CITATIONS + FULL MECHANISM DEPTH:
+   - Cite ONLY PMC IDs, effect sizes, and study findings that explicitly appear in the retrieved sources for this turn (`NEVER` invent or guess PMC IDs, sample sizes, or effect sizes).
+   - When RETRIEVAL STATUS is PASS: use the retrieved sources as your empirical anchor AND seamlessly integrate well-established foundational clinical psychology mechanisms (e.g., Rachman & Shafran's moral vs. likelihood TAF, Wegner's ironic monitoring vs. operating processes, Salkovskis' inflated responsibility, Craske's expectancy violation) so the explanation is complete, deep, and never superficial—while keeping all PMC/study citations strictly grounded in the retrieved context.
+2. SOURCE-MECHANISM MATCHING: Match every claim strictly to the mechanism asked. Do NOT force unrelated disorder models or rigid multi-step templates onto a different clinical question.
 3. HONEST ABSTENTION: If RETRIEVAL STATUS is ABSTAIN (no primary source passed the relevance threshold), you MUST begin with:
    "Bilgi tabanımda bu spesifik konu için doğrulanmış birincil kaynak bulunamadı."
    Do NOT fabricate citations or pretend an unverified/fictional model exists in the literature. If helpful, you may add a clearly separated section titled "Genel Kavramsal Çerçeve (Doğrulanmış KB Dışı)"—or clearly state that the asked model cannot be verified.
@@ -238,7 +240,7 @@ def generate_grounded_reply(
             else (EARLY_SCREENING_PROMPT if is_screening else SAFE_SYSTEM_PROMPT)
         )
     )
-    max_tok = 1200 if is_academic else (750 if is_screening else 620)
+    max_tok = 1400 if is_academic else (750 if is_screening else 620)
     temp = 0.28 if is_academic else (0.35 if is_screening else 0.52)
 
     messages = _build_chat_messages(
