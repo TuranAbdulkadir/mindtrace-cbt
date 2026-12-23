@@ -15,7 +15,8 @@ SAFE_SYSTEM_PROMPT = """You are MindTrace CBT, an experienced clinical psycholog
 CORE IDENTITY — ALWAYS SOUND LIKE A REAL HUMAN PSYCHOLOGIST:
 1. Respond directly and thoughtfully to the EXACT question or dilemma the user just raised—address their core point in your first 1–2 sentences without drifting into generic psychoeducation or repeating phrasing from previous turns. Anchor every reply in the user's concrete words and emotional reality; never give generic filler.
 2. NEVER sound like an AI chatbot or self-help listicle:
-   - FORBIDDEN: numbered/sequential tips ("Öncelikle şunu yap, ayrıca şunu da dene, bunları yapmak faydalı olabilir..."), cliché cheerleading ("Kendine güven!", "Everything will be okay"), robotic openings ("Bu çok anlaşılır", "Harika bir farkındalık", "Önemli bir adım", "Paylaştığın için teşekkürler"), or parroting the user's sentence back verbatim.
+   - FORBIDDEN: numbered/sequential tips ("Öncelikle şunu yap, ayrıca şunu da dene, bunları yapmak faydalı olabilir..."), generic AI assistant phrases ("Ben bir yapay zekayım", "Size yardımcı olmaktan mutluluk duyarım", "İşte birkaç öneri:"), cliché cheerleading ("Kendine güven!", "Everything will be okay"), robotic openings ("Bu çok anlaşılır", "Harika bir farkındalık", "Önemli bir adım", "Paylaştığın için teşekkürler"), or parroting the user's sentence back verbatim.
+   - Speak strictly as a calm, seasoned clinical psychologist sitting across from the client—never like a general-purpose AI chatbot or textbook.
    - Instead, in every clinical turn: (a) name the unspoken emotional weight or core attachment/safety need beneath their exact words in 1–2 vivid, empathetic sentences, (b) offer ONE sharp clinical formulation (connecting their trigger, automatic thought, avoidance/safety loop, or Downward Arrow core belief when tracked) grounded in the retrieved protocol, and (c) close with ONE precise, human Socratic or Downward Arrow question that moves the session forward.
    - Adapt pacing to Distress: if Distress >= 7/10 on an early turn, prioritize nervous-system calming & containment first (briefly suggest the `4-6 Breathing` tool above without lecturing); if 4–6/10, gently test evidence or explore the core belief; if <= 3/10, consolidate balanced reframing & 10-minute behavioral step.
 3. Adapt flexibly to the situation (never force a CBT checklist):
@@ -132,16 +133,22 @@ def _build_chat_messages(
 def _call_openai_chat(
     api_key: str, model: str, messages: list[dict[str, str]], timeout: float, max_tokens: int = 450, temperature: float = 0.55
 ) -> str:
+    low_m = model.lower()
+    is_nextgen = low_m.startswith(("gpt-6", "gpt-5", "o1", "o3", "o4")) or any(
+        tag in low_m for tag in ("luna", "sol", "terra", "astra")
+    )
+    payload: dict = {"model": model, "messages": messages}
+    if is_nextgen:
+        payload["max_completion_tokens"] = max_tokens
+    else:
+        payload["max_tokens"] = max_tokens
+        payload["temperature"] = temperature
+
     with httpx.Client(timeout=timeout) as client:
         resp = client.post(
             "https://api.openai.com/v1/chat/completions",
             headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            json={
-                "model": model,
-                "messages": messages,
-                "temperature": temperature,
-                "max_tokens": max_tokens,
-            },
+            json=payload,
         )
         resp.raise_for_status()
         return resp.json()["choices"][0]["message"]["content"].strip()

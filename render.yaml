@@ -15,7 +15,7 @@ services:
       - key: TTS_PROVIDER
         value: edge
       - key: OPENAI_MODEL
-        value: gpt-4o
+        value: gpt-6.2-sol
       - key: OPENAI_STT_MODEL
         value: gpt-4o-mini-transcribe
       - key: OPENAI_TTS_MODEL

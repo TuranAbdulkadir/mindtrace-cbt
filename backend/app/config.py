@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     llm_mode: str = "openai"
     tts_provider: str = "edge"
     openai_api_key: str = ""
-    openai_model: str = "gpt-4o"
+    openai_model: str = "gpt-6.2-sol"
     openai_stt_model: str = "gpt-4o-mini-transcribe"
     openai_tts_model: str = "gpt-4o-mini-tts"
 
