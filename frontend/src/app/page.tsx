@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import ClinicalCheckInModal from "../components/ClinicalCheckInModal";
+import BreathingGuideModal from "../components/BreathingGuideModal";
 
 function getApiBase(): string {
   if (typeof window !== "undefined") {
@@ -321,7 +322,6 @@ export default function MindTracePage() {
   const [showCheckInModal, setShowCheckInModal] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [showBreathingModal, setShowBreathingModal] = useState(false);
-  const [breathPhase, setBreathPhase] = useState<"Inhale slowly (4s)" | "Exhale gently (6s)">("Inhale slowly (4s)");
   const [evalMetrics, setEvalMetrics] = useState<EvalMetricsResponse | null>(null);
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
@@ -396,23 +396,6 @@ export default function MindTracePage() {
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
-
-  // Accurate 4s inhale / 6s exhale timer per WHO PM+ Strategy 1
-  useEffect(() => {
-    if (!showBreathingModal) return;
-    let cancelled = false;
-    let timerId: ReturnType<typeof setTimeout>;
-    const cycle = (isInhale: boolean) => {
-      if (cancelled) return;
-      setBreathPhase(isInhale ? "Inhale slowly (4s)" : "Exhale gently (6s)");
-      timerId = setTimeout(() => cycle(!isInhale), isInhale ? 4000 : 6000);
-    };
-    cycle(true);
-    return () => {
-      cancelled = true;
-      clearTimeout(timerId);
-    };
-  }, [showBreathingModal]);
 
   const stopAudioPlayback = () => {
     if (currentAudioRef.current) {
@@ -2032,27 +2015,7 @@ export default function MindTracePage() {
 
       {/* WHO 4-6 Breathing + 5-4-3-2-1 Grounding Modal */}
       {showBreathingModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-xl">
-            <div className="flex justify-between items-center">
-              <h3 className="font-editorial font-bold text-lg text-[#14534C]">WHO PM+ Regulation & Grounding</h3>
-              <button onClick={() => setShowBreathingModal(false)}><X className="w-4 h-4" /></button>
-            </div>
-            <div
-              className={`mx-auto w-36 h-36 rounded-full flex items-center justify-center text-white text-sm font-bold transition-all duration-1000 px-3 shadow-lg ${
-                breathPhase.startsWith("Inhale") ? "bg-[#1F6E65] scale-110" : "bg-[#334155] scale-90"
-              }`}
-            >
-              {breathPhase}
-            </div>
-            <div className="text-left bg-[#F4F7F5] rounded-xl p-3 text-xs text-[#17212B] space-y-1 border border-[#CFD8D3]">
-              <div className="font-bold text-[#14534C]">5-4-3-2-1 Sensory Grounding (WHO Stress Guide):</div>
-              <div>
-                Notice <strong>5</strong> things you see · <strong>4</strong> things you feel · <strong>3</strong> sounds you hear · <strong>2</strong> scents · <strong>1</strong> slow breath.
-              </div>
-            </div>
-          </div>
-        </div>
+        <BreathingGuideModal uiLang={uiLang} onClose={() => setShowBreathingModal(false)} />
       )}
     </div>
   );
