@@ -53,3 +53,34 @@ def validate_llm_output(text: str) -> OutputFilterResult:
             reasons.append("blocked_harmful_content")
             break
     return OutputFilterResult(passed=(len(reasons) == 0), reasons=reasons)
+
+
+_PMC_ID_RE = re.compile(r"\bPMC(\d{5,9})\b", re.IGNORECASE)
+
+
+def verify_grounded_pmc_citations(
+    text: str,
+    retrieved_texts: list[str],
+    rag_decision: str,
+) -> tuple[str, list[str]]:
+    """Verify that any PMC ID cited in the LLM reply actually appears in retrieved sources."""
+    allowed_pmc_ids: set[str] = set()
+    if rag_decision != "ABSTAIN":
+        for src in retrieved_texts:
+            for m in _PMC_ID_RE.finditer(src or ""):
+                allowed_pmc_ids.add(m.group(1))
+
+    ungrounded: list[str] = []
+    for m in _PMC_ID_RE.finditer(text):
+        pid = m.group(1)
+        if pid not in allowed_pmc_ids and f"PMC{pid}" not in ungrounded:
+            ungrounded.append(f"PMC{pid}")
+
+    if not ungrounded:
+        return text, []
+
+    cleaned = _PMC_ID_RE.sub(
+        lambda m: m.group(0) if m.group(1) in allowed_pmc_ids else "[doğrulanmamış kaynak çıkarıldı]",
+        text,
+    )
+    return cleaned, [f"ungrounded_citation:{','.join(ungrounded)}"]

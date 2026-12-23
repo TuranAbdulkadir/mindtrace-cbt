@@ -100,6 +100,15 @@ CLINICAL_TR_EN_EXPANSIONS: dict[str, str] = {
     "nuks onleme": "relapse prevention major depression cbt mbct",
     "erken donem sema": "early maladaptive schemas young schema therapy cognitive distortions",
     "bilissel carpitma": "cognitive distortions beck automatic thoughts schemas",
+    "internet tabanli bdt": "internet-based cbt icbt guided unguided digital cbt university students",
+    "rehberli bdt": "guided icbt internet-based cbt adherence dropout",
+    "universite ogrenci": "university students college students depression anxiety cbt meta-analysis",
+    "asagi ok": "downward arrow core belief beck helplessness unlovability worthlessness",
+    "cekirdek inanc": "core belief downward arrow schema beck",
+    "temel inanc": "core belief downward arrow schema beck",
+    "terapotik ittifak": "working alliance therapeutic alliance bordin goal task bond digital",
+    "calisma ittifaki": "working alliance bordin goal task bond",
+    "sosyal fobi": "social anxiety disorder sad clark wells cbt",
 }
 
 _STOPWORDS = {

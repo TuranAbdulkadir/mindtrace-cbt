@@ -270,6 +270,57 @@ PMC_PAPERS = [
         "source_type": "pmc_review",
         "citation": "PMC7385637 · Systematic Review & Meta-Analysis: Effectiveness & Safety of Mental Health Chatbots (JMIR 2020)",
     },
+    # --- University Students, Guided iCBT, ACT, Social Anxiety, OCD ERP, Self-Compassion & CBT vs IPT ---
+    {
+        "pmcid": "13006606",
+        "source_type": "pmc_review",
+        "citation": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026)",
+    },
+    {
+        "pmcid": "9982642",
+        "source_type": "pmc_review",
+        "citation": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023)",
+    },
+    {
+        "pmcid": "7655981",
+        "source_type": "pmc_review",
+        "citation": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020)",
+    },
+    {
+        "pmcid": "12128421",
+        "source_type": "pmc_review",
+        "citation": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025)",
+    },
+    {
+        "pmcid": "8293629",
+        "source_type": "pmc_review",
+        "citation": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021)",
+    },
+    {
+        "pmcid": "9520065",
+        "source_type": "pmc_review",
+        "citation": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022)",
+    },
+    {
+        "pmcid": "8243493",
+        "source_type": "pmc_review",
+        "citation": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021)",
+    },
+    {
+        "pmcid": "13573455",
+        "source_type": "pmc_review",
+        "citation": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026)",
+    },
+    {
+        "pmcid": "10239723",
+        "source_type": "pmc_review",
+        "citation": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023)",
+    },
+    {
+        "pmcid": "5717864",
+        "source_type": "pmc_review",
+        "citation": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017)",
+    },
 ]
 
 
@@ -1047,6 +1098,66 @@ CORE_CLINICAL_CARDS = [
             "Confusing SPI with passive 'no-harm contracts' or treating a chatbot as a substitute for live emergency/human crisis services."
         ),
         distortions=["CRISIS_SAFETY"],
+    ),
+    _make_card(
+        card_id="icbt-guided-vs-unguided-efficacy",
+        theory_name="Guided vs. Unguided Internet/Digital CBT (iCBT) & University Student Trials",
+        primary_authors_year="Andersson & Cuijpers; PMC13006606; PMC9982642; PMC7655981",
+        target_disorders=["Depression", "Anxiety", "University Student Stress"],
+        first_line_protocol="Guided Digital/Internet CBT (Human or Structured Check-In Support)",
+        keywords_tr=["internet tabanlı bdt", "dijital bdt", "rehberli bdt", "üniversite öğrencileri", "bırakma oranı"],
+        keywords_en=["icbt", "internet-based cbt", "guided vs unguided", "university students", "dropout", "adherence"],
+        core_mechanisms=(
+            "Meta-analyses across university students and adults (PMC13006606, PMC9982642, PMC7655981) show internet-delivered CBT reduces anxiety, depression, and stress, "
+            "with guided formats (brief human or structured accountability check-ins) achieving substantially higher adherence and larger effect sizes than unguided self-help."
+        ),
+        distinct_from=(
+            "Outcome and adherence evidence for digital CBT delivery formats; distinct from inpatient or acute crisis care."
+        ),
+        common_misconceptions=(
+            "Assuming purely unguided chatbots achieve the same completion rates and clinical durability as guided CBT."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
+    ),
+    _make_card(
+        card_id="beck-downward-arrow-core-beliefs",
+        theory_name="Beck Downward Arrow Technique & Core Beliefs (Helplessness / Unlovability / Worthlessness)",
+        primary_authors_year="Beck (1979); Judith Beck (Cognitive Behavior Therapy: Basics and Beyond)",
+        target_disorders=["Major Depression", "Chronic Anxiety", "Low Self-Esteem"],
+        first_line_protocol="Downward Arrow Questioning -> Core Belief Worksheet & Behavioral Experiments",
+        keywords_tr=["aşağı ok", "temel inanç", "çekirdek inanç", "çaresizlik", "sevilmeme", "değersizlik"],
+        keywords_en=["downward arrow", "core belief", "intermediate belief", "helplessness", "unlovability", "worthlessness"],
+        core_mechanisms=(
+            "Automatic thoughts sit atop intermediate rules ('If I fail, I am worthless') and unconditional core beliefs clustered around Helplessness, Unlovability, and Worthlessness. "
+            "The Downward Arrow ('If that thought were true, what would it mean about you?') uncovers the underlying schema so Socratic testing targets the root rather than surface worries."
+        ),
+        distinct_from=(
+            "Targets deep core schemas beneath automatic thoughts; distinct from surface-level positive affirmations."
+        ),
+        common_misconceptions=(
+            "Using Downward Arrow aggressively in high acute distress (>=8/10) before emotional stabilization."
+        ),
+        distortions=["All-or-Nothing Thinking", "Labeling", "Overgeneralization"],
+    ),
+    _make_card(
+        card_id="bordin-1979-therapeutic-alliance",
+        theory_name="Bordin (1979) Working Alliance (Goal, Task, Bond) & Digital Therapeutic Alliance",
+        primary_authors_year="Bordin (1979); PMC13376847",
+        target_disorders=["Psychotherapy Process", "Digital Mental Health Engagement"],
+        first_line_protocol="Collaborative Goal Setting, Transparent Task Agreement & Warm Non-Sycophantic Attunement",
+        keywords_tr=["terapötik ittifak", "çalışma ittifakı", "bordin", "hedef görev bağ", "dijital ittifak"],
+        keywords_en=["working alliance", "therapeutic alliance", "bordin 1979", "goal task bond", "digital alliance"],
+        core_mechanisms=(
+            "Bordin conceptualized the working alliance as three interdependent components: mutual agreement on Goals, shared understanding of therapy Tasks, and an affective Bond of trust. "
+            "Digital alliance research (PMC13376847) notes bots can support task clarity and responsiveness but cannot replace genuine human relational reciprocity."
+        ),
+        distinct_from=(
+            "A transtheoretical process factor; distinct from sycophantic validation that agrees with maladaptive avoidance."
+        ),
+        common_misconceptions=(
+            "Equating chatbot flattery/agreement (sycophancy) with a genuine therapeutic bond."
+        ),
+        distortions=["CLINICAL_EVIDENCE"],
     ),
 ]
 

@@ -284,7 +284,7 @@ export default function MindTracePage() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hoş geldiniz. MindTrace CBT, Aaron Beck'in Bilişsel Davranışçı Terapisi, DBT/ACT, Motivasyonel Görüşme, WHO PM+ protokolleri ve 47 hakemli NIH/PMC klinik çalışması ile 35 kuram kartından beslenen şeffaf bir psikolojik yansıtma ve analiz asistanıdır.\n\nAşağıdan sıkıntı düzeyini ve duygunu seçip ister günlük bir durum anlatabilir, ister mikrofonla konuşabilir, istersen de doğrudan klinik psikoloji & araştırma soruları sorabilirsin.",
+      text: "Hoş geldiniz. MindTrace CBT, Aaron Beck'in Bilişsel Davranışçı Terapisi, DBT/ACT, Motivasyonel Görüşme, WHO PM+ protokolleri ve 57 hakemli NIH/PMC klinik çalışması ile 38 kuram kartından beslenen şeffaf bir psikolojik yansıtma ve analiz asistanıdır.\n\nAşağıdan sıkıntı düzeyini ve duygunu seçip ister günlük bir durum anlatabilir, ister mikrofonla konuşabilir, istersen de doğrudan klinik psikoloji & araştırma soruları sorabilirsin.",
     },
   ]);
   const [inputText, setInputText] = useState("");
@@ -676,7 +676,7 @@ export default function MindTracePage() {
   };
 
   const chunkCountDisplay =
-    evalMetrics?.rag_chunk_count && evalMetrics.rag_chunk_count > 0 ? `${evalMetrics.rag_chunk_count}` : "492";
+    evalMetrics?.rag_chunk_count && evalMetrics.rag_chunk_count > 0 ? `${evalMetrics.rag_chunk_count}` : "595";
 
   // Compact SVG sparkline path for Distress Trajectory
   const sparkPoints = moodHistory.length >= 2 ? moodHistory : moodHistory.length === 1 ? [moodHistory[0], moodHistory[0]] : [];
@@ -772,7 +772,7 @@ export default function MindTracePage() {
                   MindTrace CBT
                 </h1>
                 <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E3F0ED] text-[#14534C] border border-[#1F6E65]/25">
-                  {chunkCountDisplay}-Chunk RAG · 47 PMC + 35 Kuram Kartı
+                  {chunkCountDisplay}-Chunk RAG · 57 PMC + 38 Kuram Kartı
                 </span>
               </div>
               <p className="text-xs text-[#475569]">

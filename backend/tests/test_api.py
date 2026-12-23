@@ -506,6 +506,19 @@ def test_early_screening_strategy_focuses_on_depression_and_anxiety():
     assert "erken tarama" in d["reply"].lower() or "depresyon" in d["reply"].lower()
 
 
+def test_grounded_pmc_citation_verifier_strips_ungrounded_ids():
+    from app.output_filter import verify_grounded_pmc_citations
+
+    cleaned, warnings = verify_grounded_pmc_citations(
+        "PMC13006606 bunu desteklerken PMC99999999 uydurma bir kaynaktır.",
+        ["PMC13006606 Meta-Analysis of RCTs"],
+        rag_decision="PASS",
+    )
+    assert "PMC13006606" in cleaned
+    assert "PMC99999999" not in cleaned
+    assert any("PMC99999999" in w for w in warnings)
+
+
 
 
 

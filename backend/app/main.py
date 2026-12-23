@@ -21,7 +21,7 @@ from app.crisis_guard import (
     evaluate_crisis_risk,
 )
 from app.onnx_runtime import Phase2Runtime
-from app.output_filter import validate_llm_output
+from app.output_filter import validate_llm_output, verify_grounded_pmc_citations
 from app.rate_limit import SessionRateLimiter
 from app.schemas import (
     ChatRequest,
@@ -303,6 +303,15 @@ def chat(req: ChatRequest, cfg: Settings = Depends(get_settings)) -> ChatRespons
             final_reply = (
                 "Let's pause and stick to evidence-based reflection: what concrete fact supports or challenges that thought right now?"
             )
+        else:
+            retrieved_blob = [
+                f"{c.protocol_id} {c.title} {c.guidance}" for c in result.rag_citations
+            ]
+            final_reply, cite_warnings = verify_grounded_pmc_citations(
+                final_reply, retrieved_blob, result.rag_decision
+            )
+            if cite_warnings:
+                filter_reasons.extend(cite_warnings)
 
     elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
     return ChatResponse(

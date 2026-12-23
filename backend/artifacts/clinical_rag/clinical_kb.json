@@ -1335,6 +1335,118 @@
     "text": "Theory: Stanley & Brown Safety Planning Intervention (SPI) for Suicide Prevention (Stanley & Brown (2012); PMC11697290). Target: Acute Suicidal Ideation, Crisis Stabilization. First-line: 6-Step Collaborative Safety Plan (Warning Signs -> Coping -> Social/Professional Contacts -> Means Safety). Mechanisms: A brief, structured, collaboratively written 6-step crisis plan prioritized BEFORE a crisis escalates: (1) personal warning signs, (2) internal coping strategies, (3) social contacts/settings for distraction, (4) trusted people to ask for help, (5) professionals/emergency services (e.g., 112), and (6) restricting lethal means. Distinct from: Evidence-based collaborative Safety Planning Intervention (SPI); fundamentally distinct from discredited 'no-suicide contracts' which lack empirical support. Common misconceptions: Confusing SPI with passive 'no-harm contracts' or treating a chatbot as a substitute for live emergency/human crisis services."
   },
   {
+    "id": "icbt-guided-vs-unguided-efficacy",
+    "doc_id": "icbt-guided-vs-unguided-efficacy",
+    "source_type": "card",
+    "theory_name": "Guided vs. Unguided Internet/Digital CBT (iCBT) & University Student Trials",
+    "primary_authors_year": "Andersson & Cuijpers; PMC13006606; PMC9982642; PMC7655981",
+    "target_disorders": [
+      "Depression",
+      "Anxiety",
+      "University Student Stress"
+    ],
+    "first_line_protocol": "Guided Digital/Internet CBT (Human or Structured Check-In Support)",
+    "keywords_tr": [
+      "internet tabanlı bdt",
+      "dijital bdt",
+      "rehberli bdt",
+      "üniversite öğrencileri",
+      "bırakma oranı"
+    ],
+    "keywords_en": [
+      "icbt",
+      "internet-based cbt",
+      "guided vs unguided",
+      "university students",
+      "dropout",
+      "adherence"
+    ],
+    "core_mechanisms": "Meta-analyses across university students and adults (PMC13006606, PMC9982642, PMC7655981) show internet-delivered CBT reduces anxiety, depression, and stress, with guided formats (brief human or structured accountability check-ins) achieving substantially higher adherence and larger effect sizes than unguided self-help.",
+    "distinct_from": "Outcome and adherence evidence for digital CBT delivery formats; distinct from inpatient or acute crisis care.",
+    "common_misconceptions": "Assuming purely unguided chatbots achieve the same completion rates and clinical durability as guided CBT.",
+    "source": "Andersson & Cuijpers; PMC13006606; PMC9982642; PMC7655981 · Guided vs. Unguided Internet/Digital CBT (iCBT) & University Student Trials",
+    "technique": "Guided vs. Unguided Internet/Digital CBT (iCBT) & University Student Trials (Guided Digital/Internet CBT (Human or Structured Check-In Support))",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Theory: Guided vs. Unguided Internet/Digital CBT (iCBT) & University Student Trials (Andersson & Cuijpers; PMC13006606; PMC9982642; PMC7655981). Target: Depression, Anxiety, University Student Stress. First-line: Guided Digital/Internet CBT (Human or Structured Check-In Support). Mechanisms: Meta-analyses across university students and adults (PMC13006606, PMC9982642, PMC7655981) show internet-delivered CBT reduces anxiety, depression, and stress, with guided formats (brief human or structured accountability check-ins) achieving substantially higher adherence and larger effect sizes than unguided self-help. Distinct from: Outcome and adherence evidence for digital CBT delivery formats; distinct from inpatient or acute crisis care. Common misconceptions: Assuming purely unguided chatbots achieve the same completion rates and clinical durability as guided CBT."
+  },
+  {
+    "id": "beck-downward-arrow-core-beliefs",
+    "doc_id": "beck-downward-arrow-core-beliefs",
+    "source_type": "card",
+    "theory_name": "Beck Downward Arrow Technique & Core Beliefs (Helplessness / Unlovability / Worthlessness)",
+    "primary_authors_year": "Beck (1979); Judith Beck (Cognitive Behavior Therapy: Basics and Beyond)",
+    "target_disorders": [
+      "Major Depression",
+      "Chronic Anxiety",
+      "Low Self-Esteem"
+    ],
+    "first_line_protocol": "Downward Arrow Questioning -> Core Belief Worksheet & Behavioral Experiments",
+    "keywords_tr": [
+      "aşağı ok",
+      "temel inanç",
+      "çekirdek inanç",
+      "çaresizlik",
+      "sevilmeme",
+      "değersizlik"
+    ],
+    "keywords_en": [
+      "downward arrow",
+      "core belief",
+      "intermediate belief",
+      "helplessness",
+      "unlovability",
+      "worthlessness"
+    ],
+    "core_mechanisms": "Automatic thoughts sit atop intermediate rules ('If I fail, I am worthless') and unconditional core beliefs clustered around Helplessness, Unlovability, and Worthlessness. The Downward Arrow ('If that thought were true, what would it mean about you?') uncovers the underlying schema so Socratic testing targets the root rather than surface worries.",
+    "distinct_from": "Targets deep core schemas beneath automatic thoughts; distinct from surface-level positive affirmations.",
+    "common_misconceptions": "Using Downward Arrow aggressively in high acute distress (>=8/10) before emotional stabilization.",
+    "source": "Beck (1979); Judith Beck (Cognitive Behavior Therapy: Basics and Beyond) · Beck Downward Arrow Technique & Core Beliefs (Helplessness / Unlovability / Worthlessness)",
+    "technique": "Beck Downward Arrow Technique & Core Beliefs (Helplessness / Unlovability / Worthlessness) (Downward Arrow Questioning -> Core Belief Worksheet & Behavioral Experiments)",
+    "distortions": [
+      "All-or-Nothing Thinking",
+      "Labeling",
+      "Overgeneralization"
+    ],
+    "text": "Theory: Beck Downward Arrow Technique & Core Beliefs (Helplessness / Unlovability / Worthlessness) (Beck (1979); Judith Beck (Cognitive Behavior Therapy: Basics and Beyond)). Target: Major Depression, Chronic Anxiety, Low Self-Esteem. First-line: Downward Arrow Questioning -> Core Belief Worksheet & Behavioral Experiments. Mechanisms: Automatic thoughts sit atop intermediate rules ('If I fail, I am worthless') and unconditional core beliefs clustered around Helplessness, Unlovability, and Worthlessness. The Downward Arrow ('If that thought were true, what would it mean about you?') uncovers the underlying schema so Socratic testing targets the root rather than surface worries. Distinct from: Targets deep core schemas beneath automatic thoughts; distinct from surface-level positive affirmations. Common misconceptions: Using Downward Arrow aggressively in high acute distress (>=8/10) before emotional stabilization."
+  },
+  {
+    "id": "bordin-1979-therapeutic-alliance",
+    "doc_id": "bordin-1979-therapeutic-alliance",
+    "source_type": "card",
+    "theory_name": "Bordin (1979) Working Alliance (Goal, Task, Bond) & Digital Therapeutic Alliance",
+    "primary_authors_year": "Bordin (1979); PMC13376847",
+    "target_disorders": [
+      "Psychotherapy Process",
+      "Digital Mental Health Engagement"
+    ],
+    "first_line_protocol": "Collaborative Goal Setting, Transparent Task Agreement & Warm Non-Sycophantic Attunement",
+    "keywords_tr": [
+      "terapötik ittifak",
+      "çalışma ittifakı",
+      "bordin",
+      "hedef görev bağ",
+      "dijital ittifak"
+    ],
+    "keywords_en": [
+      "working alliance",
+      "therapeutic alliance",
+      "bordin 1979",
+      "goal task bond",
+      "digital alliance"
+    ],
+    "core_mechanisms": "Bordin conceptualized the working alliance as three interdependent components: mutual agreement on Goals, shared understanding of therapy Tasks, and an affective Bond of trust. Digital alliance research (PMC13376847) notes bots can support task clarity and responsiveness but cannot replace genuine human relational reciprocity.",
+    "distinct_from": "A transtheoretical process factor; distinct from sycophantic validation that agrees with maladaptive avoidance.",
+    "common_misconceptions": "Equating chatbot flattery/agreement (sycophancy) with a genuine therapeutic bond.",
+    "source": "Bordin (1979); PMC13376847 · Bordin (1979) Working Alliance (Goal, Task, Bond) & Digital Therapeutic Alliance",
+    "technique": "Bordin (1979) Working Alliance (Goal, Task, Bond) & Digital Therapeutic Alliance (Collaborative Goal Setting, Transparent Task Agreement & Warm Non-Sycophantic Attunement)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "text": "Theory: Bordin (1979) Working Alliance (Goal, Task, Bond) & Digital Therapeutic Alliance (Bordin (1979); PMC13376847). Target: Psychotherapy Process, Digital Mental Health Engagement. First-line: Collaborative Goal Setting, Transparent Task Agreement & Warm Non-Sycophantic Attunement. Mechanisms: Bordin conceptualized the working alliance as three interdependent components: mutual agreement on Goals, shared understanding of therapy Tasks, and an affective Bond of trust. Digital alliance research (PMC13376847) notes bots can support task clarity and responsiveness but cannot replace genuine human relational reciprocity. Distinct from: A transtheoretical process factor; distinct from sycophantic validation that agrees with maladaptive avoidance. Common misconceptions: Equating chatbot flattery/agreement (sycophancy) with a genuine therapeutic bond."
+  },
+  {
     "id": "pmc10730549-s0-c0",
     "doc_id": "pmc10730549-s0-c0",
     "source_type": "pmc_review",
@@ -9102,5 +9214,1705 @@
     "target_disorders": [],
     "theory_name": "Effectiveness and Safety of Using Chatbots to Improve Mental Health: Systematic Review and Meta-Analysis",
     "text": "The SMD was used when, between studies, the outcome was assessed using different measurement tools. A random-effects model was used for combining results because there was clinical heterogeneity between studies in terms of population (eg, clinical versus nonclinical samples), intervention (eg, rule-based versus artificial intelligence chatbots), and comparator (eg, treatment as usual versus information). When there was a statistically significant difference between groups, we assessed how this difference was clinically important. A minimal clinically important difference refers to the smallest change in a measured outcome that a patient would deem as worthy and significant and which mandates a change in a patient’s treatment []."
+  },
+  {
+    "id": "pmc13006606-s0-c0",
+    "doc_id": "pmc13006606-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "BackgroundCollege students face rising anxiety, depression, and stress, with traditional mental health services unable to meet demand. iCBT offers an accessible, low-cost alternative, yet evidence remains inconsistent regarding its effectiveness.ObjectiveThis systematic review and meta-analysis synthesizes evidence from RCTs to evaluate iCBT’s effects on anxiety, depression, and stress in college students.MethodsWe systematically searched eight databases and one trial registry for studies published up to October 2025. Two reviewers independently screened studies, extracted data, and assessed bias using the Cochrane RoB 2 tool. Inter-rater agreement was measured using Cohen’s kappa coefficient."
+  },
+  {
+    "id": "pmc13006606-s0-c1",
+    "doc_id": "pmc13006606-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "Meta-analysis and subgroup analyses were conducted using RevMan 5.4 and Stata 17.0.ResultsThis systematic review included 30 RCTs involving 5,169 college students, 29 of which were included in the meta-analysis. The meta-analysis results showed that, compared to the control group, internet-based Cognitive Behavioral Therapy significantly alleviated anxiety symptoms (SMD = −0.24, 95% CI −0.31 to −0.18, p < 0.001), depressive symptoms (SMD = −0.42, 95% CI −0.54 to −0.30, p < 0.001), and stress levels (SMD = −0.37, 95% CI −0.47 to −0.27; p < 0.001) in college students. Subgroup analysis tentatively suggested that chatbot-based interventions may be promising for alleviating depression, while web platform-based interventions appeared more effective in improving anxiety."
+  },
+  {
+    "id": "pmc13006606-s0-c2",
+    "doc_id": "pmc13006606-s0-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "Furthermore, longer intervention durations (>4 weeks) yielded superior effects compared to shorter ones. Follow-up meta-analysis demonstrated that iCBT had a sustained impact on improving college students’ mental health (Depression: SMD = −0.28, 95% CI −0.39 to −0.18, p < 0.001; Anxiety: SMD = −0.17, 95% CI −0.30 to −0.03, p = 0.01; Stress: SMD = −0.32, 95% CI −0.45 to −0.18, p < 0.001).ConclusionOur study found that iCBT is an effective approach for improving anxiety, depression, and stress among college students, with relatively long-term effects.Systematic review registrationhttps://www.crd.york.ac.uk/PROSPERO/display_record.php?ID=CRD420251177558, identifier (CRD420251177558)."
+  },
+  {
+    "id": "pmc13006606-s1-c0",
+    "doc_id": "pmc13006606-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "Mental health issues such as anxiety, depression, and stress have become increasingly prominent among college students, emerging as a global public health challenge (; ). College life, a period of transition to early adulthood, is accompanied by numerous challenges including academic pressure, social adaptation, financial burdens, and future career development (; ). These factors may lead to psychological distress among students, affecting their academic performance, interpersonal relationships, and overall well-being. Studies have shown that the prevalence of depression among college students is 30.6% (), and mental health problems tend to occur more frequently before the age of 24, highlighting the importance of mental health interventions during the college years ()."
+  },
+  {
+    "id": "pmc13006606-s1-c1",
+    "doc_id": "pmc13006606-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "Additionally, the proportion of college students with mental health issues continues to rise, while barriers to accessing traditional mental health treatment persist, such as stigma, limited service accessibility, and time conflicts (). Given the challenges faced by traditional mental health services, internet-based Cognitive Behavioral Therapy (iCBT) has emerged as an accessible and cost-effective alternative, showing great potential in improving mental health (; ). iCBT delivers cognitive behavioral therapy interventions through online platforms, including various forms such as webpages and smartphone applications. Cognitive Behavioral Therapy (CBT) itself is a well-validated psychological treatment method, widely used in addressing various mental disorders such as anxiety and depression ()."
+  },
+  {
+    "id": "pmc13006606-s1-c2",
+    "doc_id": "pmc13006606-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "Its core lies in helping individuals identify and modify negative thought patterns and behavioral habits, thereby improving mood and functioning (). With the development of digital technology, CBT has been effectively integrated into digital platforms, giving rise to iCBT. From a theoretical perspective, the appeal of iCBT to college students can be reasonably explained by Self-Determination Theory (SDT) and the Technology Acceptance Model (TAM). SDT emphasizes the important role of autonomy and intrinsic motivation in sustaining engagement (), and the self-guided and flexible nature of iCBT may enhance students’ sense of autonomy and perceived control. TAM posits that perceived usefulness and perceived ease of use are key determinants of technology adoption ()."
+  },
+  {
+    "id": "pmc13006606-s1-c3",
+    "doc_id": "pmc13006606-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "College students generally demonstrate strong adaptability to online tools, and the anonymity and convenience of iCBT may help reduce help-seeking stigma and practical barriers, thereby improving adherence to the intervention. Multiple systematic reviews and meta-analyses have confirmed the efficacy of iCBT in treating depression and anxiety (; ; )."
+  },
+  {
+    "id": "pmc13006606-s1-c4",
+    "doc_id": "pmc13006606-s1-c4",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "However, evidence synthesis studies on digital mental health interventions for college students still vary in terms of research scope and analytical depth. conducted a meta-analysis focusing on anxiety outcomes among university students, including 15 studies, but did not systematically examine depression or stress, nor did it further explore follow-up effects. performed a systematic review that concentrated on the application characteristics of iCBT in college populations (e.g., intervention formats, technical details, and adherence) as well as its preliminary effectiveness; however, the review relied solely on narrative synthesis, without quantitative pooling of effect sizes, and did not analyze potential moderators or long-term follow-up outcomes. integrated comprehensive evidence on digital mental health interventions for university students, covering multiple therapeutic approaches (CBT, ACT, mindfulness) and various digital delivery formats."
+  },
+  {
+    "id": "pmc13006606-s1-c5",
+    "doc_id": "pmc13006606-s1-c5",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "Although the study reported overall moderate effect sizes for depression and anxiety, it did not provide a separate analysis of iCBT as a specific intervention type, nor did it conduct an independent quantitative synthesis of stress outcomes. In addition, long-term follow-up effects were not systematically analyzed, making it difficult to fully elucidate the context-specific effects of iCBT among college students and its potential moderating mechanisms. In addition, findings from existing randomized controlled trials (RCTs) remain heterogeneous, primarily reflected in differences in digital delivery formats (e.g., app-based vs. web-based platforms), variation in intervention duration, and inconsistencies in the maintenance of effects at follow-up."
+  },
+  {
+    "id": "pmc13006606-s1-c6",
+    "doc_id": "pmc13006606-s1-c6",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13006606",
+    "title": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "source": "PMC13006606 · Meta-Analysis of RCTs: Internet-Based CBT for Anxiety, Depression & Stress in College Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The intervention effect of internet-based cognitive behavioral therapy on anxiety, depression, and stress in college students: a systematic review and meta-analysis based on randomized controlled trials",
+    "text": "As a key target group for iCBT interventions, college students’ mental health is directly related to their academic success and social adaptation. Therefore, it is necessary to conduct an updated meta-analysis focusing on iCBT. This study will explore potential moderators through subgroup analyses, synthesize intervention effects at the follow-up stage to assess long-term efficacy, and systematically evaluate three core outcomes (anxiety, depression, and stress), thereby providing more targeted and reliable evidence-based insights. This systematic review and meta-analysis aims to synthesize evidence from existing RCTs to evaluate the impact of iCBT on anxiety, depression, and stress among college students."
+  },
+  {
+    "id": "pmc9982642-s0-c0",
+    "doc_id": "pmc9982642-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "University years are marked by multiple stressors. Consequently, university students often report anxiety symptoms or disorders, but most remain untreated. Internet-delivered cognitive behavioral therapy (ICBT) has been proposed as an alternative to address known help-seeking barriers, which were aggravated during the COVID-19 pandemic. This meta-analysis aims to evaluate the efficacy of ICBT for university students with anxiety. A systematic search on three databases, EBSCOhost, PubMed, and Web of Science, and a manual search were performed. Fifteen studies were identified, including a total of 1619 participants."
+  },
+  {
+    "id": "pmc9982642-s0-c1",
+    "doc_id": "pmc9982642-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "Seven studies evaluated ICBT treatment for both anxiety and depression, three for social anxiety, two for generalized anxiety, while the remaining (k = 3) only targeted anxiety, test anxiety, and comorbidity between anxiety and insomnia. Analyses were performed based on a random-effects model using the metafor package in R. The results indicated that ICBT had a significant and positive effect on university students with anxiety compared to controls at post-test (g = −0.48; 95 % CI: −0.63, −0.27; p < .001, I2 = 67.30 %). Nevertheless, more research is required to determine the intervention components that are more relevant for therapeutic change, how much guidance is required to produce better outcomes, and how patient engagement can be improved."
+  },
+  {
+    "id": "pmc9982642-s1-c0",
+    "doc_id": "pmc9982642-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "University years are a distinct developmental period marked by the transition from late adolescence to emerging adulthood. During this time, university students face multiple stressors because of major life events, such as leaving parents' homes (). In addition, they experience changes in romantic relationships, peer groups, academic skills, and career choices (). Hence, many university students report mental health disorders, with onset mostly occurring at the time of college-entry (). A recent systematic review, based on data on university students from 40 countries, identified anxiety, along with depression, as the most prevalent mental disorder (24.5 %) (). Students in the health professions (e.g., medicine) suffer the most (e.g., )."
+  },
+  {
+    "id": "pmc9982642-s1-c1",
+    "doc_id": "pmc9982642-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "Anxiety disorders involve excessive fear or anxiety, out of proportion to the circumstances or age, and avoidance of situations that trigger or worsen symptoms (). To illustrate, a study based on 611 Australian university students found that 17.5 % met the clinical criteria for a diagnosis of generalized anxiety disorder (GAD), which was significantly associated with homesickness, financial hardship, and difficulty coping with studies (). A study conducted on 231 students from Saudi Arabia found that approximately 68 % had mild, moderate, or severe anxiety according to the total scores on the GAD scale (GAD-7), which was associated with high average grades and low family income ()."
+  },
+  {
+    "id": "pmc9982642-s1-c2",
+    "doc_id": "pmc9982642-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "According to , pressure to succeed and concerns about post-graduation plans were other factors contributing to the core symptoms of anxiety (e.g., autonomic arousal and subjective experience of anxious affect) during the college years of 374 students attending a university in the United States (USA). found that 30.1 % of 550 students had clinical symptoms of anxiety according to the Social Phobia Inventory (SPIN). Being young and living alone were risk factors. Although less prevalent, panic disorder symptoms were also identified in a sample of first-year Spanish university students (N = 2118) (). Since the COVID-19 pandemic, university students' generalized anxiety levels have been increasing (e.g., )."
+  },
+  {
+    "id": "pmc9982642-s1-c3",
+    "doc_id": "pmc9982642-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "In addition to measures implemented to contain the disease, including suspension of studies and stay-at-home orders, being at risk of COVID-19 infection, being exposed to an infected person, or using the Internet during the pandemic are significant predictors of anxiety. Moreover, changing social norms (e.g., mask-wearing and online classes) and prolonged social distancing may be associated with high social anxiety during and after COVID-19, respectively (e.g., ). Nevertheless, most students do not receive or seek treatment. Despite the effectiveness of several psychological treatments, such as cognitive behavioral therapy (CBT) (e.g., ), evidence suggests that only one-fifth of university students, even in high-income countries, have access to help (; )."
+  },
+  {
+    "id": "pmc9982642-s1-c4",
+    "doc_id": "pmc9982642-s1-c4",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "According to , when left untreated, anxiety symptoms (measured using GAD-7) significantly impact students' quality of life. Impaired social functioning and academic performance, delayed studies or college dropout (e.g., ), alcohol abuse, depression, and suicidal behaviors are reported repercussions (e.g., ). Known barriers to help-seeking include, more recently, the lockdown and social measures implemented during COVID-19, because access to treatments, normally delivered face-to-face, has been severely compromised (). Previously, most students already had difficulties accessing face-to-face treatments due to long waiting times, high costs, large geographic distances, or lack of trained health professionals ()."
+  },
+  {
+    "id": "pmc9982642-s1-c5",
+    "doc_id": "pmc9982642-s1-c5",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "Stigma of seeking help or being face-to-face with a psychologist, when they are a source of anxiety, as in social anxiety disorder, are other reasons reported in the literature (). University students may also not receive help because they may be unaware that psychological support services are available (), may prefer to deal with their problems alone and talk with friends and relatives instead, or they do not recognize their symptoms as serious (). Internet interventions have been proposed as an alternative for individuals to access psychological treatment, including university students who have depression or anxiety symptoms/disorders () and those who are facing barriers in seeking help."
+  },
+  {
+    "id": "pmc9982642-s1-c6",
+    "doc_id": "pmc9982642-s1-c6",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "Because they can be remotely delivered, these interventions may be easily accessible, customizable, stigma-reducing, and low-cost for both patients and clinicians. In addition, they may often allow flexibility in scheduling therapy sessions and patients to have their own pace (). Thus, although few still seem to be involved in these interventions (only 3 %, according to ), most students report being open to doing so. CBT, as a structured and modular-based treatment, is easily delivered via the Internet (). Internet-delivered CBT (ICBT) involves the delivery of CBT through an online platform using a computer or laptop, a smartphone, or a tablet. Text materials for participants to read, but also audio or video files, and interactive activities to do in real life may be part of ICBT programs."
+  },
+  {
+    "id": "pmc9982642-s1-c7",
+    "doc_id": "pmc9982642-s1-c7",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9982642",
+    "title": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "source": "PMC9982642 · Systematic Review & Meta-Analysis: Internet-Delivered CBT for Anxiety Among University Students (2023) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Internet-delivered cognitive behavioral therapy for anxiety among university students: A systematic review and meta-analysis",
+    "text": "Typically, the active treatment mechanisms of ICBT are not very different from those of the traditional CBT, as ICBT programs usually start with education elements (e.g., psychoeducation) and end with relapse prevention, with modules based on treatment protocols for specific disorders such as depression and anxiety being introduced into the middle (). Briefly, it is mainly the administration format that varies (e.g., contents delivered via a face-to-face session vs. via text/audio/video), as well as the level of guidance. ICBT can be guided or unguided, although differences between authors can be found in the literature."
+  },
+  {
+    "id": "pmc7655981-s0-c0",
+    "doc_id": "pmc7655981-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "We conducted a rapid review and quantitative summary of meta-analyses that have examined interventions which can be used by individuals during quarantine and social distancing to manage anxiety, depression, stress, and subjective well-being. A literature search yielded 34 meta-analyses (total number of studies k = 1,390, n = 145,744) that were summarized. Overall, self-guided interventions showed small to medium effects in comparison to control groups. In particular, self-guided therapeutic approaches (including cognitive-behavioral, mindfulness, and acceptance-based interventions), selected positive psychology interventions, and multi-component and activity-based interventions (music, physical exercise) showed promising evidence for effectiveness."
+  },
+  {
+    "id": "pmc7655981-s0-c1",
+    "doc_id": "pmc7655981-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "Overall, self-guided interventions on average did not show the same degree of effectiveness as traditional guided individual or group therapies. There was no consistent evidence of dose effects, baseline differences, and differential effectiveness of eHealth interventions. More research on the effectiveness of interventions in diverse cultural settings is needed."
+  },
+  {
+    "id": "pmc7655981-s1-c0",
+    "doc_id": "pmc7655981-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "What strategies can an individual adopt to maintain good mental health and reduce anxiety and stress during quarantines and physical distancing? Quarantines are psychologically taxing (Brooks et al., ), yet quarantines and physical distancing are core behavioral strategies for containing the spread of communicable diseases such as COVID-19. Levels of depression, anxiety, and psychological stress tend to be significantly elevated and can reach clinical levels in both disease survivors as well as the general population during pandemics. For example, Reynolds et al. () reported that over 40% of quarantined Canadians in their sample reported high levels of worry. In the context of the COVID-19 pandemic, Wang et al. () found that 28% of Chinese respondents reported clinically relevant levels of anxiety."
+  },
+  {
+    "id": "pmc7655981-s1-c1",
+    "doc_id": "pmc7655981-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "Across both studies, over 50% of the sample indicated moderate to high levels of stress. The long-term psychological consequences of quarantine can last for months or possibly years (Brooks et al., ; Ho et al., ). The current COVID-19 (SARS-CoV-2) pandemic is affecting individuals globally at an unprecedented scale. Although widespread physical distancing measures appears effective in mitigating the spread of COVID-19 (Milne and Xie, ), the psychological ramifications of social distancing may result in increased levels of mental health problems in the near-term future. Public mental health resources are finite, and the mental health services currently available are unlikely to cope with the emerging demands (Dong and Bouey, ; Duan and Zhu, ; Xiang et al., )."
+  },
+  {
+    "id": "pmc7655981-s1-c2",
+    "doc_id": "pmc7655981-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "Addressing mental health needs within a physical distancing context is critical, given the possibility of continued movement restrictions in the near future to combat repeated outbreaks of SARS-CoV-2 (Kissler et al., ). To bolster available mental health services, while also reducing the likelihood of virus transmission, there has been a recent drive to convert usual face-to-face mental health treatments into an online or tele-health format. However, while such modifications are no doubt vital, they represent only one building block of an organized mental health response, particularly when dealing with a pandemic such as COVID-19."
+  },
+  {
+    "id": "pmc7655981-s1-c3",
+    "doc_id": "pmc7655981-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "Furthermore, even with increased use of tele-health measures by mental health providers, the shortage of trained professionals coupled with the increased demand on public health services highlights the need for effective and evidence-based self-guided therapeutic interventions (Duan and Zhu, ). The “World Health Organization Service Organization Pyramid for an Optimal Mix of Services for Mental Health” highlights self-care approaches (actions taken by individuals to improve their well-being) as an essential component of optimal mental health care (World Health Organization, ). In order to promote resilience and to appropriately manage the emerging mental health impacts of the ongoing COVID-19 pandemic, it is necessary to identify effective self-guided approaches to manage the psychological demands experienced during such outbreaks."
+  },
+  {
+    "id": "pmc7655981-s1-c4",
+    "doc_id": "pmc7655981-s1-c4",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "Self-guided interventions can provide a first point of intervention for concerned individuals to alleviate anxieties, stress and worries, decrease negative mood and depressive symptoms, and increase positive psychological functioning and subjective well-being, either as a stand-alone intervention or while waiting for treatment. Although there are many self-help guidelines available online and via social media, it is unclear how effective these are and how well they are grounded in scientific evidence. The goal of our rapid review is to provide a broad summary of the current evidence drawn from published meta-analyses in order to evaluate the effectiveness of self-guided therapeutic practices which can be implemented by individuals on their own, including during physical distancing and quarantine measures."
+  },
+  {
+    "id": "pmc7655981-s1-c5",
+    "doc_id": "pmc7655981-s1-c5",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "We focused on published meta-analyses of randomized controlled trials (RCT) or experimental studies that evaluate the effectiveness of psychological interventions and strategies for a range of psychological outcomes. In particular, we focus on increasing subjective well-being (including life satisfaction, quality of life, happiness), and decreasing anxiety, depression, or stress as key outcomes. Critically, we screened all meta-analyses identified by our search parameters, but only summarize evidence from those meta-analyses which included self-guided conditions which can be performed by individuals alone without the guidance of trained health professionals."
+  },
+  {
+    "id": "pmc7655981-s1-c6",
+    "doc_id": "pmc7655981-s1-c6",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "Our meta-analysis is more inclusive in scope because previous meta-analyses have: (a) typically focused on either a specific type of intervention or compared a small number of interventions without considering the wider range of possible interventions that might be beneficial; or (b) did not specifically consider the relevance and evidence of self-guided practices that could be performed by individuals alone. Thus, our primary aim is to provide a comparative summary of the available evidence of diverse psychological strategies that can inform recommendations by public health workers and psychologists, as well as be made available to the larger public."
+  },
+  {
+    "id": "pmc7655981-s1-c7",
+    "doc_id": "pmc7655981-s1-c7",
+    "source_type": "pmc_review",
+    "pmcid": "PMC7655981",
+    "title": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "source": "PMC7655981 · Meta-Meta-Analysis of Self-Guided Digital Interventions for Anxiety, Depression & Stress (2020) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Rapid Review and Meta-Meta-Analysis of Self-Guided Interventions to Address Anxiety, Depression, and Stress During COVID-19 Social Distancing",
+    "text": "The COVID-19 pandemic affects populations of all nations, but interventions are often conducted with Western, industrialized and individualistic samples (Henrich et al., ), requiring more attention to cultural differences in effectiveness. We therefore evaluated whether the meta-analyses included in this review reported differences in treatment effectiveness for individuals from different cultural backgrounds. We focus on interventions that might be applicable in the current pandemic (and beyond), but explicitly stress that our data is not based on interventions conducted during the current COVID-19 pandemic. In order to provide actionable advice, we provide an electronic supplement containing selected self-guided exercises based on evidence gathered in this review."
+  },
+  {
+    "id": "pmc12128421-s0-c0",
+    "doc_id": "pmc12128421-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "ObjectivesThis study conducted a systematic review of published randomized controlled trials (RCTs) to evaluate the efficacy of acceptance and commitment therapy (ACT) for adolescent depression, while also examining its pertinent characteristics.MethodsWe conducted systematic searches of electronic databases in accordance with PRISMA guidelines to ensure rigorous screening, data extraction, and quality assessment. Additionally, we employed random-effects models and performed subgroup analyses.ResultsA meta-analysis of 25 studies with 2,352 participants showed that ACT significantly reduced depressive symptoms in adolescents. Improvements in psychological flexibility significantly predicted reductions in depression."
+  },
+  {
+    "id": "pmc12128421-s0-c1",
+    "doc_id": "pmc12128421-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "Subgroup analysis revealed that, at post-test, ACT was significantly more effective than wait-list controls in reducing depressive symptoms, though it was not superior to Treatment As Usual or active treatment groups. Furthermore, offline ACT was significantly more effective than Internet-based ACT in reducing depressive symptoms. Comparisons of intervention settings also indicated that ACT was more effective in group settings than individual ones. However, no significant difference was found between clinical and non-clinical samples.ConclusionsThe current study suggests that ACT effectively reduces depressive symptoms, with psychological flexibility playing a crucial role in this improvement. Intervention forms and sample types should be considered when implementing ACT interventions."
+  },
+  {
+    "id": "pmc12128421-s0-c2",
+    "doc_id": "pmc12128421-s0-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "Extensive research is still needed for further exploration.Systematic review registration https://www.crd.york.ac.uk/PROSPERO/view/CRD42023494677, identifier CRD42023494677."
+  },
+  {
+    "id": "pmc12128421-s1-c0",
+    "doc_id": "pmc12128421-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "Depression often originates during adolescence, a period marked by a high incidence and rapidly increasing prevalence. Adolescent depression symptoms differ from those in adults (), and once established, depression frequently persists throughout an individual’s life (, ). The prevalence of suicidal thoughts, intentions, and attempts gradually increases among adolescents struggling with depression (). Adolescence is a critical period for both physical and mental development. Adolescents face substantial academic pressures and are influenced by various factors, including vulnerabilities, cognitive aspects, interpersonal relationships, and social media use (–). Emotions are further influenced by growth and hormonal fluctuations, contributing to emotional instability ()."
+  },
+  {
+    "id": "pmc12128421-s1-c1",
+    "doc_id": "pmc12128421-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "Furthermore, the COVID-19 pandemic has compounded these challenges (), as recent research indicates that disruptions to daily routines, increased social isolation, and heightened uncertainty about the future have significantly elevated both the prevalence and severity of depressive symptoms among adolescents (, ). Consequently, given the rising incidence of teenage depression and its complex influencing factors, there is an urgent need for research-supported, teen-specific, and cost-effective therapeutic approaches. Acceptance and Commitment Therapy (ACT) belongs to the third wave of the cognitive-behavioral paradigm and was developed in 1982 by Professor Steven C. Hayes and his colleagues at the University of Nevada, USA ()."
+  },
+  {
+    "id": "pmc12128421-s1-c2",
+    "doc_id": "pmc12128421-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "Grounded in functional contextualism and relational frame theory, ACT is a psychological approach that emphasizes mindfulness, acceptance, and behavioral change to enhance psychological flexibility (PF) (, ). It assists individuals in accepting stressful circumstances, identifying their values, discovering and adapting behavioral techniques, and openly engaging in meaningful activities ()."
+  },
+  {
+    "id": "pmc12128421-s1-c3",
+    "doc_id": "pmc12128421-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "To cultivate PF, ACT employs six interconnected processes: Acceptance – adopting a positive, non-defensive attitude toward a range of experiences; Cognitive Defusion – adjusting one’s relationship with thoughts, images, and memories so that they can be observed without becoming entangled; Being Present – focusing on the current moment in a non-evaluative manner rather than dwelling on the past or future; Self-as-Context – shifting from an evaluative self-concept to viewing oneself as a context for various psychological events; Values – identifying life directions that impart meaning, regarded as ongoing pursuits rather than finite goals; and Committed Action – translating values into actionable steps across short-, medium-, and long-term objectives ()."
+  },
+  {
+    "id": "pmc12128421-s1-c4",
+    "doc_id": "pmc12128421-s1-c4",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "In contrast, PF, characterized by cognitive fusion and experience avoidance, stands in direct opposition to this approach (). Depressed individuals often become entangled with negative self–evaluations, resulting in narrowed and rigid behavior (). Prolonged cognitive fusion contributes to experiential avoidance, thereby intensifying and sustaining depressive symptoms (, ). ACT provides various exercises aimed at enhancing cognitive defusion, helping individuals alter how they relate to their thoughts, feelings, and bodily sensations. This process promotes PF and plays a key role in reducing depressive symptoms (). While ACT emphasizes cognitive defusion, Cognitive Behavioral Therapy (CBT) also effectively addresses negative cognitive patterns by challenging and restructuring maladaptive thoughts."
+  },
+  {
+    "id": "pmc12128421-s1-c5",
+    "doc_id": "pmc12128421-s1-c5",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "However, CBT typically requires higher levels of executive functioning, which can be particularly challenging for adolescents who often experience emotional instability and cognitive overload (). The efficacy of ACT in treating depression has been well–documented in adults (). Systematic reviews and meta–analyses have shown that ACT significantly reduces depressive symptoms, resulting in substantial improvements in mental well–being and overall quality of life (, ). Similarly, evidence supporting the effectiveness of ACT in adolescents is growing. Recent studies have shown that ACT significantly alleviates depressive symptoms in this population (). Burckhardt et al. found that ACT not only improves mood but also enhances PF, a crucial factor in helping adolescents navigate developmental challenges and psychosocial stressors ()."
+  },
+  {
+    "id": "pmc12128421-s1-c6",
+    "doc_id": "pmc12128421-s1-c6",
+    "source_type": "pmc_review",
+    "pmcid": "PMC12128421",
+    "title": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "source": "PMC12128421 · Meta-Analysis: Acceptance and Commitment Therapy (ACT) for Depression (2025) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of acceptance and commitment therapy for adolescent depression: a meta-analysis",
+    "text": "These findings suggest that ACT may be particularly beneficial in promoting adaptive coping strategies during periods of emotional turmoil. Despite its positive outcomes, the superiority of ACT over other interventions remains debated. For example, a meta–analysis by López−Pinar, which reviewed randomized controlled trials (RCTs), concluded that ACT did not show a significant advantage over CBT, although it was more effective than treatment as usual (TAU) and inactive controls in reducing depressive symptoms (). Similarly, Fang reported that ACT was more effective than wait–list or TAU in treating anxiety and depression in children and adolescents, though no significant difference was observed when compared to CBT ()."
+  },
+  {
+    "id": "pmc8293629-s0-c0",
+    "doc_id": "pmc8293629-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "Background:Social anxiety disorder (SoAD) in youth is often treated with a generic form of cognitive behavioural therapy (CBT). Some studies have suggested that primary SoAD is associated with lower recovery rates following generic CBT compared with other anxiety disorders.Aims:This systematic review and meta-analysis investigated recovery rates following generic CBT for youth with primary SoAD versus other primary anxiety disorders.Method:Five databases (PsycINFO, Web of Science, PubMed, Embase, Medline) were searched for randomised controlled trials of generic CBT for child and/or adolescent anxiety.Results:Ten trials met criteria for inclusion in the systematic review, six of which presented sufficient data for inclusion in the meta-analysis. Sixty-seven did not report data on recovery rates relative to primary diagnosis."
+  },
+  {
+    "id": "pmc8293629-s0-c1",
+    "doc_id": "pmc8293629-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "While most individual studies included in the systematic review were not sufficiently powered to detect a difference in recovery rates between diagnoses, there was a pattern of lower recovery rates for youth with primary SoAD. Across the trials included in the meta-analysis, the post-CBT recovery rate from primary SoAD (35%) was significantly lower than the recovery rate from other primary anxiety disorders (54%).Conclusions:Recovery from primary SoAD is significantly less likely than recovery from any other primary anxiety disorder following generic CBT in youth. This suggests a need for research to enhance the efficacy of CBT for youth SoAD."
+  },
+  {
+    "id": "pmc8293629-s1-c0",
+    "doc_id": "pmc8293629-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "Social anxiety disorder (SoAD) is characterised by an intense fear of embarrassment or negative evaluation by others which causes significant distress and functional impairment. It is common, with a lifetime prevalence of 12% (Kessler et al., ). It has a median age of onset of 13 years (Kessler et al., ) and a stable, chronic presentation in both young people and into adulthood (Bruce et al., ). In young people, SoAD is associated with poor academic achievement (Van Ameringen et al., ) and peer victimization (Ranta et al., ). SoAD continues to be associated with functional impairments across work and social domains in adulthood (Aderka et al., )."
+  },
+  {
+    "id": "pmc8293629-s1-c1",
+    "doc_id": "pmc8293629-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "Moreover, adolescent SoAD is associated with development of subsequent depression (Stein et al., ), which itself is predictive of a range of a range of functional impairments (McKnight and Kashdan, ). For the treatment of SoAD in adults, the National Institute of Health and Care Excellence (NICE, ) recommend individual cognitive behavioural therapy (CBT) based on a disorder-specific model (i.e. Clark and Wells, ; Rapee and Heimberg, ). It is unusual for psychological interventions to show superior outcomes to other active treatment conditions."
+  },
+  {
+    "id": "pmc8293629-s1-c2",
+    "doc_id": "pmc8293629-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "However, CBT for SoAD following the Clark and Wells model has been shown to be more effective than exposure therapy (Clark et al., ), group CBT (Mörtberg et al., ; Stangier et al., ) interpersonal psychotherapy (Stangier et al., ), psychodynamic psychotherapy (Leichsenring et al., ) and medication (Clark et al., ; Mörtberg et al., ; Nordahl et al., ; Yoshinaga et al., ). A recent review identified empirical studies supporting the applicability of the Clark and Wells () model to adolescent social anxiety (Leigh and Clark, ) and there is emerging evidence of the effectiveness of cognitive therapy for adolescent SoAD based on this model (Ingul et al., ; Leigh and Clark, ). This approach includes an individualised formulation based on a disorder-specific model of SoAD (e.g."
+  },
+  {
+    "id": "pmc8293629-s1-c3",
+    "doc_id": "pmc8293629-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "Clark and Wells, ) followed by a range of techniques aimed at targeting maintenance factors identified in this model, for example using tailored behavioural experiments, attention training and memory rescripting. In contrast, generic CBT typically involves components such as psycho-education, graded exposure, problem solving and coping strategies which are not included in cognitive therapy (Spence et al., ). However, generally there has been a lack of research into disorder-specific interventions for child and adolescent SoAD, as reflected in the NICE guidelines which do not specifically recommend disorder-specific CBT for SoAD in youth (NICE, ). Indeed, as highlighted by Creswell et al."
+  },
+  {
+    "id": "pmc8293629-s1-c4",
+    "doc_id": "pmc8293629-s1-c4",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "(), there has historically been a lack of research investigating disorder-specific models and therefore treatments across the range of anxiety disorders in youth. In a recent review, Creswell et al. () have emphasised the need to move away from the historical ‘one-size-fits-all’ approach to disorder-specific CBT for child and adolescent anxiety disorders. The efficacy of generic CBT for the treatment of anxiety disorders in young people has been supported by several reviews, with odds ratio for recovery of 3.3–7.85 following CBT compared with waitlist control (Cartwright-Hatton et al., ; James et al., ). However, several authors have suggested that youth with SoAD may experience poorer treatment outcomes than those with other anxiety disorders."
+  },
+  {
+    "id": "pmc8293629-s1-c5",
+    "doc_id": "pmc8293629-s1-c5",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "In an analysis of predictors of outcome from a large randomised controlled trial (RCT), Ginsburg et al. () found that young people with SoAD anywhere in their diagnostic profile were less likely to be in remission following CBT, compared with those without SoAD: remission was observed in only 41% of those with SoAD, compared with 72% of those without. Hudson, Keers et al. () integrated data from 1519 children who received a course of CBT for anxiety in RCTs across 11 international sites, to reveal that youth with primary or secondary SoAD experienced significantly lower rates of recovery from their primary diagnoses following CBT, compared with those without SoAD. A similar pattern has been found at long-term follow-up: Kerns et al."
+  },
+  {
+    "id": "pmc8293629-s1-c6",
+    "doc_id": "pmc8293629-s1-c6",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "() reported that presence of SoAD anywhere in the profile was predictive of poorer diagnostic outcomes 7.4 years post-CBT as delivered in an RCT. Whilst some individual studies have demonstrated poorer outcomes for youth with SoAD compared with those with other anxiety disorders, findings to date from reviews have been mixed. In a review investigating pre-treatment predictors of outcome following psychological treatments for child and adolescent anxiety, Knight et al. () concluded ‘emerging evidence’ to suggest that primary SoAD predicted poorer outcome, whereas generalised anxiety disorder predicted superior outcome. However, in a review of child and family characteristics as predictors of outcome from cognitive therapy, Lundkvist-Houndoumadi et al."
+  },
+  {
+    "id": "pmc8293629-s1-c7",
+    "doc_id": "pmc8293629-s1-c7",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8293629",
+    "title": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "source": "PMC8293629 · Meta-Analysis: Recovery in Social Anxiety Disorder Following Generic vs. Specific CBT (2021) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Are young people with primary social anxiety disorder less likely to recover following generic CBT compared to young people with other primary anxiety disorders? A systematic review and meta-analysis",
+    "text": "() concluded there was insufficient evidence to suggest that any primary diagnosis was predictive of treatment outcome. More recently, Walczak et al. () conducted a review investigating whether co-morbidity predicted outcomes following CBT for child anxiety disorders. This review concluded that SoAD may be associated with poorer outcomes following CBT, although it did not specifically focus on recovery outcomes for those with primary SoAD and did not report a quantitative synthesis (meta-analysis of results). Therefore, whilst this provides further evidence to suggest a relationship between SoAD and recovery rates, it does not provide a clear answer regarding outcomes for young people with primary SoAD compared with other anxiety disorders."
+  },
+  {
+    "id": "pmc9520065-s0-c0",
+    "doc_id": "pmc9520065-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "ObjectiveTo systematically evaluate the effectiveness of exposure and response prevention (ERP) combined with medication on obsessive-compulsive disorder (OCD).MethodsPubMed, Web of Science, EBSCO, Cochrane, Embase, and Science Direct databases were searched to include randomized controlled trials of ERP combined with medication for OCD that met the criteria. The Yale Brown Obsessive Compulsive Scale was used as the primary outcome indicator, and Depression scales were used as secondary outcome indicators. An evaluation of bias risk was conducted to identify possible sources of bias based on methodological and clinical factors. Review Manager 5.3 and Stata 16.0 software was used to perform meta-analysis of the extracted data.ResultsA total of 21 studies with 1113 patients were included."
+  },
+  {
+    "id": "pmc9520065-s0-c1",
+    "doc_id": "pmc9520065-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "Meta-analysis showed that ERP combined with medication therapy was significantly better than medication therapy alone including selective serotonin reuptake inhibitors, clomipramine and risperidone (MD = –6.60, 95% CI: –8.35 to –4.84, P < 0.00001), but D-cycloserine (DCS) drugs do not enhance the effect of ERP intervention in patients with OCD (MD = 0.15, 95% CI: –0.87 to 1.17, P = 0.77). There is more significant maintenance by combined treatment method of medication plus ERP than medication treatment alone during the follow-up period (MD = –7.14, 95% CI: –9.17 to –5.10, P < 0.00001). DCS drugs did not enhance the effect of ERP intervention on depression in patients with OCD (SMD = –0.08, 95% CI: –0.31 to 0.15, P = 0.50)."
+  },
+  {
+    "id": "pmc9520065-s0-c2",
+    "doc_id": "pmc9520065-s0-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "ERP combined with drug improved patients’ depression levels significantly better than providing drug alone (SMD = –0.40, 95% CI: –0.68 to –0.11, P = 0.006).ConclusionPatients with OCD have significant improvement in symptoms of obsessive-compulsive disorder and depression when ERP is combined with medication, however, not enough to prove that DCS can enhance ERP effectiveness."
+  },
+  {
+    "id": "pmc9520065-s1-c0",
+    "doc_id": "pmc9520065-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "Obsessive-compulsive disorder (OCD) is a psychological disorder characterized by recurrent intrusive thoughts and repetitive behaviors, which is frequently accompanied by anxiety or depression and has a lifetime prevalence of 2–4% (). OCD is commonly detected at a late stage, and the longer untreated obsessive-compulsive symptoms persist, the less effective treatment and relapse prevention become (). Therefore, finding an effective treatment and receiving appropriate treatment in a timely manner is crucial for OCD patients. Selective serotonin reuptake inhibitors (SSRIs) including fluoxetine, paroxetine, sertraline, and fluvoxamine are the first-line pharmacological treatments for OCD (). However, only 40–60% of patients treated with SSRIs experienced a reduction in their obsessive-compulsive symptoms ()."
+  },
+  {
+    "id": "pmc9520065-s1-c1",
+    "doc_id": "pmc9520065-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "Although tricyclic drugs (e.g., Chlorpromazine, Clomipramine, etc.) have better efficacy than SSRIs, their side effects are more pronounced and less endurable (). Exposure and response prevention (ERP) is the first-line psychotherapy for OCD, and research indicates ERP-based therapy has comparable efficacy to SSRIs (). Notwithstanding, the efficacy of ERP for OCD is highly variable, with approximately 25% of patients dropping out, 60% of patients recovering, and 25% of patients being successfully treated and cured (). In the clinical treatment of OCD, choosing medication or psychotherapy based on time and financial costs is a decision that patients need to consider. In order to achieve the best treatment outcome, it is more effective to combine psychotherapy and medication."
+  },
+  {
+    "id": "pmc9520065-s1-c2",
+    "doc_id": "pmc9520065-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "For patients with mild or moderate symptoms, cognitive behavioral therapy (CBT) including ERP or SSRIs can be used alone, whereas CBT combined with SSRIs is recommended for patients with more severe or resistant conditions (, ). CBT combined with medication has shown better interventions in the clinical treatment of OCD, with all combined effect sizes at moderate to high levels (). However, it has also been found that the efficacy achieved with the combination of sertraline and CBT was not sustained long-term, and that at 52 weeks, sertraline monotherapy was the most effective and cost-effective treatment (). D-cycloserine (DCS) is a partial N-methyl-D-aspartic acid agonist that was initially utilized to treat tuberculosis ()."
+  },
+  {
+    "id": "pmc9520065-s1-c3",
+    "doc_id": "pmc9520065-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "Researchers began to wonder whether DCS enhances exposure-based CBT based on the positive effects observed in animal studies investigating the fear-elimination paradigm. However, results were mixed (). It is unclear whether DCS, as a novel clinical trial drug, will enhance the effectiveness of ERP treatment for patients with OCD. Current studies have examined CBT combination pharmacotherapy for OCD (, , ). However, these studies have actually evaluated the effects of mixed forms of CBT, including cognitive therapy, behavioral therapy, and the combination of ERP and cognitive therapy. The study by Ost et al. () included 7 cognitive treatments with no components of ERP and 13 combinations of cognitive therapy and ERP. Nevertheless, ERP and cognitive therapy are essentially different theoretical underpinnings ()."
+  },
+  {
+    "id": "pmc9520065-s1-c4",
+    "doc_id": "pmc9520065-s1-c4",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "Some variants of ERP include informal cognitive techniques (for instance, cognitive restructuring during exposures) and some forms of cognitive therapy include informal exposures (e.g., behavioral experiments that test the validity of the patient’s obsessional beliefs), blurring the distinction between these treatments (). Cognitive therapy focuses on correcting dysfunctional beliefs about the existence or significance of intrusive thoughts, and its behavioral experiments were used to identify and modify patients’ irrational beliefs, rather than repeatedly confronting anxiety-provoking situations, as in ERP (). As previous Meta-analyses have primarily focused on any form of CBT combination therapy rather than specifically ERP, their final effect sizes may be attributable to therapy overlaps."
+  },
+  {
+    "id": "pmc9520065-s1-c5",
+    "doc_id": "pmc9520065-s1-c5",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "Moreover, major depressive disorder is the most common comorbid diagnosis of OCD (). In this study, a Meta-analysis was therefore conducted on the intervention effects of ERP combined with pharmacological treatment on obsessive-compulsive and depressive symptoms in patients with OCD, providing a foundation for future clinical application."
+  },
+  {
+    "id": "pmc9520065-s2-c0",
+    "doc_id": "pmc9520065-s2-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC9520065",
+    "title": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "source": "PMC9520065 · Meta-Analysis: Exposure & Response Prevention (ERP) + Pharmacotherapy for OCD (2022) — Article screening process and results",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The effectiveness of exposure and response prevention combined with pharmacotherapy for obsessive-compulsive disorder: A systematic review and meta-analysis",
+    "text": "The search yielded 4,697 relevant articles, and 21 RCT studies were finally included after duplication, reading of titles and abstracts, and further reading of the full text to eliminate articles that did not meet the inclusion criteria. The article inclusion process and results are shown in ."
+  },
+  {
+    "id": "pmc8243493-s0-c0",
+    "doc_id": "pmc8243493-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "BackgroundCognitive behavioral therapy (CBT) is a well-established treatment for people suffering from obsessive-compulsive disorder (OCD) and technology-based CBT applications are an emerging treatment option for people with OCD. These applications involve treatment protocols with automated content delivery and relatively low clinical contact. Whilst such CBT applications are promising, however, further investigation is needed to establish the efficacy of this treatment approach for individuals with OCD. The aim of the present study was to review the efficacy of technology-delivered CBT with minimal clinician support for OCD using a meta-analytic approach.MethodsRandomized controlled trials (RCT) were identified through PsycINFO, Medline and Scopus resulting in 18 eligible studies (n = 1707)."
+  },
+  {
+    "id": "pmc8243493-s0-c1",
+    "doc_id": "pmc8243493-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "Control conditions comprised both passive (namely no treatment, other treatments and waitlist controls) and active. Measurement of OCD symptoms improvement was the outcome in each study.ResultsParticipants in the technology-delivered CBT group scored lower on Yale-Brown Obsessive-Compulsive Scale (Y-BOCS) (g = − 0.59, 95% CI = [− 0.99, − 0.18], p = 0.01), Y-BOCS and Dimensional Obsessive-Compulsive Scale (DOCS) combined (g = − 0.55, 95% CI = [− 0.87, − 0.24], p = 0.003) and Obsessive-Compulsive-Inventory-Revised (OCI-R) (g = − 0.36, 95% CI = [− 0.62, − 0.09], p = 0.02) at post-treatment than passive control groups."
+  },
+  {
+    "id": "pmc8243493-s0-c2",
+    "doc_id": "pmc8243493-s0-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "There were no significant findings when compared to controls with other treatments.ConclusionsThis meta-analysis suggests that technology-delivered CBT with low personal contact intensity, relative to passive control groups, is an efficacious and promising treatment option for individuals with OCD. Further research is needed to allow for a comparison with control groups with other treatments.Supplementary InformationThe online version contains supplementary material available at 10.1186/s12888-021-03272-5."
+  },
+  {
+    "id": "pmc8243493-s1-c0",
+    "doc_id": "pmc8243493-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Rationale of the current meta-analysis",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "The aim of the current paper is to extend earlier meta-analyses and investigate (a) whether low intensity technology-delivered CBT results in significant improvement in OCD symptoms from pre- to post-treatment compared to control conditions; (b) the efficacy of low intensity technology-delivered interventions at post-treatment compared to either passive, namely wait-list, or active controls on OCD symptoms; (c) whether defined study characteristics moderate the symptom reduction. Additionally, we were interested if type of technology, contact with a therapist/ clinician or how OCD diagnosis was assessed influenced the efficacy of low intensity technology-delivered interventions or rather symptom reduction."
+  },
+  {
+    "id": "pmc8243493-s1-c1",
+    "doc_id": "pmc8243493-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Rationale of the current meta-analysis",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "We defined the main research question describing the Population, Intervention, Comparison, Outcome, and Study design (PICOS) in accordance with the recommendations by the Preferred Reporting Items for Systematic Reviews and Meta-analyses (PRISMA) group []. The question was “In patients with OCD (P), does technology-delivered low-intensity CBT (I), compared to passive (no treatment or waitlist) and active control conditions (C), improve OCD symptom severity at post-assessment and from pre- to post-assessment (O) in randomized controlled trials (S)?” To the best of our knowledge, this is the first meta-analysis to investigate the efficacy of low intensity technology-delivered interventions for OCD using only RCTs. One should also highlight that this study is un up-to-date synthesis as we included recently (N = 8) published studies."
+  },
+  {
+    "id": "pmc8243493-s2-c0",
+    "doc_id": "pmc8243493-s2-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Design and backgrounds",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "Studies needed to be published in either German or English. Only studies with randomized controlled trials were included. Thus, open trials, preliminary studies, case reports or trials based on the same data were excluded. Furthermore, studies were required to investigate the efficacy of an intervention. Hence, effectiveness studies were excluded. By definition, studies conducting interventions under real world day-to-day circumstancesare called effectiveness studies. Conducting interventions under ideal, high controlled conditionsis referred to as efficacy studies []. To adequately compare trials, we focused solely on efficacy trials. However, until now the research status does not provide many effectiveness studies."
+  },
+  {
+    "id": "pmc8243493-s2-c1",
+    "doc_id": "pmc8243493-s2-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Design and backgrounds",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "Additionally, the question arises if we can appropriately distinguish between effectiveness and efficacy studies since internet interventions can be conducted in clinical settings and in an extensive public health setting []. However, in order to attempt the distinction between effectiveness and efficacy studies, we focused during the full-text screening on references to effectiveness studies or otherwise called pragmatic trials."
+  },
+  {
+    "id": "pmc8243493-s3-c0",
+    "doc_id": "pmc8243493-s3-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Synthesis of results",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "Tables and present effect sizes (g) for each control group and the pooled effect size regarding the main effect of groups and the group-by-time interaction effect size. Results are presented for Y-BOCS only, Y-BOCS and DOCS combined and OCI-R only. As there were missing scores (means and SDs) for Moritz & Russu (2013) and Moritz et al. (2016) [, ], these studies did not provide enough information for inclusion in the quantitative analysis. Results of Moritz et al. (2016) showed a greater reduction in Y-BOCS score for the myMCT-groups (in the analysis combined) compared to the control group (complete cases for group-by-time interaction: F [, ] = 4.31, p = .044, d = 0.62 [])."
+  },
+  {
+    "id": "pmc8243493-s3-c1",
+    "doc_id": "pmc8243493-s3-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Synthesis of results",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "In their per protocol analysis, Moritz and Russu (2013) presented an improvement on the Y-BOCS score for group-by-time interaction (F [, ] = 4.50, p = 0.04, η2partial = 0.09 [])."
+  },
+  {
+    "id": "pmc8243493-s4-c0",
+    "doc_id": "pmc8243493-s4-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC8243493",
+    "title": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "source": "PMC8243493 · Meta-Analysis: Low-Intensity Technology-Delivered CBT for OCD (2021) — Discussion",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Low intensity technology-delivered cognitive behavioral therapy for obsessive-compulsive disorder: a meta-analysis",
+    "text": "The purpose of this study was to provide an extension of the available meta-analyses of technology-delivered CBT for OCD. Specifically, we aimed to evaluate the efficacy of only low personal contact intensity treatments. We found moderate effect sizes for group-by-time interaction and main effect of group when comparing remote CBT with low personal contact intensity versus passive controls. Results indicate that delivering technology-delivered CBT with low personal contact can be efficacious in reducing OCD symptoms. The sub-analysis on OCI-R demonstrated only a small significant overall effect. However, this could be due to the small amount of studies (N = 7) or due to a smaller sensitivity to change compared to Y-BOCS []."
+  },
+  {
+    "id": "pmc13573455-s0-c0",
+    "doc_id": "pmc13573455-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "AimThe aim of present systematic review and meta-analysis study was to evaluate the role of self-compassion interventions in reducing anxiety and depression in university students.MethodsA systematic search was conducted in PubMed, Scopus, MEDLINE (Ovid), and the Cochrane Library for randomized controlled trials published between January 2015 and December 2025. Study selection, data extraction, and risk-of-bias assessment were performed independently by two reviewers. Random-effects meta-analyses were conducted using Hedges’ g as the standardized effect size because different validated outcome measures were used across studies. Statistical analyses were performed using STATA/MP version 17 (College Station, TX, USA)."
+  },
+  {
+    "id": "pmc13573455-s0-c1",
+    "doc_id": "pmc13573455-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "The review protocol was prospectively registered in the International Prospective Register of Systematic Reviews (PROSPERO; CRD420261443161).ResultsEleven randomized controlled trials involving 803 participants were included. Self-compassion interventions significantly reduced anxiety compared with control conditions (Hedges’ g = − 0.854, 95% CI: −1.088 to − 0.620; p < 0.001), with moderate heterogeneity (I² = 48.5%). Similarly, self-compassion interventions significantly reduced depression symptoms (Hedges’ g = − 0.694, 95% CI: −0.904 to − 0.485; p < 0.001), with low heterogeneity (I² = 41.1%)."
+  },
+  {
+    "id": "pmc13573455-s0-c2",
+    "doc_id": "pmc13573455-s0-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "Leave-one-out sensitivity analyses demonstrated that the pooled estimates remained statistically significant after sequential exclusion of each study, indicating robust findings.ConclusionSelf-compassion-based interventions are a promising, complementary approach to reducing symptoms of anxiety and depression among university students."
+  },
+  {
+    "id": "pmc13573455-s1-c0",
+    "doc_id": "pmc13573455-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "The university years represent a significant stage of personal and social development, during which students encounter shifts in identity, career and financial concerns, heavy academic workloads, and interpersonal challenges []. University students consistently report higher levels of anxiety and depression than the general population, with these conditions adversely affecting academic performance, quality of life, social functioning, and the risk of university dropout [–]. Studies have shown that psychological interventions such as cognitive-behavioral therapy (CBT) are highly effective in reducing symptoms of anxiety and depression [, ]. Although CBT is considered an effective treatment, its implementation may be limited by the need for trained therapists, relatively high costs, and limited accessibility in many university settings."
+  },
+  {
+    "id": "pmc13573455-s1-c1",
+    "doc_id": "pmc13573455-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "This limitation has increased the need for a feasible, complementary psychological intervention [, ]. The concept of self-compassion was first introduced by Kristin Neff and is defined as treating oneself kindly, understandingly, and non-judgmentally in the face of personal tensions, failures, or suffering [, ]. This concept includes three basic dimensions: self-kindness versus self-criticism, shared humanity versus isolation, and mindfulness versus excessive identification with negative emotions []. Self-compassion-based interventions can be implemented through group or individual workshops, online formats, writing exercises, and mindfulness practices []."
+  },
+  {
+    "id": "pmc13573455-s1-c2",
+    "doc_id": "pmc13573455-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "Previous systematic reviews and meta-analyses have suggested that self-compassion interventions may improve psychological well-being and reduce symptoms of anxiety, depression, and stress [–]. However, their findings remain inconsistent, particularly in university student populations, where reported effect sizes range from very small to moderate []. Furthermore, several recent randomized controlled trials evaluating self-compassion interventions in university students have been published after these reviews, providing additional evidence that has not yet been quantitatively synthesized. In addition, previous reviews included heterogeneous populations and intervention types, making it difficult to determine the effectiveness of self-compassion interventions specifically among university students []."
+  },
+  {
+    "id": "pmc13573455-s1-c3",
+    "doc_id": "pmc13573455-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Introduction",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "Therefore, the present study focused on the student population and sought to provide up-to-date evidence. The findings can be utilized in academic settings to design effective interventions aimed at improving students’ mental health and serve as a guide for policymakers, counselors, and educational administrators. Given the importance of such research, this study was conducted to evaluate the role of self-compassion-based interventions in reducing anxiety and depression among students."
+  },
+  {
+    "id": "pmc13573455-s2-c0",
+    "doc_id": "pmc13573455-s2-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Discussion",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "The present meta-analysis demonstrated that self-compassion-based interventions are effective in reducing anxiety (Hedges’ g = -0.854) and depression (Hedges’ g = -0.694) among university students. The magnitude of reductions in anxiety and depression varied across studies, thus there was moderate heterogeneity between studies. Studies that included regular meditation, reflective writing practice, and longer in-person or online training, such as Jain et al., 2025 showed stronger effects []. A study with small sample sizes, such as Safarova et al., 2025 [], reported very large reductions in anxiety, but the low statistical power of these studies meant that their effect on mean changes was limited."
+  },
+  {
+    "id": "pmc13573455-s2-c1",
+    "doc_id": "pmc13573455-s2-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Discussion",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "These differences are likely related to sample characteristics, intervention duration and intensity, and the type of anxiety and depression measurement instruments. The leave-one-out sensitivity analysis demonstrated that the pooled effect estimates remained statistically significant after sequential omission of each individual study for both anxiety and depression. This indicates that the overall findings were robust and were not driven disproportionately by any single study. Self-compassion-based interventions may hold significant clinical value for students. The observed effect size for anxiety indicated a moderate-to-large reduction in symptom severity, whereas the effect for depression suggested a moderate level of improvement."
+  },
+  {
+    "id": "pmc13573455-s2-c2",
+    "doc_id": "pmc13573455-s2-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC13573455",
+    "title": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "source": "PMC13573455 · Meta-Analysis: Self-Compassion Interventions for Anxiety & Depression in University Students (2026) — Discussion",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "The role of self-compassion interventions in reducing anxiety and depression among university students: a systematic review and meta-analysis",
+    "text": "These findings indicate that self-compassion interventions can lead to significant changes for university students. These interventions are relatively low-cost and scalable, and can be delivered in in-person, online, or mobile-based formats features that make them suitable for university counseling centers and campus-based mental health programs. The flexibility and accessibility of these interventions can facilitate their wider implementation whether as standalone preventive strategies for students with mild to moderate symptoms or as complementary interventions alongside conventional, established psychological treatments. A systematic review and meta-analysis by MacBeth et al., 2012 showed that self-compassion interventions have a positive and significant effect on reducing depression and anxiety in adults []."
+  },
+  {
+    "id": "pmc10239723-s0-c0",
+    "doc_id": "pmc10239723-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "Objectives A growing body of evidence shows self-compassion can play a key role in alleviating depressive symptoms, anxiety, and stress in various populations. Interventions fostering self-compassion have recently received increased attention. This meta-analysis aimed to identify studies that measured effects of self-compassion focused interventions on reducing depressive symptoms, anxiety, and stress.MethodsA comprehensive search was conducted within four databases to identify relevant randomized controlled trials (RCTs). The quality of the included RCTs was assessed using the Cochrane Collaboration risk-of-bias tool. Either a random-effects model or fixed-effects model was used."
+  },
+  {
+    "id": "pmc10239723-s0-c1",
+    "doc_id": "pmc10239723-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "Subgroup analyses were conducted according to types of control groups, intervention delivery modes, and the involvement of directly targeted populations with psychological distress symptoms.ResultsFifty-six RCTs met the eligibility criteria. Meta-analyses showed self-compassion focused interventions had small to medium effects on reducing depressive symptoms, anxiety, and stress at the immediate posttest and small effects on reducing depressive symptoms and stress at follow-up compared to control conditions. The overall risk of bias across included RCTs was high.ConclusionsFewer studies were conducted to compare effects of self-compassion interventions to active control conditions. Also, fewer studies involved online self-compassion interventions than in-person interventions and directly targeted people with distress symptoms."
+  },
+  {
+    "id": "pmc10239723-s0-c2",
+    "doc_id": "pmc10239723-s0-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "Further high-quality studies are needed to verify effects of self-compassion interventions on depressive symptoms, anxiety, and stress. As more studies are implemented, future meta-analyses of self-compassion interventions may consider conducting subgroup analyses according to intervention doses, specific self-compassion intervention techniques involved, and specific comparison or control groups.PreregistrationThis study is not preregistered.Supplementary InformationThe online version contains supplementary material available at 10.1007/s12671-023-02148-x."
+  },
+  {
+    "id": "pmc10239723-s1-c0",
+    "doc_id": "pmc10239723-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Meta-analysis",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "Means, standard deviations, and sample sizes of intervention and control groups in the included studies were entered into RevMan Version 5.4 for meta-analyses and pooled for each outcome at the immediate posttest and at follow-up. The I2 statistic was used to measure statistical heterogeneity across studies, and I2 greater than 50% was interpreted as substantial heterogeneity (Higgins & Green, ). The decision for using either a random-effects model or a fixed-effects model with the inverse variance method was determined based on the I2 statistic values for each outcome. In other words, a random effects model was used when the I2 statistic for each outcome was greater than 50%, otherwise a fixed effects model was used."
+  },
+  {
+    "id": "pmc10239723-s1-c1",
+    "doc_id": "pmc10239723-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Meta-analysis",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "The standardized mean difference (SMD) with 95% confidence intervals was used as a summary statistic for the size of the intervention effect to account for outcomes measured using different assessment tools (Higgins & Green, ). SMDs less than 0.4 indicate a small effect, SMDs between 0.4 and 0.7 indicate a medium effect, and SMDs greater than 0.7 indicate a large effect (Higgins & Green, ). Subgroup analyses for each outcome were conducted according to the type of control groups, when appropriate, to see whether effects of self-compassion interventions differed compared to active control groups provided with other comparable interventions and to passive control groups provided with no intervention (i.e., treatment as usual control groups and waitlist control groups)."
+  },
+  {
+    "id": "pmc10239723-s1-c2",
+    "doc_id": "pmc10239723-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Meta-analysis",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "In other words, Subgroup 1 compared self-compassion intervention groups to active control groups, and Subgroup 2 compared self-compassion intervention groups to passive control groups."
+  },
+  {
+    "id": "pmc10239723-s1-c3",
+    "doc_id": "pmc10239723-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Meta-analysis",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "Additional subgroup analyses for each outcome were conducted according to the intervention delivery modes (i.e., Subgroup 1: in-person self-compassion interventions vs. control groups; Subgroup 2: online self-compassion interventions vs. control groups) and the involvement of targeted participants with psychological distress symptoms, such as depressive symptoms, anxiety, or stress, as one of the eligibility criteria for study participation (i.e., Subgroup 1: self-compassion intervention groups that targeted distressed participants vs. control groups; Subgroup 2: self-compassion intervention groups that did not target distressed participants vs. control groups), when applicable."
+  },
+  {
+    "id": "pmc10239723-s2-c0",
+    "doc_id": "pmc10239723-s2-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Discussion",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "This meta-analysis showed that self-compassion focused interventions had medium effects on reducing depressive symptoms and stress and a small effect on reducing anxiety at the immediate posttest and small effects on reducing depressive symptoms and stress at follow-up compared to control conditions. Findings of the present meta-analysis are supported by findings of the previous meta-analysis of self-compassion interventions that demonstrated medium effects on reducing depressive symptoms based on 15 RCTs, anxiety based on 14 RCTs, and stress based on five RCTs (Ferrari et al., )."
+  },
+  {
+    "id": "pmc10239723-s2-c1",
+    "doc_id": "pmc10239723-s2-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Discussion",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "Findings of the present meta-analysis were based on a larger number of studies, including 36 RCTs for depressive symptoms, 31 RCTs for anxiety, and 30 studies for stress because there were at least 40 studies published in peer-reviewed journals since the final database search was done by Ferrari et al. (). The previous meta-analysis (Ferrari et al., ) did not measure effects of self-compassion interventions on these outcomes at follow-up while the present study measured and found effects of self-compassion interventions on reducing depressive symptoms and stress at follow-up, possibly because there were more studies with follow-up data available in the present study."
+  },
+  {
+    "id": "pmc10239723-s2-c2",
+    "doc_id": "pmc10239723-s2-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC10239723",
+    "title": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "source": "PMC10239723 · Meta-Analysis: Self-Compassion Interventions for Depression, Anxiety & Stress (2023) — Discussion",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effects of Self-Compassion Interventions on Reducing Depressive Symptoms, Anxiety, and Stress: A Meta-Analysis",
+    "text": "Findings of the present meta-analysis study are also supported by previous observational studies showing a relationship of higher levels of self-compassion with lower levels of depressive symptoms, anxiety, and stress in varied populations (Bohadana et al., ; Bui et al., ; Kim & Ko, ; Krieger et al., ; Murfield et al., ). Self-compassion interventions may reduce depressive symptoms, anxiety, and stress because the interventions help individuals alleviate their suffering by being kind toward themselves, understand their suffering in a nonjudgmental way, and accept it as part of the human experience while not engaging in symptom-focused rumination and cognitive and behavioral avoidance (Adie et al., ; Bates et al., ; Bui et al., ; Hsieh et al., ; Kavaklı et al., ; Krieger et al., ; Lau et al., ; Murfield et al., ; Neff, )."
+  },
+  {
+    "id": "pmc5717864-s0-c0",
+    "doc_id": "pmc5717864-s0-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "Background:Practice guidelines have recommended cognitive behavioral therapy (CBT) and interpersonal psychotherapy (IPT) as the treatment of choice for major depression disorder (MDD). However, whether one therapy is better than the other remains inconclusive. The aim of this study was to compare the treatment efficacy of the two treatment approaches for MDD.Methods:Using the terms “cognitive behavior therapy or cognitive therapy or CBT or CT or cognitive behavioral therapy” and “interpersonal psychotherapy or IPT,” we systematically searched PubMed, Psyclnfo and Chinese National Knowledge Infrastructure databases up to February 2017. The language was restricted to be English and Chinese. Therapeutic outcomes, characteristics, and research quality were then extracted and analyzed independently."
+  },
+  {
+    "id": "pmc5717864-s0-c1",
+    "doc_id": "pmc5717864-s0-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "In accessing the included studies, we followed the criteria suggested by the Cochrane Handbook for Systematic Reviews of Interventions.Results:Data for 946 patients from 10 randomized controlled trials were included in the study. Methodological quality was not optimal in most trials. Meta-analysis showed a mean difference (MD) of −1.31, 95% confidence interval (CI) (−2.49, −0.12) (P < 0.05) in favor of CBT according to the Beck Depression Inventory (BDI), and however, we did not found any statistically significant difference between CBT and IPT on the Hamilton Rating Scale for depression (HRSD) (MD −0.90, 95% CI [−2.18, 0.38])."
+  },
+  {
+    "id": "pmc5717864-s0-c2",
+    "doc_id": "pmc5717864-s0-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — Abstract",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "Subgroup analyses for the studies in which patients were treated only by psychotherapy (MD −1.26, 95% CI [−2.78, 0.35]) and for those which offered more sessions of therapies (MD −0.82, 95% CI [−2.23, 0.59]) showed there was no significant difference between CBT and IPT according to BDI.Conclusions:Differences in treatment efficacy seem to vary according to different outcome measures. CBT shows an advantage over IPT for MDD according to BDI, and there is no significant difference between the two according to HRSD. These results should be interpreted with caution."
+  },
+  {
+    "id": "pmc5717864-s1-c0",
+    "doc_id": "pmc5717864-s1-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — INTRODUCTION",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "Major depression disorder (MDD) is one of the most prevalent disorders worldwide, as it affects about 25% women and 12% men over the lifespan.[] It increases the psychological strain,[] impacts the quality of life,[] impairs the role functioning,[] reduces productivity,[] and is considered to be one of the leading causes of disability worldwide.[] Depressive disorders are associated with high levels of health service usage,[] and are projected to rank first in disease burden among high-income countries by 2030.[] Psychotherapies and pharmacotherapies are common treatments for depression."
+  },
+  {
+    "id": "pmc5717864-s1-c1",
+    "doc_id": "pmc5717864-s1-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — INTRODUCTION",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "It has been shown that psychotherapies are about equally effective as pharmacotherapies for depression.[] Although more and more patients prefer psychotherapies,[] a number of different treatment options have been developed, including cognitive behavioral therapy (CBT) and interpersonal psychotherapy (IPT), which are recommended as two psychological treatment choices in the practice guidelines.[] CBT refers to a range of different interventions that share the same core idea and the general approach. As pioneered by Beck,[] CBT holds the idea that depression results from maladaptive information processing strategies and is maintained by dysfunctional behavioral responses. The therapy focuses on identifying and changing the function, content, and structure of cognitions associated with negative affect."
+  },
+  {
+    "id": "pmc5717864-s1-c2",
+    "doc_id": "pmc5717864-s1-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — INTRODUCTION",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "The intervention also teaches patient alternative methods of thinking or behaving.[] CBT is one of the most widely used forms of psychotherapies supported by strong empirical evidence.[] IPT was developed for the treatment of major depression. It is time-limited, symptom-targeted, and is structured just like CBT. The therapy focuses on interpersonal disputes, role transitions, grief, and interpersonal deficits. It believes that if the patient can solve the interpersonal problem or is able to change the relation to this problem, the depressive symptoms should resolve as well.[] A lot of studies have shown IPT is effective in treating depression.[] Although both CBT and IPT can be effective treatments for MDDs, it is not yet clear whether one therapy is better than the other."
+  },
+  {
+    "id": "pmc5717864-s1-c3",
+    "doc_id": "pmc5717864-s1-c3",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — INTRODUCTION",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "In a meta-analysis comparing CBT and IPT, Jakobsen et al.[] found that the effects of the two therapy did not seem to differ significantly. However, the study had a number of limitations. First, when compared the two therapies on Hamilton Rating Scale for Depression (HRSD), the count on the number of patients in the trial of Bellino et al.[] was not correct. Second, the data collected from randomized comparisons of cognitive therapy and IPT was insufficient to reliably determine whether the two therapies have differential effects. Third, only five studies were included. It is thus necessary to conduct an updated systematic review with new studies on this topic, to better address the question of which treatment approach is the better one."
+  },
+  {
+    "id": "pmc5717864-s2-c0",
+    "doc_id": "pmc5717864-s2-c0",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — DISCUSSION",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "This review examined the therapeutic effects of CBT versus IPT for major depressive disorder. Although an extensive search strategy was conducted, we only identified 10 studies that provided a direct comparison between CBT and IPT. We conducted meta-analysis according to different outcome measures such as BDI, HRSD and Ham-D6. Based on BDI, we found that CBT seems to be more efficacious than IPT for treating major depressive disorder. This finding was further supported by the subgroup analyses in high-quality studies based on BDI. However, we did not found any statistical difference between CBT and IPT on the two other outcome measures. Some studies found that when using different outcome measures, the effect of different forms of therapies may change."
+  },
+  {
+    "id": "pmc5717864-s2-c1",
+    "doc_id": "pmc5717864-s2-c1",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — DISCUSSION",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "When short-time psychodynamic psychotherapy and CBT were compared in the treatment of generalized anxiety disorder, for the primary outcome measure (Hamilton Anxiety Rating Scale) and two other measures of anxiety (the Beck Anxiety Inventory and the Hospital Anxiety and Depression Scale) and for interpersonal problems (Inventory of Interpersonal Problems), no significant differences in outcome between the two treatments were found, but CBT was superior in measures of trait anxiety (State-Trait Anxiety Inventory), worrying (Penn State Worry Questionnaire), and depression (BDI).[] These are in line with our findings here. Although BDI and HRSD are the most commonly used measures in depression research, they have a lot differences.[] The BDI is a self-report questionnaire, and the HRSD is an observer-dependent interview."
+  },
+  {
+    "id": "pmc5717864-s2-c2",
+    "doc_id": "pmc5717864-s2-c2",
+    "source_type": "pmc_review",
+    "pmcid": "PMC5717864",
+    "title": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "source": "PMC5717864 · Meta-Analysis of RCTs: CBT vs. Interpersonal Psychotherapy (IPT) in Major Depression (2017) — DISCUSSION",
+    "technique": "Peer-Reviewed Evidence (pmc_review)",
+    "distortions": [
+      "CLINICAL_EVIDENCE"
+    ],
+    "keywords_tr": [],
+    "keywords_en": [],
+    "target_disorders": [],
+    "theory_name": "Effect of Cognitive Behavioral Therapy Versus Interpersonal Psychotherapy in Patients with Major Depressive Disorder: A Meta-analysis of Randomized Controlled Trials",
+    "text": "The theoretical assumption of the original BDI relied on the belief that negativistic distorted cognition is the core characteristic of depression.[] Although the BDI-II does not reflect any particular theory of depression, its psychometric quality is different with that of the HRSD. The BDI focuses on the subjective experience, whereas the HRSD emphasizes the somatic and behavioral symptoms of depression.[] CBT focuses on correcting the patients’ distorted views and maladaptive beliefs that can give rise to depressive mode, and hence, the therapy will do a lot of work on reducing the feeling of depression directly. The patients may feel more efficient on relieving depressive thoughts."
   }
 ]
